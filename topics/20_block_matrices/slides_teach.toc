@@ -1,5 +1,0 @@
-\beamer@sectionintoc {1}{Geometric Motivation}{3}{0}{1}
-\beamer@sectionintoc {2}{Block Matrix Algebra}{5}{0}{2}
-\beamer@sectionintoc {3}{Special Block Structures}{7}{0}{3}
-\beamer@sectionintoc {4}{Schur Complement}{11}{0}{4}
-\beamer@sectionintoc {5}{GATE Notes}{13}{0}{5}

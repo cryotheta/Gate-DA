@@ -1,4 +1,0 @@
-\beamer@sectionintoc {1}{Geometric Motivation}{3}{0}{1}
-\beamer@sectionintoc {2}{The Elimination Process}{5}{0}{2}
-\beamer@sectionintoc {3}{Solution Types \& Rank}{10}{0}{3}
-\beamer@sectionintoc {4}{GATE Notes}{15}{0}{4}

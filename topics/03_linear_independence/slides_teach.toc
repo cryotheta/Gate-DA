@@ -1,7 +1,0 @@
-\beamer@sectionintoc {1}{Geometric Motivation}{3}{0}{1}
-\beamer@sectionintoc {2}{Formal Definition}{5}{0}{2}
-\beamer@sectionintoc {3}{The Matrix Perspective}{9}{0}{3}
-\beamer@sectionintoc {4}{Examples}{12}{0}{4}
-\beamer@sectionintoc {5}{Theorems on Dimension}{16}{0}{5}
-\beamer@sectionintoc {6}{Coordinates}{18}{0}{6}
-\beamer@sectionintoc {7}{GATE Notes}{20}{0}{7}

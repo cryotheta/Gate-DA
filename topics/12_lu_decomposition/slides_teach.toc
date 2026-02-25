@@ -1,4 +1,0 @@
-\beamer@sectionintoc {1}{Factoring Transformations}{3}{0}{1}
-\beamer@sectionintoc {2}{The Matrices L \& U}{5}{0}{2}
-\beamer@sectionintoc {3}{Solving Systems Fast}{8}{0}{3}
-\beamer@sectionintoc {4}{GATE Notes}{10}{0}{4}

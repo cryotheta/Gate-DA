@@ -1,4 +1,0 @@
-\beamer@sectionintoc {1}{Matrix Operations}{3}{0}{1}
-\beamer@sectionintoc {2}{Properties (Transpose, Inverse, Trace)}{6}{0}{2}
-\beamer@sectionintoc {3}{Special Matrices}{9}{0}{3}
-\beamer@sectionintoc {4}{GATE Notes}{15}{0}{4}

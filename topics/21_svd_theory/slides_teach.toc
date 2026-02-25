@@ -1,4 +1,0 @@
-\beamer@sectionintoc {1}{Geometric Motivation}{3}{0}{1}
-\beamer@sectionintoc {2}{The SVD Theorem}{5}{0}{2}
-\beamer@sectionintoc {3}{Connection to Eigenvalues}{8}{0}{3}
-\beamer@sectionintoc {4}{GATE Notes}{13}{0}{4}

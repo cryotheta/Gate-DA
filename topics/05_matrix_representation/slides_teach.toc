@@ -1,4 +1,0 @@
-\beamer@sectionintoc {1}{Geometric Motivation}{3}{0}{1}
-\beamer@sectionintoc {2}{Row vs Column Picture}{4}{0}{2}
-\beamer@sectionintoc {3}{The Representation Theorem}{9}{0}{3}
-\beamer@sectionintoc {4}{GATE Notes}{11}{0}{4}

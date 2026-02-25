@@ -1,5 +1,0 @@
-\beamer@sectionintoc {1}{Geometric Motivation}{3}{0}{1}
-\beamer@sectionintoc {2}{Algebraic Definition & Spectrum}{4}{0}{2}
-\beamer@sectionintoc {3}{Massive Shortcuts}{6}{0}{3}
-\beamer@sectionintoc {4}{The Complement Matrix}{8}{0}{4}
-\beamer@sectionintoc {5}{GATE Notes}{10}{0}{5}
