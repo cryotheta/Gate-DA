@@ -1,0 +1,245 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{03}
+\newcommand{\TOPICTITLE}{Linear Independence and Coordinates}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Are we adding new dimensions?}
+\begin{geointro}\geo{The geometry of redundancy}\end{geointro}
+If I give you a set of vectors in space, the core question is: \textbf{Do they all provide unique directions?} 
+
+\vspace{1em}
+\begin{itemize}
+    \item If a vector can be built out of the others (e.g., it lies flat on the plane formed by the others), it is \alg{redundant}. The physical dimension of the span does not increase.
+    \item If every vector points in a fundamentally new direction, the set is \geo{efficient}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Visualizing Dependence vs. Independence}
+\gatefigtwo{figures/topic03_dependent.pdf}{Dependent: The black vector is a scalar multiple of the blue one.}{figures/topic03_independent.pdf}{Independent: They span a full 2D plane.}{fig:t3deps}
+\end{frame}
+
+\section{Formal Definition}
+\begin{frame}{Formal Definition of Linear Independence}
+How do we mathematically check for this geometric redundancy? 
+
+\begin{definition}{Linear Independence}{li}
+A set of vectors $\{\vec{v}_1, \ldots, \vec{v}_k\}$ is \textbf{linearly independent} if the only way to linearly combine them to reach the zero vector is the trivial way (all zero coefficients):
+\[ c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_k\vec{v}_k = \vec{0} \implies c_1 = c_2 = \cdots = c_k = 0 \]
+\end{definition}
+\pause
+\begin{alertblock}{What if it is dependent?}
+If there is a non-trivial solution (some $c_i \neq 0$), the set is \textbf{linearly dependent}.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Why the Zero Vector?}
+Why do we test by setting the combination equal to $\vec{0}$?
+\vspace{1em}
+
+\begin{keyidea}
+If a set is dependent, we have $c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_k\vec{v}_k = \vec{0}$ with some $c_k \neq 0$.
+\end{keyidea}
+\pause
+We can rearrange this equation to solve for $\vec{v}_k$:
+\[ c_k\vec{v}_k = -c_1\vec{v}_1 - c_2\vec{v}_2 - \cdots \]
+\[ \vec{v}_k = -\frac{c_1}{c_k}\vec{v}_1 - \frac{c_2}{c_k}\vec{v}_2 - \cdots \]
+\vspace{1em}
+\textbf{Conclusion:} $\vec{v}_k$ is just a combination of the others! It is redundant!
+\end{frame}
+
+\section{The Matrix Perspective}
+\begin{frame}{The Matrix Perspective (Strang's View)}
+Let's pack our vectors $\vec{v}_1, \dots, \vec{v}_k$ into the \emph{columns} of a matrix $A$.
+\[ A = \begin{bmatrix} | & | & & | \\ \vec{v}_1 & \vec{v}_2 & \cdots & \vec{v}_k \\ | & | & & | \end{bmatrix} \]
+
+Recall that matrix-vector multiplication $A\vec{c}$ is exactly a linear combination of the columns!
+\[ A\vec{c} = c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_k\vec{v}_k \]
+\end{frame}
+
+\begin{frame}{Independence = Trivial Null Space}
+\begin{theorem}{Independence and the Null Space}{nullspace_indep}
+The columns of a matrix $A$ are linearly independent \textbf{if and only if} its Null Space contains only the zero vector: $N(A) = \{\vec{0}\}$.
+\end{theorem}
+\pause
+\begin{proof}
+\begin{enumerate}
+    \item $N(A)$ is the set of all vectors $\vec{c}$ such that $A\vec{c} = \vec{0}$.
+    \item The definition of independence says $A\vec{c} = \vec{0}$ \emph{only happens} when $\vec{c} = \vec{0}$.
+    \item Therefore, the only thing inside $N(A)$ is $\vec{0}$. $\square$
+\end{enumerate}
+\end{proof}
+\end{frame}
+
+\section{Examples}
+\begin{frame}{Example: Checking Independence in $\R^3$}
+Are $\vec{v}_1 = (1, 2, 3)$, $\vec{v}_2 = (0, 1, 2)$, and $\vec{v}_3 = (1, 3, 5)$ independent? \\
+\pause
+\textbf{Step 1:} Put them as columns of a matrix.
+\[ A = \begin{bmatrix} 1 & 0 & 1 \\ 2 & 1 & 3 \\ 3 & 2 & 5 \end{bmatrix} \]
+\pause
+\textbf{Step 2:} Row reduce to find pivots!
+\[ \xrightarrow{R_2 - 2R_1, R_3 - 3R_1} \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 2 & 2 \end{bmatrix} \xrightarrow{R_3 - 2R_2} \begin{bmatrix} \hl{1} & 0 & 1 \\ 0 & \hl{1} & 1 \\ 0 & 0 & \alg{0} \end{bmatrix} \]
+\end{frame}
+
+\begin{frame}{Example: The Conclusion}
+\[ \begin{bmatrix} \hl{1} & 0 & 1 \\ 0 & \hl{1} & 1 \\ 0 & 0 & \alg{0} \end{bmatrix} \]
+\begin{itemize}
+    \item We have 2 pivots (columns 1 and 2).
+    \item Column 3 has no pivot $\implies$ \alg{Free Variable}. 
+    \item Free variables mean $N(A)$ contains more than just $\vec{0}$.
+\end{itemize}
+\vspace{1em}
+The non-trivial solution here is $c_1=1, c_2=1, c_3=-1$. \\
+Meaning: $(1)\vec{v}_1 + (1)\vec{v}_2 + (-1)\vec{v}_3 = \vec{0} \implies \vec{v}_3 = \vec{v}_1 + \vec{v}_2$. \\
+\textbf{The set is dependent.}
+\end{frame}
+
+\section{Theorems on Dimension}
+\begin{frame}{Theorem: Too Many Vectors}
+\begin{theorem}{Too Many Vectors}{toomany}
+Any set of $k$ vectors in $\R^n$ where $k > n$ is linearly dependent.
+\end{theorem}
+\pause
+\begin{proof}
+Form an $n \times k$ matrix $A$. \\
+The maximum possible number of pivots is $n$ (one per row). \\
+Since there are $k$ columns and $k > n$, there must be at least $k-n$ \alg{free variables} (columns without pivots). \\
+Free variables imply a non-trivial null space. Thus, they are dependent. $\square$
+\end{proof}
+\end{frame}
+
+\section{Coordinates}
+\begin{frame}{Unique Coordinates}
+If a set is \emph{independent} and \emph{spans} the space, it forms a \textbf{basis}.
+\begin{theorem}{Unique Representation}{uniqrep}
+If $\mathcal{B}=\{\vec{b}_1,\ldots,\vec{b}_n\}$ is a basis, every $\vec{v}\in V$ has a \emph{unique} representation $\vec{v}=c_1\vec{b}_1+\cdots+c_n\vec{b}_n$.
+\end{theorem}
+Because the basis vectors are independent, there is no "alternative" way to combine them to reach the same destination.
+\end{frame}
+
+\begin{frame}{Coordinates Visualized}
+\gatefig{figures/topic03_coordinates.pdf}{The unique coefficients $(c_1, c_2)$ are the coordinates of $\vec{w}$ in the basis $\mathcal{B}$.}{fig:t3coord}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Given exactly $n$ vectors in $\R^n$}: The fastest check is the determinant! If $\det(A) = 0$, they are dependent. If $\det(A) \neq 0$, independent.
+  \item \textbf{Zero Vector Check}: Any set containing the zero vector $\vec{0}$ is automatically dependent (just set its coefficient to 1, and the others to 0).
+  \item \textbf{Functions}: To check independence of functions like $e^x, \sin x$, look for non-zero determinent of their Wronskian matrix.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Independent vectors provide physically new dimensions. Dependent vectors are geometrically redundant and lie within the span of the others.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Vectors are independent if and only if $A\vec{c} = \vec{0}$ has only the trivial solution. This means $N(A) = \{\vec{0}\}$, or there are no free variables.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

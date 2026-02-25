@@ -1,0 +1,212 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{16}
+\newcommand{\TOPICTITLE}{Projections \& Projection Matrices}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{The Idea of a Shadow}
+\begin{geointro}\geo{Finding the Closest Point}\end{geointro}
+Suppose you have a vector $\vec{b}$ hanging in 3D space, and a flat 2D plane below it. 
+$\vec{b}$ is NOT on the plane. What is the \hl{closest} point on the plane to $\vec{b}$?
+
+\vspace{1em}
+Geometrically, it's the point directly "under" $\vec{b}$. If we shine a light straight down, the shadow of $\vec{b}$ on the plane is the \textbf{Projection} $\vec{p}$. 
+\end{frame}
+
+\begin{frame}{Projection and Error}
+\gatefig{figures/topic16_projection.pdf}{The vector $\vec{b}$ splits into two pieces: the projection $\vec{p}$ (on the plane) and the error $\vec{e}$ (sticking straight up). Note that $\vec{e}$ is perfectly perpendicular ($\perp$) to the plane!}{fig:t16proj}
+\end{frame}
+
+\section{Projection onto a Line (1D)}
+\begin{frame}{Projection onto a Line (1D)}
+Let's project $\vec{b}$ onto a line defined by vector $\vec{a}$. 
+The projection $\vec{p}$ is some multiple of $\vec{a}$: $\vec{p} = \hat{x} \vec{a}$.
+
+\vspace{1em}
+The Error $\vec{e} = \vec{b} - \hat{x}\vec{a}$ must be orthogonal to $\vec{a}$:
+\begin{align*}
+    \vec{a}\T (\vec{b} - \hat{x}\vec{a}) &= 0 \\
+    \vec{a}\T \vec{b} - \hat{x}(\vec{a}\T \vec{a}) &= 0 \\
+    \hl{\hat{x}} &= \hl{\frac{\vec{a}\T \vec{b}}{\vec{a}\T \vec{a}}}
+\end{align*}
+
+\pause
+So the projection vector is: 
+\[ \vec{p} = \vec{a}\hat{x} = \vec{a} \frac{\vec{a}\T \vec{b}}{\vec{a}\T \vec{a}} = \underbrace{\left( \frac{\vec{a}\vec{a}\T}{\vec{a}\T\vec{a}} \right)}_{\text{Matrix } P} \vec{b} \]
+\end{frame}
+
+\section{Projection onto a Subspace (ND)}
+\begin{frame}{Projection onto a Subspace ($N$-D)}
+Now, replace the line $\vec{a}$ with an entire subspace: the Column Space of $A$.
+The projection $\vec{p}$ is a combination of columns: $\vec{p} = A\hat{\vec{x}}$.
+
+\vspace{1em}
+The error $\vec{e} = \vec{b} - A\hat{\vec{x}}$ must be orthogonal to \alg{every column of $A$}.
+\[ A\T (\vec{b} - A\hat{\vec{x}}) = \vec{0} \]
+
+\pause
+\vspace{1em}
+This gives us the most important equation in Data Science (Linear Regression!):
+\begin{theorem}{The Normal Equations}{normeq}
+To find the closest point in $\col(A)$ to $\vec{b}$, solve:
+\[ \Large \hl{A\T A \hat{\vec{x}} = A\T \vec{b}} \]
+\end{theorem}
+\end{frame}
+
+\begin{frame}{The Projection Matrix}
+If $A$ has independent columns, $A\T A$ is invertible. 
+\[ \hat{\vec{x}} = (A\T A)\inv A\T \vec{b} \]
+
+We plug this back into $\vec{p} = A\hat{\vec{x}}$ to find the grand \textbf{Projection Matrix}:
+\vspace{1em}
+
+\begin{theorem}{The Subspace Projection Matrix}{projmat}
+\[ \Large \vec{p} = \underbrace{A(A\T A)\inv A\T}_{P} \vec{b} \]
+\end{theorem}
+\end{frame}
+
+\section{Properties of Projections}
+\begin{frame}{Properties of Projections}
+Every valid mathematical projection matrix \textbf{must} have two properties:
+
+\vspace{1em}
+\begin{enumerate}
+    \item \textbf{Symmetry ($P\T = P$)}:
+    \pause
+    \vspace{0.5em}
+    \item \textbf{Idempotency ($P^2 = P$)}:
+    Projecting a second time does nothing! Once you are flattened onto the plane, you are already your own shadow.
+\end{enumerate}
+
+\vspace{1em}
+Because $P^2 = P$, what can the eigenvalues of $P$ possibly be? \\
+If $P\vec{x} = \lambda\vec{x}$, then $P^2\vec{x} = \lambda^2\vec{x}$. \\
+So $\lambda = \lambda^2$. Thus \hl{$\lambda$ must be 0 or 1}.
+\end{frame}
+
+\begin{frame}{Visualizing Idempotency}
+\gatefig{figures/topic16_idempotent_geo.pdf}{Once a vector is projected onto the plane, pressing the "Project" button again just leaves it exactly where it is.}{fig:t16idemp}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: $P$ vs $I - P$}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Matrix Dimensions}: In $P = \frac{\vec{a}\vec{a}^T}{\vec{a}^T\vec{a}}$, remember that $\vec{a}\vec{a}^T$ is an $n \times n$ matrix, while $\vec{a}^T\vec{a}$ is just a scalar number!
+    \pause
+    \item \textbf{The Complementary Projection}: If $P$ is the projection matrix onto the Plane, then \hl{$I - P$} is the projection matrix onto the perpendicular axis (the Normal vector).
+    \[ (I - P)\vec{b} = \vec{b} - P\vec{b} = \vec{b} - \vec{p} = \vec{e} \]
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Projection finds the point in a subspace closest to an outside vector. The "error" vector is always exactly perpendicular to the subspace.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      The core equation is $A^T A \hat{x} = A^T b$. Projection matrices are symmetric ($P=P^T$) and idempotent ($P^2=P$). Eigenvalues are strictly 0 or 1.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

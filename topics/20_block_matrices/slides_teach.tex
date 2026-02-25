@@ -1,0 +1,204 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{20}
+\newcommand{\TOPICTITLE}{Partition (Block) Matrices}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Why Use Block Matrices?}
+\begin{geointro}\geo{Grouping Sub-Systems}\end{geointro}
+In data science and engineering, variables often form natural clusters. 
+For example, a system might track the position/velocity of an object, or user/item interactions in a recommendation system.
+
+\vspace{1em}
+Instead of dealing with a massive array of numbers, we \hl{partition} the large matrix into smaller submatrices (blocks). \\
+This allows us to handle huge chunks of data structurally, revealing how entire sub-systems interact with each other.
+\end{frame}
+
+\begin{frame}{Visualizing the Partition}
+\gatefig{figures/topic20_block_visual.pdf}{A matrix $M$ partitioned into blocks $A, B, C, D$.}{fig:t20block}
+\end{frame}
+
+\section{Block Matrix Algebra}
+\begin{frame}{Block Multiplication}
+\begin{keyidea}
+If submatrices are compatibly sized, we can do algebra on blocks exactly as if they were scalars!
+\end{keyidea}
+\pause
+\vspace{1em}
+
+Given $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$ and $N = \begin{pmatrix} E & F \\ G & H \end{pmatrix}$:
+\[ MN = \begin{pmatrix} AE + BG & AF + BH \\ CE + DG & CF + DH \end{pmatrix} \]
+
+\vspace{1em}
+\begin{alertblock}{Warning}
+Order of multiplication is critical! $AE$ is NOT $EA$. You must preserve the strict left-to-right order when applying the "row times column" rule.
+\end{alertblock}
+\end{frame}
+
+\section{Special Block Structures}
+\begin{frame}{Block Diagonal Matrices}
+The best case scenario: purely independent sub-systems!
+\[ M = \begin{pmatrix} A & \textbf{0} \\ \textbf{0} & D \end{pmatrix} \]
+
+\pause
+\vspace{1em}
+Because the blocks don't interact, everything decoupled:
+\begin{itemize}
+    \item \textbf{Inverse}: Invert each block: $M^{-1} = \begin{pmatrix} A^{-1} & 0 \\ 0 & D^{-1} \end{pmatrix}$
+    \item \textbf{Determinant}: Multiply the determinants: $\det(M) = \det(A) \cdot \det(D)$
+    \item \textbf{Eigenvalues}: Just collect the eigenvalues of $A$ and the eigenvalues of $D$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Block Triangular Matrices}
+One-way interaction: Event 1 pushes on Event 2, but Event 2 doesn't push back.
+\[ M = \begin{pmatrix} A & B \\ \textbf{0} & D \end{pmatrix} \]
+
+\pause
+\vspace{1em}
+\textbf{The Massive Shortcut:} \\
+Even though $B$ is non-zero, it has zero impact on the volume scaling factor!
+\begin{theorem}{Block Triangular Determinant}{blocktri}
+\[ \det\left( \begin{pmatrix} A & B \\ 0 & D \end{pmatrix} \right) = \det(A) \cdot \det(D) \]
+\end{theorem}
+(If $A$ and $D$ are $2 \times 2$, you just reduced a horrific $4 \times 4$ problem into two trivial $2 \times 2$ cross-multiplications).
+\end{frame}
+
+\section{Schur Complement}
+\begin{frame}{The Schur Complement}
+What if we have a full block matrix $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$? \\
+We can do \alg{Block Gaussian Elimination} to create a zero in the bottom left!
+
+\vspace{1em}
+By using $A$ as the "pivot block", the $D$ block gets updated to:
+\[ S = D - CA^{-1}B \]
+This is the \hl{Schur Complement} of $A$ in $M$.
+
+\pause
+\vspace{1em}
+This allows us to compute the determinant of the full non-zeros matrix:
+\[ \det(M) = \det(A) \cdot \det(S) = \det(A) \cdot \det(D - CA^{-1}B) \]
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Orthogonal Block Matrices}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Orthonormal Columns}: Suppose $M = [Q_1 \quad Q_2]$ where the columns are mutually orthonormal. The block multiplication $M^TM$ is: \\
+  $M^TM = \begin{pmatrix} Q_1^T \\ Q_2^T \end{pmatrix} [Q_1 \quad Q_2] = \begin{pmatrix} Q_1^TQ_1 & Q_1^TQ_2 \\ Q_2^TQ_1 & Q_2^TQ_2 \end{pmatrix}$
+  \item \textbf{Simplification}: Because orthonormal vectors dot to 1 (with themselves) and 0 (with others): \\
+  $M^TM = \begin{pmatrix} I & 0 \\ 0 & I \end{pmatrix} = I$.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Block matrices allow us to treat massive structural sub-systems as single units. A block diagonal matrix represents independent, decoupled spaces.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Exploit zeros! If a matrix is block triangular, its determinant is just $\det(A)\det(D)$. General matrices can be factorized using the Schur Complement $D - CA^{-1}B$.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

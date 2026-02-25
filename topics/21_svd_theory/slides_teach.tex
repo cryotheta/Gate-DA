@@ -1,0 +1,198 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{21}
+\newcommand{\TOPICTITLE}{Singular Value Decomposition}
+\newcommand{\TOPICSUBTITLE}{Theory}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{The Ultimate Matrix Factorization}
+\begin{geointro}\geo{Every Matrix has a "Perfect" Decomposition}\end{geointro}
+We saw that Symmetric Matrices ($S = S^T$) can be perfectly diagonalized with orthogonal eigenvectors ($S = Q\Lambda Q^T$).
+
+\vspace{1em}
+But what about general rectangular matrices $A \in \R^{m \times n}$? They don't have standard eigenvectors that span the space, and they map between entirely different dimensions!
+
+\pause
+\vspace{1em}
+The \hl{Singular Value Decomposition (SVD)} proves that \emph{every single matrix}, no matter how rectangular or defective, can be broken down into three perfect geometric steps: 
+\textbf{Rotate $\to$ Stretch $\to$ Rotate}.
+\end{frame}
+
+\section{The SVD Theorem}
+\begin{frame}{The SVD Theorem}
+\begin{theorem}{Singular Value Decomposition}{svd}
+Every matrix $A \in \R^{m\times n}$ of rank $r$ can be factored as:
+\[ \Large \hl{A = U \Sigma V\T} \]
+\end{theorem}
+\pause
+What are these three pieces?
+\begin{itemize}
+    \item \textbf{$V \in \R^{n\times n}$ is Orthogonal}: The \textbf{Right Singular Vectors}. (Input Space Rotation).
+    \item \textbf{$\Sigma \in \R^{m\times n}$ is "Diagonal"}: The \textbf{Singular Values} ($\sigma_i$) on the main diagonal, sorted descending ($\sigma_1 \ge \sigma_2 \dots > 0$). (Stretching).
+    \item \textbf{$U \in \R^{m\times m}$ is Orthogonal}: The \textbf{Left Singular Vectors}. (Output Space Rotation).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Block Structure of SVD}
+\gatefig{figures/topic21_svd_diagram.pdf}{Notice the dimensions! $\Sigma$ is the only matrix that can be rectangular, handling the transition from $\R^n$ to $\R^m$.}{fig:t21diag}
+\end{frame}
+
+\section{Connection to Eigenvalues}
+\begin{frame}{How do we compute the SVD?}
+We find the SVD pieces using two beautiful, symmetric, PSD matrices: $A\T A$ and $AA\T$.
+
+\vspace{1em}
+If $A = U\Sigma V\T$, let's look at $A\T A$:
+\begin{align*}
+    A\T A &= (V \Sigma\T U\T)(U\Sigma V\T) \\
+          &= V (\Sigma\T\Sigma) V\T \quad \text{(since } U\T U = I \text{)}
+\end{align*}
+
+\pause
+\vspace{1em}
+This is exactly the eigendecomposition of $A\T A$!
+Therefore, \hl{the columns of $V$ are precisely the eigenvectors of $A\T A$}.
+\end{frame}
+
+\begin{frame}{The Computation Blueprint}
+\begin{theorem}{Finding $U, \Sigma, V$}{svdecomp}
+\begin{enumerate}
+    \item \textbf{Right Singular Vectors ($V$)}: Eigenvectors of $A\T A$.
+    \pause
+    \item \textbf{Left Singular Vectors ($U$)}: Eigenvectors of $AA\T$.
+    \pause
+    \item \textbf{Singular Values ($\Sigma$)}: The square roots of the non-zero eigenvalues of $A\T A$ (which are the same as the eigenvalues of $AA\T$!).
+    \[ \alg{\sigma_i = \sqrt{\lambda_i(A\T A)}} \]
+\end{enumerate}
+\end{theorem}
+
+\vspace{1em}
+\textbf{Shortcut}: Once you have $V$ and $\Sigma$, you don't need to do a full eigendecomposition for $U$. Just use the relation: $\vec{u}_i = \frac{1}{\sigma_i} A\vec{v}_i$.
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Properties of Singular Values}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Rank reveals all}: The rank of matrix $A$ is EXACTLY equal to the number of non-zero singular values ($\sigma_i > 0$).
+    \pause
+    \item \textbf{Matrix Norms}: 
+    \begin{itemize}
+        \item The $L_2$ norm (spectral norm) of $A$ is its largest singular value: $\hl{\norm{A}_2 = \sigma_1}$.
+        \item The Frobenius norm (sum of squares of all elements) is the sqrt sum of squared singular values: $\hl{\|A\|_F = \sqrt{\sum \sigma_i^2}}$.
+    \end{itemize}
+    \pause
+    \item \textbf{Pseudo-inverse}: If $A = U \Sigma V\T$, the Moore-Penrose Pseudo-inverse is $\hl{A^+ = V \Sigma^+ U\T}$, where $\Sigma^+$ just inverts the non-zero diagonals.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Every matrix transformation can be decomposed into a rotation in the input space, a scaling along coordinate axes, and a rotation in the output space.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      $A = U\Sigma V^T$. Computed using the eigenvectors and eigenvalues of the symmetric matrices $A^T A$ and $A A^T$. $\sigma_i = \sqrt{\lambda_i}$.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

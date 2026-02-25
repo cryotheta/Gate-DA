@@ -1,0 +1,168 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{02}
+\newcommand{\TOPICTITLE}{Subspaces, Span, and Basis}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Subspaces}
+\begin{frame}{Subspaces}
+\begin{definition}{Subspace}{subspace}
+A non-empty subset $W\subseteq V$ is a \textbf{subspace} iff: \alg{(i) $\vec{0}\in W$}, \alg{(ii) closed under $+$}, and \alg{(iii) closed under scalar $\cdot$}.
+\end{definition}
+\begin{exampleblock}{Examples}
+\begin{itemize}
+    \item $W = \{(x, y) \in \R^2 : 2x - 3y = 0\}$. \geo{Geometrically}, a line through origin.
+    \item \textbf{Non-example:} $S = \{(x, y) \in \R^2 : x + y = 1\}$. Here, $\vec{0} \notin S$.
+\end{itemize}
+\end{exampleblock}
+\gatefig{figures/topic02_subspace_line.pdf}{A 1D subspace: line through the origin.}{fig:t2line}
+\end{frame}
+
+\section{Span}
+\begin{frame}{Span}
+\begin{definition}{Span}{span}
+The span of a set of vectors $S = \{\vec{v}_1,\ldots,\vec{v}_k\}$ is the set of all possible linear combinations:
+$\Span(S) = \{c_1\vec{v}_1+\cdots+c_k\vec{v}_k : c_i \in \F\}$.
+\end{definition}
+\gatefig{figures/topic02_span_2d.pdf}{Span of two non-collinear vectors fills the entire plane $\R^2$.}{fig:t2span}
+\end{frame}
+
+\section{Basis and Dimension}
+\begin{frame}{Basis and Dimension}
+\begin{definition}{Basis}{basis}
+A set $\mathcal{B} = \{\vec{v}_1,\ldots,\vec{v}_n\}$ is a \textbf{basis} for $V$ iff it is:
+(i) linearly independent, and (ii) spans $V$.
+\end{definition}
+\textbf{Dimension} $\dim(V)$ is the number of vectors in the basis.
+
+\vspace{0.5em}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\gatefig{figures/topic02_basis_std.pdf}{Standard basis of $\R^2$.}{fig:tbstd}
+\end{column}
+\begin{column}{0.5\textwidth}
+\gatefig{figures/topic02_basis_custom.pdf}{Custom basis of $\R^2$.}{fig:tbcust}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item Watch out for subsets involving absolute values, non-linear functions, or inequalities (e.g., $x_1 \geq 0$). They generally are \textbf{not} subspaces.
+    \item The dimension of a subspace defined by a homogeneous system $A\vec{x} = \vec{0}$ is exactly the \textbf{nullity} of matrix $A$ (number of free variables).
+    \item The maximal number of independent vectors you can choose from a span is its dimension.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Subspaces are flat planes/lines passing through the origin.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Check $\vec{0} \in W$ and closure under linear combinations ($c_1 \vec{u} + c_2 \vec{v} \in W$).
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

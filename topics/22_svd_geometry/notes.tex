@@ -1,0 +1,69 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{22}
+\newcommand{\TOPICTITLE}{Singular Value Decomposition --- Geometry \& Applications}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topic 21}
+\newcommand{\GATEWEIGHT}{Very High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{The Geometric Picture: Rotate, Stretch, Rotate}
+\begin{geointro}\geo{Tracking a Sphere through a Matrix}: 
+If we take a perfect, round hyper-sphere of vectors in our input space and multiply them all by matrix $A$, what shape do they form in the output space?
+
+The SVD ($A = U\Sigma V\T$) tells us exactly what happens, step-by-step:
+\begin{enumerate}
+    \item \textbf{$V\T$ (Rotate)}: The sphere is rotated. It remains a perfect sphere.
+    \item \textbf{$\Sigma$ (Stretch)}: The sphere is stretched along the coordinate axes by the singular values $\sigma_i$. \hl{It becomes an ellipse!}
+    \item \textbf{$U$ (Rotate)}: The ellipse is rotated into its final orientation in the output space.
+\end{enumerate}
+\emph{Conclusion:} Every linear transformation maps a sphere to a hyper-ellipse. The lengths of the principal axes of this ellipse are exactly the singular values $\sigma_i$, and they point in the directions of the left singular vectors $\vec{u}_i$.
+\end{geointro}
+
+\gatefig{figures/topic22_svd_ellipse.pdf}{A unit circle is transformed into an ellipse. The singular values $\sigma_1, \sigma_2$ are the lengths of the major and minor axes.}{fig:t22ell}
+
+\section{Low-Rank Approximation: Data Compression}
+One of the most powerful applications of the SVD is data compression. We can write $A = U\Sigma V\T$ as a sum of rank-1 matrices:
+\[ A = \sigma_1 \vec{u}_1\vec{v}_1\T + \sigma_2 \vec{u}_2\vec{v}_2\T + \dots + \sigma_r \vec{u}_r\vec{v}_r\T \]
+Because the $\sigma_i$ are sorted descending ($\sigma_1 \ge \sigma_2 \dots$), the first few terms contain the vast majority of the "information" or "energy" of the matrix. The later terms (with tiny $\sigma$s) are just noise.
+
+If we truncate the sum at $k$ terms, we get a Rank-$k$ matrix $A_k$:
+\[ \hl{A_k = \sum_{i=1}^k \sigma_i \vec{u}_i\vec{v}_i\T} \]
+
+\begin{theorem}{Eckart-Young-Mirsky Theorem}{ey}
+The truncated SVD matrix $A_k$ is the \textbf{absolute best} rank-$k$ approximation to the original matrix $A$ in terms of both the Frobenius norm and the Spectral norm.
+\end{theorem}
+
+\gatefig{figures/topic22_low_rank.pdf}{Approximating a complex image or matrix with just the first few singular components captures the most important macroscopic structure.}{fig:t22lr}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Condition Number}: The condition number of a matrix (how sensitive it is to numerical errors) is $\hl{\kappa(A) = \frac{\sigma_{\text{max}}}{\sigma_{\text{min}}}}$. If this is very large, the matrix is "ill-conditioned" (close to singular).
+    \item \textbf{Pseudoinverse Application}: The Moore-Penrose pseudoinverse $A^+ = V \Sigma^+ U\T$ easily provides the shortest-length least-squares solution to $A\vec{x} = \vec{b}$: \hl{$\hat{\vec{x}} = A^+ \vec{b}$}.
+    \item \textbf{PCA Connection}: Principal Component Analysis (PCA) is just performing SVD on the centered data matrix! The singular values give the variance explained by each principal component.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

@@ -1,0 +1,193 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{09}
+\newcommand{\TOPICTITLE}{Rank, Nullity \& the Fundamental Theorem}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Conservation of Dimension}
+\begin{geointro}\geo{Where Does the Input Go?}\end{geointro}
+Imagine a transformation $A$ taking a 3D room ($\R^3$) and squashing it flat onto a 2D piece of paper ($\R^2$). 
+\vspace{1em}
+
+\begin{itemize}
+    \item The input has \textbf{3} dimensions.
+    \item The output (the Column Space) has \textbf{2} dimensions.
+\end{itemize}
+
+\vspace{1em}
+\hl{What happened to the missing 3rd dimension?} \\
+It didn't vanish—an entire 1D line of points was crushed directly onto the origin $\vec{0}$. This set of crushed points is the \textbf{Null Space}.
+\end{frame}
+
+\begin{frame}{The Visual Balance}
+\gatefig{figures/topic09_rank_nullity_bar.pdf}{Rank (dimensions that survive) + Nullity (dimensions crushed) always equals $n$ (total input columns).}{fig:t9bar}
+\end{frame}
+
+\section{The Rank-Nullity Theorem}
+\begin{frame}{The Rank-Nullity Theorem}
+For any $m \times n$ matrix $A$ (which maps $\R^n \to \R^m$):
+\vspace{1em}
+
+\begin{theorem}{Rank-Nullity Theorem}{rnt}
+\[ \rank(A) + \nullity(A) = n \]
+\end{theorem}
+\pause
+\vspace{1em}
+
+\alg{Algebraic Proof Concept:} \\
+When we do Gaussian Elimination, every one of the $n$ columns falls into exactly one of two categories:
+\begin{enumerate}
+    \item It contains a \textbf{Pivot} $\implies$ it adds 1 dimension to the \hl{Rank}.
+    \item It lacks a pivot (a \textbf{Free Variable}) $\implies$ it adds 1 dimension to the \hl{Nullity}.
+\end{enumerate}
+Pivot Columns + Free Columns = Total Columns ($n$).
+\end{frame}
+
+\section{The Four Fundamental Subspaces}
+\begin{frame}{The Four Fundamental Subspaces}
+Every matrix $A_{m \times n}$ has exactly four defining spaces:
+\pause
+\vspace{1em}
+
+\textbf{In the Domain ($\R^n$):}
+\begin{itemize}
+    \item The \textbf{Row Space} ($\col(A^T)$). Dimension = $r$.
+    \item The \textbf{Null Space} ($\nul(A)$). Solutions to $A\vec{x}=\vec{0}$. Dimension = $n-r$.
+\end{itemize}
+\pause
+\vspace{1em}
+
+\textbf{In the Codomain ($\R^m$):}
+\begin{itemize}
+    \item The \textbf{Column Space} ($\col(A)$). The output space. Dimension = $r$.
+    \item The \textbf{Left Null Space} ($\nul(A^T)$). Solutions to $A^T\vec{y}=\vec{0}$. Dimension = $m-r$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The "Big Picture" of Linear Algebra}
+\gatefig{figures/topic09_four_subspaces.pdf}{The domain and codomain are perfectly partitioned into orthogonal subspace pairs.}{fig:t9four}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Rank constraints \& Orthogonality}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Row Rank = Column Rank}: No matter if a matrix is $2 \times 500$ or $500 \times 2$, its column space dimension ALWAYS equals its row space dimension ($r$).
+  \item \textbf{Orthogonality}: The Null Space is the \hl{orthogonal complement} of the Row space. \\
+  Why? Because $A\vec{x} = \vec{0}$ literally means the dot product of every row of $A$ with $\vec{x}$ is 0!
+  \item \textbf{Matrix Multiplication Rank}: $\rank(AB) \le \min(\rank(A), \rank(B))$. \\
+  (Geometrically: a transformation composition can only squash space further, it can never un-squash it).
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      The Rank-Nullity theorem is the Conservation of Dimension. The input dimensions ($n$) split exactly into what survives ($r$) and what is crushed ($n-r$).
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      The 4 Fundamental Subspaces completely map the matrix. Row Space and Null Space live in $\R^n$. Column Space and Left Null Space live in $\R^m$. 
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

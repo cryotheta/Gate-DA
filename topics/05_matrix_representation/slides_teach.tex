@@ -1,0 +1,211 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{05}
+\newcommand{\TOPICTITLE}{Matrix Representation of Linear Maps}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Matrix $\iff$ Linear Transformation}
+\begin{geointro}\geo{The Big Connection}\end{geointro}
+We saw that a linear transformation $T$ is completely determined by where it sends the basis vectors $\hat{\imath}, \hat{\jmath}, \ldots$
+\vspace{1em}
+
+A \textbf{Matrix} $A$ is simply the storage container for those transformed basis vectors!
+\begin{itemize}
+    \item Every matrix is a linear transformation.
+    \item Every linear transformation is a matrix.
+\end{itemize}
+
+When we look at $A\vec{x} = \vec{b}$, we are asking: \hl{"What input vector $\vec{x}$, when transformed by $A$, lands at destination $\vec{b}$?"}
+\end{frame}
+
+\section{Row vs Column Picture}
+\begin{frame}{The Dual Views of $A\vec{x} = \vec{b}$}
+Consider a simple system:
+\[
+\begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 1 \\ 5 \end{bmatrix}
+\]
+
+There are two fundamental ways to understand this system:
+\begin{enumerate}
+    \item \alg{The Row Picture} (What we learn in high school)
+    \item \geo{The Column Picture} (The most important concept in Linear Algebra)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{1. The Row Picture: Intersections}
+We can read the matrix row-by-row, translating each row into an equation:
+\[
+\begin{cases} \alg{2x - y = 1} \\ \alg{x + y = 5} \end{cases}
+\]
+\vspace{1em}
+
+\textbf{Geometric Meaning:}
+\begin{itemize}
+    \item Each equation represents a line in 2D (or a plane in 3D).
+    \item The solution $(x,y)$ is the \hl{intersection point} of all the lines/planes.
+\end{itemize}
+\emph{Note: In thousands of dimensions, finding multi-dimensional plane intersections is conceptually difficult.}
+\end{frame}
+
+\begin{frame}{2. The Column Picture: Linear Combinations}
+We slice the matrix vertically into columns, multiplying each variable by an entire column vector:
+\[
+x \begin{bmatrix} 2 \\ 1 \end{bmatrix} + y \begin{bmatrix} -1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 5 \end{bmatrix}
+\]
+\vspace{1em}
+
+\textbf{Geometric Meaning:}
+\begin{itemize}
+    \item We have two arrows (the columns).
+    \item We must find the right \emph{amounts} ($x, y$) to stretch these arrows so that when placed tip-to-tail, they reach the target $\vec{b} = (1,5)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Core Formula of Linear Algebra}
+\begin{keyidea}
+$A\vec{x}$ is exactly a \textbf{linear combination of the columns of $A$}.
+\end{keyidea}
+\[ A\vec{x} = x_1(\text{col } 1) + x_2(\text{col } 2) + \cdots + x_n(\text{col } n) \]
+
+\vspace{1em}
+This completely changes how we view matrices. A matrix is a collection of vectors, and multiplying by $\vec{x}$ just mixes them together!
+\end{frame}
+
+\begin{frame}{The Column Picture Visualized}
+\gatefig{figures/topic05_column_picture.pdf}{Column picture: Mixing columns $\vec{a}_1$ and $\vec{a}_2$ with weights $x_1, x_2$ to reach $\vec{b}$.}{fig:t5col}
+\end{frame}
+
+\section{The Representation Theorem}
+\begin{frame}{The Representation Theorem}
+What if we aren't using the standard basis?
+\begin{theorem}{Matrix Representation}{matrep}
+Given bases for $V$ and $W$, every linear map $T:V\to W$ is represented by a unique matrix $A$. 
+The $j$-th column of $A$ is the coordinate vector of where the $j$-th basis vector lands!
+\end{theorem}
+\end{frame}
+
+\begin{frame}{Reading the Columns}
+\gatefig{figures/topic05_matrix_columns.pdf}{The columns of $A$ tell you immediately where the basis vectors map to.}{fig:t5cols}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Size Matters}: An $m \times n$ matrix $A$ represents a map from $\R^n \to \R^m$. It takes vectors of size $n$, outputs vectors of size $m$.
+  \item \textbf{Existence of Solutions}: The system $A\vec{x} = \vec{b}$ has a solution \emph{if and only if} $\vec{b}$ lies in the span of the columns of $A$ (The Column Space).
+  \item \textbf{Matrix Multiplication}: $AB$ is just $A$ multiplying each column of $B$ separately. The $j$-th column of $AB$ is $A(j\text{-th col of } B)$.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      The column picture asks us to use the columns of $A$ as building blocks to reach a target destination $\vec{b}$.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      $A\vec{x}$ is a linear combination of the columns of $A$, weighted by the entries of $\vec{x}$. This is the most crucial definition in the course.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

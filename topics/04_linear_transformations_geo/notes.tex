@@ -1,0 +1,95 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{04}
+\newcommand{\TOPICTITLE}{Linear Transformations --- The Geometric View}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 01--03}
+\newcommand{\GATEWEIGHT}{High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Moving Space}
+\begin{geointro}\geo{Transformations as Functions}: In calculus, we study functions $f(x)$ that map a number to a number. In linear algebra, a \textbf{transformation} $T(\vec{v})$ maps a \emph{vector} to a \emph{vector}. 
+Geometrically, imagine $T$ grabbing the entire 2D plane and stretching, rotating, or squashing it. We specifically care about \alg{Linear} Transformations, which move space in a very strict, organized way:
+\begin{itemize}
+    \item \textbf{Lines remain lines} (no curving).
+    \item \textbf{The origin remains fixed} ($T(\vec{0}) = \vec{0}$).
+    \item \textbf{Grid lines remain parallel and evenly spaced}.
+\end{itemize}
+\end{geointro}
+
+\section{Formal Definition of a Linear Map}
+How do we mathematically encode "keeping grid lines parallel"? We demand that the transformation respects the two fundamental operations of vector spaces!
+
+\begin{definition}{Linear Transformation}{linmap}
+A transformation $T: V \to W$ is \textbf{linear} if for all vectors $\vec{u}, \vec{v} \in V$ and all scalars $c \in \R$:
+\begin{enumerate}
+    \item \alg{Additivity}: $T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})$
+    \item \alg{Homogeneity}: $T(c\vec{u}) = cT(\vec{u})$
+\end{enumerate}
+These can be combined into a single condition called \textbf{Superposition}:
+\[ T(a\vec{u} + b\vec{v}) = aT(\vec{u}) + bT(\vec{v}) \]
+\end{definition}
+
+\begin{theorem}{The Origin is Fixed}{origin_fixed}
+If $T$ is linear, then $T(\vec{0}) = \vec{0}$.
+\end{theorem}
+\begin{proof}
+Applying homogeneity with $c=0$: $T(0\vec{v}) = 0T(\vec{v})$. 
+Since $0\vec{v} = \vec{0}$ and $0T(\vec{v}) = \vec{0}$, we get $T(\vec{0}) = \vec{0}$. $\square$
+\end{proof}
+
+\section{The Dictionary: Transformations and Matrices}
+Any linear transformation from $\R^n$ to $\R^m$ can be encoded entirely by where it sends the \textbf{basis vectors} (like $\hat{\imath}$ and $\hat{\jmath}$).
+If we know $T(\hat{\imath})$ and $T(\hat{\jmath})$, we know where \emph{any} vector $(x,y)$ goes because:
+\[ T\left(\begin{psmallmatrix}x\\y\end{psmallmatrix}\right) = T(x\hat{\imath} + y\hat{\jmath}) = xT(\hat{\imath}) + yT(\hat{\jmath}) \]
+We pack $T(\hat{\imath})$ and $T(\hat{\jmath})$ into the \textbf{columns} of a matrix $A$!
+
+\section{Geometric Examples}
+\subsection{Rotation ($S0(2)$)}
+To rotate space counter-clockwise by $\theta$:
+Where does $\hat{\imath} = \begin{psmallmatrix}1\\0\end{psmallmatrix}$ go? To $\begin{psmallmatrix}\cos\theta\\\sin\theta\end{psmallmatrix}$. \\
+Where does $\hat{\jmath} = \begin{psmallmatrix}0\\1\end{psmallmatrix}$ go? To $\begin{psmallmatrix}-\sin\theta\\\cos\theta\end{psmallmatrix}$. \\
+\[ \text{Rotation Matrix: } R_\theta = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix} \]
+\gatefig{figures/topic04_rotation.pdf}{Rotation by $45^\circ$. Rigid motion, preserves lengths and angles.}{fig:t4rot}
+
+\subsection{Shear}
+A shear pushes the top of a square sideways, leaving the bottom fixed.
+$\hat{\imath} \to \begin{psmallmatrix}1\\0\end{psmallmatrix}$ (fixed), but $\hat{\jmath} \to \begin{psmallmatrix}k\\1\end{psmallmatrix}$. 
+\[ \text{Shear Matrix: } S_x = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix} \]
+\gatefig{figures/topic04_shear.pdf}{Shear: straight lines stay straight, angles change. Area is preserved!}{fig:t4shear}
+
+\subsection{Projections and Collapses}
+If a matrix lacks full rank, it squashes the 2D plane down to a 1D line (or 0D point). This destroys information; the transformation is \textbf{not invertible} ($\det(A) = 0$).
+\gatefig{figures/topic04_collapse.pdf}{Rank-1 map: The entire plane collapses to a single line.}{fig:t4col}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Non-Linear Traps}: Transformations like $T(x,y) = (x+1, y)$ (translation) or $T(x,y) = (x^2, y)$ are \textbf{not linear}. Translation fails $T(\vec{0})=\vec{0}$.
+  \item \textbf{Composition = Multiplication}: Applying transformation $A$ then transformation $B$ is the matrix multiplication $BA$. Notice the order! $BA\vec{x}$ means $A$ operates first.
+  \item \textbf{Determinant = Area Scaling}: The determinant of the transformation matrix tells you how area changes. $\det(R_\theta) = \cos^2\theta + \sin^2\theta = 1$ (area is preserved).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

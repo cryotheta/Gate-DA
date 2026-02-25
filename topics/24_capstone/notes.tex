@@ -1,0 +1,69 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{24}
+\newcommand{\TOPICTITLE}{Capstone --- Unified View \& GATE Strategy}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{All previous topics}
+\newcommand{\GATEWEIGHT}{All topics}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{The Unified Picture: Geometry meets Algebra}
+\begin{geointro}\geo{Two sides of the same coin}: 
+Linear algebra is really the study of \textbf{Linear Maps} between vector spaces.
+But writing $T(\vec{x} + c\vec{y}) = T(\vec{x}) + cT(\vec{y})$ gets tedious.
+So we invented \textbf{Matrices} to represent these maps computationally.
+
+Every single theorem we learned has both a geometric face and an algebraic face:
+\begin{itemize}
+    \item \textbf{Geometry:} The transformation squashes the space flat.
+    \item \textbf{Algebra:} The determinant of the matrix is zero.
+    \item \textbf{Geometry:} The transformation only stretches this particular vector.
+    \item \textbf{Algebra:} We found an eigenvector $A\vec{x} = \lambda\vec{x}$.
+\end{itemize}
+\end{geointro}
+
+\gatefig{figures/topic24_concept_map.pdf}{The grand map of Linear Algebra. The central pillar is $A\vec{x}=\vec{b}$. To the left, we look at spaces and orthogonality. To the right, we break the matrix apart (Factorizations).}{fig:t24map}
+
+\section{The Core Transformation Diagram (The Big Picture)}
+Every matrix $A \in \R^{m\times n}$ takes vectors from the Domain ($\R^n$) and lands them in the Codomain ($\R^m$).
+The \textbf{Fundamental Theorem of Linear Algebra} tells us these spaces are perfectly divided into orthogonal subspaces:
+
+\begin{align*}
+  \text{Domain } \R^n    &= \row(A) \oplus \nul(A)        & &\text{(Rank + Nullity = } n\text{)} \\
+  \text{Codomain } \R^m  &= \col(A) \oplus \nul(A\T)      & &\text{(Rank + Left-Nullity = } m\text{)}
+\end{align*}
+\textbf{The SVD completes this picture:} It finds an orthogonal basis $\vec{v}_i$ for the Domain that maps perfectly, one-to-one, onto an orthogonal basis $\vec{u}_i$ for the Codomain, scaled by $\sigma_i$.
+
+\section{GATE Strategy: How to Attack Linear Algebra Questions}
+\begin{tcolorbox}[gatestyle,title={GATE DA Strategy Cheat Sheet}]
+\begin{enumerate}
+  \item \textbf{Identify the Matrix Type Early}: The moment you see a matrix, ask: Is it Symmetric ($A=A\T$)? Orthogonal ($A\T A = I$)? Idempotent ($A^2=A$)? Positive Definite ($\lambda > 0$)? Every type has massive shortcuts attached to it.
+  \item \textbf{The Golden Trace/Det Rules}: NEVER compute eigenvalues via the characteristic equation if you don't have to. Use:
+  \[ \hl{\tr(A) = \sum \lambda_i} \qquad \hl{\det(A) = \prod \lambda_i} \]
+  \item \textbf{Rank is Everything}: Rank is the number of pivots, the number of independent columns, the dimension of the column space, and the number of non-zero singular values. If a matrix is $n \times n$ and rank $< n$, exactly one eigenvalue MUST be $0$.
+  \item \textbf{Sanity Check with Geometry}: If the algebra looks horrible, draw a 2D picture. If a matrix $P$ projects onto a line, then of course $P^{100} = P$. If a matrix $Q$ rotates by $90^\circ$, then of course $Q^4 = I$. Let geometry guide the algebra.
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for comprehensive review exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

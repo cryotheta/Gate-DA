@@ -1,0 +1,187 @@
+% problem_set_template.tex — Problem Set Template for GATE DA Curriculum
+% ============================================================================
+% Copy to topics/NN_name/problem_set.tex and fill in problems.
+% Compile with: latexmk -pdf problem_set.tex
+
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{../../../templates/preamble}
+
+% ── Topic metadata ───────────────────────────────────────────────────────────
+\newcommand{\TOPICNUM}{01}
+\newcommand{\TOPICTITLE}{Vector Spaces — Axioms \& Geometric Intuition}
+
+% ── Problem numbering ────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\newcounter{probnum}
+\newenvironment{problem}[2][]{%
+  \stepcounter{probnum}%
+  \par\medskip
+  \noindent
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=white, colframe=neutralgray!40,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    title={\textbf{Problem~\theprobnum}\ifx&#1&\else\ \textbf{(#1)}\fi
+           \hfill#2},
+    fonttitle=\small\bfseries,
+    attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={colback=neutralgray!20, colframe=neutralgray!40},
+  ]
+}{%
+  \end{tcolorbox}%
+}
+
+% Difficulty stars shortcuts
+\newcommand{\E}{\easy}
+\newcommand{\M}{\medium}
+\newcommand{\H}{\hard}
+
+\newcommand{\ans}[1]{\par\medskip\noindent\textcolor{gategreen}{\textbf{Answer:} #1}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── Header ────────────────────────────────────────────────────────────────────
+\begin{center}
+  {\large\textsf{GATE DA $\cdot$ Linear Algebra}}\\[4pt]
+  {\LARGE\bfseries Problem Set \TOPICNUM}\\[4pt]
+  {\large \TOPICTITLE}\\[6pt]
+  \rule{0.85\linewidth}{0.4pt}\\[4pt]
+  {\small
+    \easy\ Easy \quad \medium\ Medium \quad \hard\ Hard \quad
+    \textcolor{gategreen}{\textsf{[GATE DA/MA YYYY]}} = Previous Year Question
+  }
+\end{center}
+\vspace{1em}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Conceptual Problems}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{problem}[\geo{Geometric}]{\E}
+Give a geometric description of the vector space $\R^2$.
+Explain, in terms of arrows, what addition and scalar multiplication mean,
+and why the set is ``closed.''
+\end{problem}
+
+\begin{problem}[\alg{Algebraic}]{\E}
+State all eight axioms of a vector space.
+For each axiom, give the corresponding geometric meaning in $\R^2$.
+\end{problem}
+
+\begin{problem}[\alg{Algebraic}]{\M}
+Prove from the vector space axioms that:
+\begin{enumerate}[label=(\alph*)]
+  \item The zero vector $\vec{0}$ is unique.
+  \item $0\cdot\vec{v} = \vec{0}$ for all $\vec{v}\in V$.
+  \item $(-1)\cdot\vec{v} = -\vec{v}$ for all $\vec{v}\in V$.
+\end{enumerate}
+\end{problem}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Computational / Verification Problems}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{problem}[\alg{Algebraic}]{\M}
+Determine whether each of the following sets, with the given operations,
+forms a vector space over $\R$.  If not, state which axiom(s) fail.
+\begin{enumerate}[label=(\alph*)]
+  \item $V = \{(x,y)\in\R^2 : x+y=0\}$, standard operations.
+  \item $V = \{(x,y)\in\R^2 : x+y=1\}$, standard operations.
+  \item $V = \{f : \R\to\R \mid f(0)=0\}$, pointwise operations.
+  \item $V = \{A\in M_{2\times 2}(\R) : A\T = A\}$ (symmetric matrices).
+  \item $V = \{p(x)\in\mathcal{P}_3 : p(1) = 0\}$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\geo{Geometric}]{\M}
+Consider $V = M_{2\times 2}(\R)$ (all $2\times 2$ real matrices).
+\begin{enumerate}[label=(\alph*)]
+  \item What is the dimension of $V$?
+  \item Exhibit a basis for $V$.
+  \item Identify $V$ with $\R^k$ for the appropriate $k$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\alg{Algebraic}]{\M}
+The set $\mathcal{P}_n$ of polynomials of degree \emph{at most} $n$ is a
+vector space. Show that $\mathcal{Q}_n = \{p \in \mathcal{P}_n : \deg p = n\}$
+(polynomials of degree \emph{exactly} $n$) is \textbf{not} a vector space.
+\end{problem}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{GATE Previous Year Questions}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{problem}[\gate{GATE-style}]{\M}
+\gateyear{2022} (adapted)\\
+Which of the following is \textbf{not} a vector space over $\R$?
+\begin{enumerate}[label=(\Alph*)]
+  \item $\{(x,y,z)\in\R^3 : 2x-y+z = 0\}$
+  \item $\{(x,y)\in\R^2 : xy=0\}$
+  \item $\{A\in M_{2\times 2}(\R) : \tr(A)=0\}$
+  \item $\{p\in\mathcal{P}_2 : p(0)=0\}$
+\end{enumerate}
+\ans{(B) — not closed: $(1,0)+(0,1)=(1,1)$ and $1\cdot1\ne0$.}
+\end{problem}
+
+\begin{problem}[\gate{GATE-style}]{\M}
+\gateyear{2023} (adapted)\\
+Let $V = \{(x,y,z)\in\R^3 : ax+by+cz=0\}$ where $(a,b,c)\ne(0,0,0)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $V$ is a vector space (a subspace of $\R^3$).
+  \item What is the dimension of $V$?
+  \item \geo{Geometrically}, what does $V$ look like in $\R^3$?
+\end{enumerate}
+\ans{(b) $\dim V = 2$. (c) A plane through the origin.}
+\end{problem}
+
+\begin{problem}[\gate{GATE-style}]{\H}
+\gateyear{2024} (adapted)\\
+Consider $W = \{(x_1,x_2,x_3,x_4)\in\R^4 : x_1+x_2=0 \text{ and } x_3-x_4=0\}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Verify that $W$ is a vector space.
+  \item Find a basis for $W$ and state $\dim W$.
+  \item Find a basis for $W^\perp$ (the orthogonal complement in $\R^4$).
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\gate{GATE-style}]{\H}
+Which of the following sets of functions $f:\R\to\R$ form a vector space
+under pointwise addition and scalar multiplication?
+\begin{enumerate}[label=(\Alph*)]
+  \item $\{f : f(x)=ax^2+b,\ a,b\in\R\}$
+  \item $\{f : f(x)=ae^x,\ a\in\R\}$
+  \item $\{f : f(x)\ge 0 \text{ for all } x\}$
+  \item $\{f : f \text{ is differentiable and } f'(0)=1\}$
+\end{enumerate}
+\ans{(A) and (B). (C) fails scalar mult by $-1$. (D) fails zero vector ($f'(0)=1\ne0$).}
+\end{problem}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Challenge}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{problem}[\alg{Algebraic} + \geo{Geometric}]{\H}
+Let $V$ be \emph{any} vector space over $\R$.  Define a new operation
+$\vec{u} \oplus \vec{v} = \vec{u}+\vec{v}+\vec{c}$ for a fixed $\vec{c}\in V$,
+and $a \odot \vec{v} = a\vec{v} + (a-1)\vec{c}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $(V, \oplus, \odot)$ is also a vector space.
+  \item What is the ``zero vector'' in this new space?
+  \item \geo{Geometrically}, what transformation is being applied to $V$?
+\end{enumerate}
+\textit{(This illustrates that the same underlying set can carry multiple vector space structures.)}
+\end{problem}
+
+\vspace{2em}
+\hrule
+\vspace{0.5em}
+\noindent\small
+Figures: \texttt{engine/examples/topic01\_figs.py} \quad
+Notes: \texttt{notes.pdf} \quad
+Solution slides: \texttt{slides\_problems.pdf}
+
+\end{document}

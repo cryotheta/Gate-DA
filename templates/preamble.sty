@@ -1,0 +1,192 @@
+% preamble.sty — Shared macro package for GATE DA Linear Algebra Curriculum
+% ============================================================================
+% Use: \usepackage{../../../templates/preamble} in each topic .tex file
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preamble}[2026/02/21 GATE DA Curriculum Shared Preamble]
+
+% ── Core packages ──────────────────────────────────────────────────────────
+\RequirePackage{amsmath, amssymb, amsthm}
+\RequirePackage{mathtools}          % dcases, etc.
+\RequirePackage{bm}                 % bold math \bm{}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\RequirePackage{booktabs}           % nice tables
+\RequirePackage{enumitem}           % list control
+\RequirePackage{tcolorbox}          % coloured theorem boxes
+\RequirePackage{mdframed}
+\RequirePackage{geometry}
+\RequirePackage{microtype}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{float}
+\RequirePackage{tikz}               % for inline simple diagrams only
+\usetikzlibrary{arrows.meta, calc, matrix, positioning, shapes.geometric}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+% ── Brand Colors ───────────────────────────────────────────────────────────
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightgray}{HTML}{F5F5F5}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{boxborder}{HTML}{2E6EBF}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\definecolor{gatebg}{HTML}{EEFBF2}
+
+% ── Dual-view annotation commands ─────────────────────────────────────────
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}    % geometric framing
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}               % algebraic form
+\newcommand{\gate}[1]{\textcolor{gategreen}{\textbf{\textsc{[Gate]}} #1}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+
+% ── Common Math Notation ───────────────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}         % generic field
+
+% Vectors and matrices
+\renewcommand{\vec}[1]{\bm{#1}}     % bold vector
+\newcommand{\mat}[1]{\mathbf{#1}}   % bold matrix
+\newcommand{\T}{^{\mathsf{T}}}      % transpose
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}      % pseudoinverse / Moore-Penrose
+
+% Spaces / maps
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+% Norms / inner products
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\inner}[2]{\langle #1,\, #2 \rangle}
+
+% Projection
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\, #1}
+
+% Eigenvalues
+\newcommand{\eig}{\operatorname{eig}}
+
+% ── Theorem Environments ──────────────────────────────────────────────────
+\tcbuselibrary{theorems, skins, breakable}
+
+\tcbset{
+  defstyle/.style={
+    enhanced, breakable,
+    colback=boxbg, colframe=boxborder,
+    fonttitle=\bfseries, separator sign none,
+    description delimiters parenthesis,
+  },
+  thmstyle/.style={
+    enhanced, breakable,
+    colback=proofbg, colframe=algebraicred!60,
+    fonttitle=\bfseries, separator sign none,
+  },
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+
+\newtcbtheorem[number within=section]{definition}{Definition}{defstyle}{def}
+\newtcbtheorem[use counter from=definition]{theorem}{Theorem}{thmstyle}{thm}
+\newtcbtheorem[use counter from=definition]{lemma}{Lemma}{thmstyle}{lem}
+\newtcbtheorem[use counter from=definition]{corollary}{Corollary}{thmstyle}{cor}
+\newtcbtheorem[use counter from=definition]{proposition}{Proposition}{thmstyle}{prop}
+\newtcbtheorem[number within=section]{example}{Example}{
+  enhanced, breakable,
+  colback=white, colframe=neutralgray!40,
+  fonttitle=\bfseries,
+}{ex}
+
+\newtcolorbox{gateinsight}{
+  gatestyle,
+  title={\faGraduationCap\enspace GATE Insight},
+  before upper={\parindent=1em},
+}
+
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+
+% Proof environment styling
+\renewenvironment{proof}[1][\proofname]{%
+  \begin{mdframed}[backgroundcolor=proofbg, linecolor=algebraicred!40,
+                   linewidth=1pt, leftmargin=0pt, rightmargin=0pt,
+                   innertopmargin=4pt, innerbottommargin=4pt]
+  \textit{Proof.}\enspace
+}{%
+  \hfill$\blacksquare$
+  \end{mdframed}
+}
+
+% Remark environment
+\newenvironment{remark}{\par\medskip\noindent\textit{Remark.}\enspace}{\par\medskip}
+
+% ── Figures ──────────────────────────────────────────────────────────────
+% All figures come from the engine. Standard inclusion:
+%   \gatefig{figures/foo.pdf}{Caption text.}{fig:foo}
+\newcommand{\gatefig}[3]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth,height=0.35\textheight,keepaspectratio]{#1}
+    \caption{#2}
+    \label{#3}
+  \end{figure}%
+}
+
+\newcommand{\gatefigtwo}[5]{%  two side-by-side figures
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+      \centering\includegraphics[width=\textwidth]{#1}
+      \caption{#2}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.47\textwidth}
+      \centering\includegraphics[width=\textwidth]{#3}
+      \caption{#4}
+    \end{subfigure}
+    \label{#5}
+  \end{figure}%
+}
+
+% ── GATE Difficulty Stars ─────────────────────────────────────────────────
+\newcommand{\easy}{{\color{gategreen}$\star\circ\circ$}}
+\newcommand{\medium}{{\color{highlightorange}$\star\star\circ$}}
+\newcommand{\hard}{{\color{algebraicred}$\star\star\star$}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+
+% ── Hyperref setup ─────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = geometricblue,
+  citecolor  = neutralgray,
+  urlcolor   = geometricblue,
+}

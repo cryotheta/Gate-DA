@@ -1,0 +1,82 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{16}
+\newcommand{\TOPICTITLE}{Projections \& Projection Matrices}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 13--15}
+\newcommand{\GATEWEIGHT}{Very High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Finding the Closest Point}
+\begin{geointro}\geo{The Idea of a Shadow}: 
+Suppose you have a vector $\vec{b}$ hanging in 3D space, and a flat 2D plane (a subspace). $\vec{b}$ doesn't live on the plane. What is the \emph{closest} point on the plane to $\vec{b}$?
+Geometrically, it's the element directly "under" $\vec{b}$. If we shine a light straight down, the shadow of $\vec{b}$ on the plane is the \textbf{Projection} $\vec{p}$. The vector connecting the shadow to the original point is the \textbf{Error} $\vec{e}$. The key insight is that the error is always exactly perpendicular to the plane!
+\end{geointro}
+
+\gatefig{figures/topic16_projection.pdf}{The vector $\vec{b}$ is "split" into two pieces: $\vec{p}$ (lives in the subspace) and $\vec{e}$ (is exactly orthogonal to the subspace).}{fig:t16proj}
+
+\section{Projection onto a Line (1D)}
+Let's project $\vec{b}$ onto a 1D line defined by a vector $\vec{a}$. 
+The projection is some multiple of $\vec{a}$: \quad $\vec{p} = \hat{x} \vec{a}$.
+Because the error $\vec{e} = \vec{b} - \hat{x}\vec{a}$ is orthogonal to $\vec{a}$, we know $\vec{a}\T (\vec{b} - \hat{x}\vec{a}) = 0$.
+Solving for the scalar $\hat{x}$ gives:
+\[ \hat{x} = \frac{\vec{a}\T \vec{b}}{\vec{a}\T \vec{a}} \]
+Thus, the actual projection vector is: 
+\[ \vec{p} = \vec{a}\hat{x} = \vec{a} \frac{\vec{a}\T \vec{b}}{\vec{a}\T \vec{a}} = \left( \frac{\vec{a}\vec{a}\T}{\vec{a}\T\vec{a}} \right) \vec{b} = P \vec{b} \]
+The matrix $P = \frac{\vec{a}\vec{a}\T}{\vec{a}\T\vec{a}}$ is the \textbf{Projection Matrix} onto the line.
+
+\section{Projection onto a Subspace ($n$-D)}
+Now, instead of a line, we have a whole subspace defined as the Column Space of a matrix $A$.
+We want to project $\vec{b}$ onto $\col(A)$. The projection is $\vec{p} = A\hat{x}$.
+Again, the error $\vec{e} = \vec{b} - A\hat{\vec{x}}$ must be orthogonal to \emph{every} column of $A$. Therefore:
+\[ A\T (\vec{b} - A\hat{\vec{x}}) = \vec{0} \]
+\begin{theorem}{The Normal Equations}{normeq}
+To find the closest point in $\col(A)$ to $\vec{b}$, solve the Normal Equations for $\hat{\vec{x}}$:
+\[ \hl{A\T A \hat{\vec{x}} = A\T \vec{b}} \]
+\end{theorem}
+Assuming $A$ has independent columns, $A\T A$ is invertible, so $\hat{\vec{x}} = (A\T A)\inv A\T \vec{b}$.
+The projection vector is $\vec{p} = A\hat{\vec{x}}$, which gives us our master formula:
+\[ \vec{p} = \underbrace{A(A\T A)\inv A\T}_{P} \vec{b} \]
+
+\section{Properties of Projection Matrices}
+Any valid projection matrix $P$ must be both Idempotent and Symmetric.
+\begin{theorem}{Properties of $P$}{projprop}
+\begin{enumerate}
+    \item \textbf{$P^2 = P$ (Idempotency)}: Projecting a second time does nothing. If you are already on the plane, your shadow is just yourself!
+    \item \textbf{$P\T = P$ (Symmetry)}: The projection matrix equals its own transpose.
+\end{enumerate}
+\end{theorem}
+
+\gatefig{figures/topic16_idempotent_geo.pdf}{The geometry of $P^2=P$. Once flattened onto the subspace, further applications of $P$ leave the vector unmoved.}{fig:t16idemp}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{1D Trick}: The 1D projection matrix is $P = \frac{\vec{a}\vec{a}^T}{\norm{\vec{a}}^2}$. Note that the numerator is an \textbf{Outer Product} (a matrix), while the denominator is an \textbf{Inner Product} (a scalar).
+    \item \textbf{Complementary Projection}: If $P$ projects onto a subspace $S$, then \hl{$I - P$} projects onto the orthogonal complement $S^\perp$.
+    \item \textbf{Eigenvalues}: Because $P^2 = P$, the only possible eigenvalues for ANY projection matrix are \hl{$\lambda = 0$} and \hl{$\lambda = 1$}.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

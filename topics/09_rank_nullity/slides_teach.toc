@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{Geometric Motivation}{3}{0}{1}
+\beamer@sectionintoc {2}{The Rank-Nullity Theorem}{5}{0}{2}
+\beamer@sectionintoc {3}{The Four Fundamental Subspaces}{7}{0}{3}
+\beamer@sectionintoc {4}{GATE Notes}{11}{0}{4}

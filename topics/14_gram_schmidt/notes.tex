@@ -1,0 +1,75 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{14}
+\newcommand{\TOPICTITLE}{Gram-Schmidt \& QR Decomposition}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topic 13}
+\newcommand{\GATEWEIGHT}{Medium-High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Fixing a Wonky Basis}
+\begin{geointro}\geo{Why do we need Gram-Schmidt?}: 
+A basis gives us a coordinate system for a space. However, not all bases are created equal. A "wonky" basis (vectors point at awkward, acute angles) makes coordinates hard to find and distances hard to compute.
+We want the gold standard: an \textbf{Orthonormal Basis} (mutually perpendicular unit vectors). The Gram-Schmidt process is an algorithm that takes any wonky basis and incrementally "straightens it out" into a perfect grid, without changing the span.
+\end{geointro}
+
+\gatefig{figures/topic14_gram_schmidt.pdf}{The Gram-Schmidt Process: Keep the first vector. For the second, project it onto the first and keep only the perpendicular error. Repeat.}{fig:t14gs}
+
+\section{The Gram-Schmidt Algorithm}
+Given a set of linearly independent vectors $\{\vec{a}_1, \vec{a}_2, \dots, \vec{a}_k\}$, we want to produce an orthogonal set $\{\vec{u}_1, \vec{u}_2, \dots, \vec{u}_k\}$ that spans the exact same space.
+
+\textbf{The Step-by-Step Logic:}
+\begin{enumerate}
+    \item \textbf{Start}: Let $\vec{u}_1 = \vec{a}_1$. (We just establish the first axis).
+    \item \textbf{Subtract the shadow}: For $\vec{a}_2$, it likely has some component pointing in the direction of $\vec{u}_1$. We subtract that projection to get a purely perpendicular vector $\vec{u}_2$:
+    \[ \vec{u}_2 = \vec{a}_2 - \operatorname{proj}_{\vec{u}_1}(\vec{a}_2) = \vec{a}_2 - \frac{\inner{\vec{a}_2}{\vec{u}_1}}{\inner{\vec{u}_1}{\vec{u}_1}} \vec{u}_1 \]
+    \item \textbf{General Step}: For any vector $\vec{a}_i$, subtract its projections onto \emph{all} previously found orthogonal directions $\vec{u}_1 \dots \vec{u}_{i-1}$:
+    \[ \vec{u}_i = \vec{a}_i - \sum_{j=1}^{i-1} \frac{\inner{\vec{a}_i}{\vec{u}_j}}{\inner{\vec{u}_j}{\vec{u}_j}} \vec{u}_j \]
+    \item \textbf{Normalize}: Divide each $\vec{u}_i$ by its length ($\vec{e}_i = \vec{u}_i / \norm{\vec{u}_i}$) to make them an \emph{Orthonormal} set.
+\end{enumerate}
+
+\section{QR Decomposition}
+If we put our original vectors in the columns of a matrix $A$, Gram-Schmidt can be written as a magical matrix multiplication: $A = QR$.
+
+\begin{theorem}{QR Decomposition}{qr}
+Any matrix $A$ with linearly independent columns can be factored as $A = QR$, where:
+\begin{itemize}
+    \item $Q$ is a matrix with \textbf{Orthonormal columns} ($\vec{e}_1, \vec{e}_2, \dots$). Thus $Q\T Q = I$.
+    \item $R$ is an \textbf{Upper Triangular} matrix containing all the projection coefficients $\inner{\vec{a}_i}{\vec{e}_j}$.
+\end{itemize}
+\end{theorem}
+Because $A$ vectors are built only from previously computed $Q$ vectors, $R$ must be upper triangular!
+
+\gatefig{figures/topic14_qr_structure.pdf}{The Matrix Equation $A = QR$ encodes the entire history of the Gram-Schmidt process.}{fig:t14qr}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{2D Gram-Schmidt}: Usually, GATE asks to apply Gram-Schmidt to just two vectors ($\vec{a}, \vec{b}$). It's just one step: $\vec{u}_1 = \vec{a}$, and $\vec{u}_2 = \vec{b} - (\text{proj of } \vec{b} \text{ on } \vec{a})$.
+  \item \textbf{Finding R}: Since $A = QR$ and $Q\T Q = I$, multiplying by $Q\T$ gives \hl{$R = Q\T A$}. This is incredibly fast if you already know $Q$ and $A$.
+  \item \textbf{Determinants}: Since $Q$ is orthogonal ($\det Q = \pm 1$) and $R$ is triangular, $|\det A| = |\det R| = \text{product of the main diagonal elements of } R$.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

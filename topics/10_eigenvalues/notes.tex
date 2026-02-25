@@ -1,0 +1,81 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{10}
+\newcommand{\TOPICTITLE}{Eigenvalues \& Eigenvectors --- The Geometric View}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 07--09}
+\newcommand{\GATEWEIGHT}{Very High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: The Invariant Directions}
+\begin{geointro}\geo{Which vectors don't get knocked off their span?}: 
+When you apply a generic linear transformation $A$ to a space, it skews, stretches, and rotates vectors. Most vectors get knocked completely off their original line.
+However, for many transformations, there are a few special directions that \textbf{stay exactly on their own line}. They might get stretched (or shrunk, or flipped), but their direction is invariant.
+
+These special vectors are the \textbf{Eigenvectors} ("eigen" = characteristic/own). The scaling factor they experience is their \textbf{Eigenvalue} ($\lambda$).
+\end{geointro}
+
+\gatefig{figures/topic10_eigenvector_def.pdf}{Notice how the red vector is merely scaled ($A\vec{v} = \lambda\vec{v}$), while the blue vector is knocked off its original span.}{fig:t10eig}
+
+\section{The Core Definition}
+\begin{definition}{Eigenvalue and Eigenvector}{eigdef}
+A non-zero vector $\vec{v}$ is an \textbf{eigenvector} of a square matrix $A$ with \textbf{eigenvalue} $\lambda$ (a scalar) if:
+\[ A\vec{v} = \lambda\vec{v} \]
+\end{definition}
+\textbf{Note}: $\vec{v}$ must be non-zero (otherwise $\vec{0} = \vec{0}$ is trivially true for any $\lambda$). But $\lambda$ \emph{can} be zero (meaning the eigenvector gets crushed to the origin, sitting in the Null Space).
+
+\section{Finding Eigenvalues: The Characteristic Equation}
+How do we find these $\lambda$s and $\vec{v}$s? We rearrange the defining equation:
+\begin{align*}
+    A\vec{v} &= \lambda\vec{v} \\
+    A\vec{v} - \lambda I\vec{v} &= \vec{0} \\
+    (A - \lambda I)\vec{v} &= \vec{0}
+\end{align*}
+For $\vec{v}$ to be non-zero, the matrix $(A - \lambda I)$ must have a non-trivial Null Space. This means $(A - \lambda I)$ must be \emph{singular} (not invertible).
+Therefore, its determinant must be zero:
+\begin{theorem}{The Characteristic Equation}{chareq}
+To find the eigenvalues of $A$, solve the polynomial equation:
+\[ \det(A - \lambda I) = 0 \]
+\end{theorem}
+This is an $n$-th degree polynomial for an $n \times n$ matrix, meaning every $n \times n$ matrix has exactly $n$ eigenvalues (though some may be complex or repeated).
+
+\gatefig{figures/topic10_eigenspaces.pdf}{The Eigenspace corresponding to $\lambda$ is the Null Space of $(A - \lambda I)$. It forms a line (or plane) through the origin.}{fig:t10esp}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+Eigenvalue properties are the \textbf{most heavily tested} concept in GATE DA Linear Algebra. Memorize these shortcuts:
+\begin{itemize}
+  \item \textbf{Trace}: The sum of the main diagonal elements equals the sum of the eigenvalues: $\tr(A) = \sum \lambda_i$.
+  \item \textbf{Determinant}: The determinant equals the product of the eigenvalues: $\det(A) = \prod \lambda_i$.
+  \item \textbf{Matrix Operations}: If $A$ has eigenvalue $\lambda$ with eigenvector $\vec{v}$:
+    \begin{itemize}
+        \item $A^k$ has eigenvalue $\lambda^k$ (same eigenvector $\vec{v}$).
+        \item $A^{-1}$ has eigenvalue $1/\lambda$ (if $A$ is invertible).
+        \item $A + cI$ has eigenvalue $\lambda + c$.
+    \end{itemize}
+  \item \textbf{Triangular/Diagonal Matrices}: The eigenvalues are simply the entries on the main diagonal!
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

@@ -1,0 +1,5 @@
+\beamer@sectionintoc {1}{Diagonalization}{3}{0}{1}
+\beamer@sectionintoc {2}{AM vs. GM}{4}{0}{2}
+\beamer@sectionintoc {3}{Powers of Matrices}{5}{0}{3}
+\beamer@sectionintoc {4}{Spectral Theorem}{6}{0}{4}
+\beamer@sectionintoc {5}{GATE Notes}{7}{0}{5}

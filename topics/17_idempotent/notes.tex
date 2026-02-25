@@ -1,0 +1,79 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{17}
+\newcommand{\TOPICTITLE}{Idempotent Matrices}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 07, 16}
+\newcommand{\GATEWEIGHT}{Medium}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: The "Do It Once" Matrices}
+\begin{geointro}\geo{Why apply it twice if nothing changes?}: 
+Imagine a transformation that flattens a 3D object onto a 2D shadow on the floor. If you take that 2D shadow and apply the flattening transformation \emph{again}, nothing happens to it! The shadow is already on the floor. 
+
+Mathematically, applying the transformation twice is the same as applying it once. Matrices with this property are called \textbf{Idempotent}. They act as projections.
+\end{geointro}
+
+\gatefig{figures/topic17_spectrum.pdf}{The defining feature of idempotent matrices: $A^2 = A$.}{fig:t17spec}
+
+\section{The Algebraic Definition and Eigenvalues}
+\begin{definition}{Idempotent Matrix}{idem}
+A square matrix $A$ is idempotent if and only if:
+\[ A^2 = A \]
+\end{definition}
+
+If we apply the definition to the eigenvalue equation $A\vec{x} = \lambda\vec{x}$, we discover something beautiful:
+\begin{align*}
+    A^2\vec{x} &= A(A\vec{x}) = A(\lambda\vec{x}) = \lambda(A\vec{x}) = \lambda^2\vec{x}
+\end{align*}
+But since $A^2 = A$, we must also have $A^2\vec{x} = A\vec{x} = \lambda\vec{x}$. \\
+Therefore, $\lambda^2\vec{x} = \lambda\vec{x}$. Since $\vec{x} \neq \vec{0}$, we have $\lambda^2 = \lambda$, which implies \alg{$\lambda = 0$ or $\lambda = 1$}.
+
+\begin{theorem}{Eigenvalues of Idempotent Matrices}{ideigvals}
+All eigenvalues of an idempotent matrix are either exactly $0$ or exactly $1$. 
+\end{theorem}
+Geometrically, this makes sense for a projection! Values either survive perfectly ($\lambda=1$, the floor) or get crushed completely ($\lambda=0$, the vertical height).
+
+\section{Crucial Properties}
+Idempotent matrices have extremely rigid and testable properties.
+\begin{theorem}{Idempotent Properties}{idprop}
+For an idempotent matrix $A$ of size $n \times n$:
+\begin{enumerate}
+    \item \textbf{Trace = Rank:} Because the eigenvalues are only 1s and 0s, and the trace is the sum of eigenvalues, $\tr(A)$ exactly equals the number of 1s. Since diagonalizable matrices have rank equal to the number of non-zero eigenvalues: \hl{$\tr(A) = \rank(A)$}.
+    \item \textbf{Identity Complement:} If $A$ is idempotent, then $(I - A)$ is also idempotent. 
+    \emph{Proof:} $(I-A)^2 = I - 2A + A^2 = I - 2A + A = I - A$.
+    \item \textbf{Complement Rank:} $\rank(A) + \rank(I-A) = n$.
+\end{enumerate}
+\end{theorem}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{The Rank-Trace Cheat Code}: If a question tells you $A^2=A$, and asks for the rank, just compute the trace! Summing the main diagonal is trivial.
+  \item \textbf{Determinant}: Since the eigenvalues are 0 and 1, the determinant (product of eigenvalues) \emph{must} be $0$ or $1$. In fact, $\det(A)=1$ only if $A=I$. Otherwise, all proper idempotent matrices are singular ($\det(A)=0$).
+  \item \textbf{Symmetric + Idempotent = Orthogonal Projection}: If a matrix is both idempotent ($A^2=A$) AND symmetric ($A^T=A$), it represents an \textbf{orthogonal} projection onto its column space.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

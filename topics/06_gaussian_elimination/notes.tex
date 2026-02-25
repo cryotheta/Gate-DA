@@ -1,0 +1,78 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{06}
+\newcommand{\TOPICTITLE}{Systems of Linear Equations \& Gaussian Elimination}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 04--05}
+\newcommand{\GATEWEIGHT}{Very High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Simplifying Intersections}
+\begin{geointro}\geo{Why Eliminate?}: 
+When we look at a system of linear equations $A\vec{x} = \vec{b}$, the row picture tells us we are looking for the intersection of multiple planes. 
+Finding where three tilted planes intersect in 3D is visually and algebraically difficult. \textbf{Gaussian Elimination} is fundamentally about swapping these complicated, tilted planes for orthogonal, simple planes (like $x=2, y=3$) \emph{without changing the intersection point}.
+\end{geointro}
+
+\gatefig{figures/topic06_row_reduction.pdf}{Successive elimination transforms complex tilted planes into simple orthogonal ones.}{fig:t6rref}
+
+\section{The Elimination Process}
+Elimination systematically removes variables from equations. It relies on three valid row operations that strictly **preserve the geometric solution set**:
+\begin{enumerate}
+    \item \textbf{Swap} two rows (Changing the order of equations).
+    \item \textbf{Scale} a row by a non-zero constant.
+    \item \textbf{Add} a scalar multiple of one row to another (The core elimination step).
+\end{enumerate}
+
+\subsection{Pivots and Multipliers}
+To eliminate the $x$-term in row $j$ using row $i$:
+\[ \text{Multiplier: } l_{ji} = \frac{\text{target entry to eliminate}}{\text{pivot in row } i} \]
+\[ \text{New Row } j \leftarrow \text{Row } j - l_{ji} \times (\text{Row } i) \]
+A \textbf{Pivot} is the first non-zero entry in a row after elimination. \alg{Pivots can never be zero.} If a zero appears in the pivot position, we must row swap.
+
+\section{Rank and Solution Types}
+By analyzing the final Row Echelon Form (REF) or Reduced Row Echelon Form (RREF) of the augmented matrix $[A | \vec{b}]$, we completely classify the system.
+
+The \textbf{Rank} of a matrix, denoted $\rank(A)$, is the number of non-zero pivots after elimination.
+
+\begin{theorem}{The Rouché–Capelli Theorem}{soltypes}
+For any system $A\vec{x} = \vec{b}$ with $n$ variables:
+\begin{itemize}
+    \item \textbf{Unique Solution}: If $\rank(A) = \rank([A|\vec{b}]) = n$. (Lines intersect at exactly one point).
+    \item \textbf{Infinite Solutions}: If $\rank(A) = \rank([A|\vec{b}]) < n$. (Planes intersect along a line or surface. We have $n - \rank(A)$ \alg{free variables}).
+    \item \textbf{No Solution}: If $\rank(A) < \rank([A|\vec{b}])$. (Parallel planes; creating an impossible equation like $0 = 5$).
+\end{itemize}
+\end{theorem}
+
+\gatefig{figures/topic06_solution_types.pdf}{The geometry of 0, 1, and infinite solutions in $\R^2$.}{fig:t6sol}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Homogeneous Systems ($A\vec{x} = \vec{0}$)}: These \emph{always} have at least the trivial solution ($\vec{x} = \vec{0}$). They can never be inconsistent. They have infinite solutions if and only if $\rank(A) < n$.
+  \item \textbf{Determinant Check}: For an $n \times n$ system $A\vec{x}=\vec{b}$, a unique solution exists $\iff \det(A) \neq 0$. If $\det(A) = 0$, it has either 0 or infinite solutions.
+  \item \textbf{Trace \& Determinant Invariance}: Row operations \textbf{do NOT} preserve eigenvalues or determinants! A row swap flips the determinant sign. Scaling a row by $c$ scales the determinant by $c$. Adding a multiple of one row to another preserves the determinant (the only safe operation for $\det$).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{11}
+\newcommand{\TOPICTITLE}{Diagonalization \& the Spectral Theorem}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topic 10}
+\newcommand{\GATEWEIGHT}{High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Diagonalization}
+\begin{theorem}{Diagonalization Conditions}{diag}
+An $n \times n$ matrix $A$ is diagonalizable iff it has $n$ linearly independent eigenvectors.
+In this case, it can be factored as $A = PDP\inv$, where:
+\begin{itemize}
+    \item $P$ is the matrix whose columns are the eigenvectors of $A$.
+    \item $D = \diag(\lambda_1,\ldots,\lambda_n)$ is the diagonal matrix of corresponding eigenvalues.
+\end{itemize}
+\end{theorem}
+\gatefig{figures/topic11_diag_diagram.pdf}{$A=PDP\inv$: Change to eigenbasis ($P\inv$), scale by $D$, and change back ($P$).}{fig:t11diag}
+
+\section{Algebraic vs. Geometric Multiplicity}
+\begin{geointro}\geo{Key Rule for Diagonalization:} A matrix $A$ is diagonalizable if and only if for every distinct eigenvalue $\lambda$, its Algebraic Multiplicity (AM) equals its Geometric Multiplicity (GM).\end{geointro}
+\begin{itemize}
+    \item \alg{Algebraic Multiplicity (AM):} The number of times $\lambda$ appears as a root of the characteristic equation $\det(A - \lambda I) = 0$.
+    \item \alg{Geometric Multiplicity (GM):} The dimension of the eigenspace corresponding to $\lambda$, i.e., $\nullity(A - \lambda I)$.
+    \item \textbf{Property:} $1 \leq \text{GM} \leq \text{AM}$. If $\text{GM} < \text{AM}$ for any eigenvalue, $A$ is \textbf{defective} (not diagonalizable).
+\end{itemize}
+
+\section{Powers of Matrices}
+A primary application of diagonalization is computing high powers of matrices easily:
+$$A^k = (PDP\inv)^k = (PDP\inv)(PDP\inv)\cdots(PDP\inv) = P D^k P\inv$$
+Since $D$ is diagonal, $D^k = \diag(\lambda_1^k, \lambda_2^k, \ldots, \lambda_n^k)$.
+
+\section{Spectral Theorem}
+\begin{theorem}{Spectral Theorem for Symmetric Matrices}{spectral}
+If $A$ is a real symmetric matrix ($A = A\T$), then:
+\begin{enumerate}
+    \item All eigenvalues of $A$ are real.
+    \item Eigenvectors corresponding to distinct eigenvalues are orthogonal.
+    \item $A$ is \textbf{always} diagonalizable, and specifically \alg{orthogonally diagonalizable}: $A=Q\Lambda Q\T$ where $Q$ is an orthogonal matrix ($Q\T = Q\inv$).
+\end{enumerate}
+\end{theorem}
+\gatefig{figures/topic11_spectral.pdf}{Orthogonal eigenvectors for symmetric $A$.}{fig:t11spec}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item If an $n \times n$ matrix has $n$ \textbf{distinct} eigenvalues, it is guaranteed to be diagonalizable.
+    \item A matrix with repeated eigenvalues \emph{may or may not} be diagonalizable. You must check if $\text{GM} = \text{AM}$.
+    \item Real symmetric matrices are the "nicest" matrices; they are always diagonalizable and possess orthogonal eigenspaces.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

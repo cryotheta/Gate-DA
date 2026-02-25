@@ -1,0 +1,84 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{13}
+\newcommand{\TOPICTITLE}{Inner Products, Norms \& Orthogonality}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 01--05}
+\newcommand{\GATEWEIGHT}{High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Beyond Straight Lines}
+\begin{geointro}\geo{How long is a vector? What is the angle between two functions?}: 
+In $\R^2$ or $\R^3$, we easily understand "length" (using a ruler) and "angle" (using a protractor). But Linear Algebra applies to abstract vector spaces—like the space of all polynomials, or the space of all $N \times N$ matrices, or a 1000-dimensional neural network embedding.
+To do geometry in these abstract spaces, we need a mathematical tool to define lengths and angles algebraically. This tool is the \textbf{Inner Product}.
+\end{geointro}
+
+\gatefig{figures/topic13_inner_product.pdf}{In $\R^n$, the inner product $\inner{\vec{u}}{\vec{v}} = \norm{\vec{u}}\norm{\vec{v}}\cos\theta$ encodes both length and angular separation.}{fig:t13ip}
+
+\section{The Inner Product}
+In $\R^n$, the standard inner product is the familiar \textbf{Dot Product}: $\vec{u} \cdot \vec{v} = \vec{u}\T \vec{v} = \sum u_i v_i$.
+In abstract vector spaces over a field $\F$ ($\R$ or $\C$), an inner product is a generalized function.
+
+\begin{definition}{Inner Product}{ip}
+An inner product on a vector space $V$ is a function $\inner{\cdot}{\cdot}: V \times V \to \F$ that satisfies three axioms for all $\vec{u}, \vec{v}, \vec{w} \in V$ and $c \in \F$:
+\begin{enumerate}
+    \item \textbf{Conjugate Symmetry}: $\inner{\vec{u}}{\vec{v}} = \overline{\inner{\vec{v}}{\vec{u}}}$ (For real numbers, this is just $\inner{\vec{u}}{\vec{v}} = \inner{\vec{v}}{\vec{u}}$).
+    \item \textbf{Linearity in 1st Argument}: $\inner{c\vec{u} + \vec{v}}{\vec{w}} = c\inner{\vec{u}}{\vec{w}} + \inner{\vec{v}}{\vec{w}}$.
+    \item \textbf{Positive Definiteness}: $\inner{\vec{v}}{\vec{v}} \ge 0$, and $\inner{\vec{v}}{\vec{v}} = 0 \iff \vec{v} = \vec{0}$.
+\end{enumerate}
+\end{definition}
+
+\section{Norms (Measuring Length)}
+An inner product naturally gives us a way to measure the "length" (Norm) of a vector: $\norm{\vec{v}} = \sqrt{\inner{\vec{v}}{\vec{v}}}$.
+However, vectors can have different "types" of length depending on the context (e.g., machine learning regularization).
+
+We define the $\ell^p$ norm for a vector $\vec{x} \in \R^n$ as:
+\[ \norm{\vec{x}}_p = \left( \sum_{i=1}^n |x_i|^p \right)^{1/p} \]
+\begin{itemize}
+    \item \textbf{$\ell^1$ Norm (Manhattan)}: $\norm{\vec{x}}_1 = \sum |x_i|$. The distance a taxi travels on a grid.
+    \item \textbf{$\ell^2$ Norm (Euclidean)}: $\norm{\vec{x}}_2 = \sqrt{\sum x_i^2}$. The standard straight-line distance.
+    \item \textbf{$\ell^\infty$ Norm (Max)}: $\norm{\vec{x}}_\infty = \max_i |x_i|$. The largest component dominates.
+\end{itemize}
+
+\gatefig{figures/topic13_norm_balls.pdf}{The "Unit Balls" (sets of vectors where $\norm{\vec{x}} \le 1$) look very different depending on the norm! $\ell^1$ is a diamond, $\ell^2$ is a circle, $\ell^\infty$ is a square.}{fig:t13balls}
+
+\section{Orthogonality}
+If $\cos(90^\circ) = 0$, then two vectors at right angles should have an inner product of zero.
+\begin{definition}{Orthogonality}{orth}
+Two vectors $\vec{u}, \vec{v}$ are \textbf{orthogonal} (denoted $\vec{u} \perp \vec{v}$) if and only if $\inner{\vec{u}}{\vec{v}} = 0$.
+\end{definition}
+Pythagorean Theorem holds: If $\vec{u} \perp \vec{v}$, then $\norm{\vec{u} + \vec{v}}^2 = \norm{\vec{u}}^2 + \norm{\vec{v}}^2$.
+
+\gatefig{figures/topic13_orthogonality.pdf}{Orthogonal vectors are independent in the strongest geometric sense. Moving along one vector changes nothing about your position relative to the other.}{fig:t13orth}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Cauchy-Schwarz Inequality}: $|\inner{\vec{u}}{\vec{v}}| \le \norm{\vec{u}}\norm{\vec{v}}$. Equality holds iff $\vec{u}$ and $\vec{v}$ are linearly dependent.
+  \item \textbf{Triangle Inequality}: $\norm{\vec{u} + \vec{v}} \le \norm{\vec{u}} + \norm{\vec{v}}$.
+  \item \textbf{Orthogonal vs. Orthonormal}: A set is \emph{orthogonal} if all vectors are mutually $\perp$. It is \emph{orthonormal} if, in addition, every vector is a unit vector ($\norm{\vec{v}} = 1$).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

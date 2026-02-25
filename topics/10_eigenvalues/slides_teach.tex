@@ -1,0 +1,195 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{10}
+\newcommand{\TOPICTITLE}{Eigenvalues \& Eigenvectors}
+\newcommand{\TOPICSUBTITLE}{The Geometric View}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{The Search for Invariant Directions}
+\begin{geointro}\geo{What stays in place?}\end{geointro}
+When a linear transformation (matrix $A$) is applied to space, it usually moves vectors off their original lines. 
+\vspace{1em}
+
+But for many transformations, there are a few \hl{special, characteristic directions} that don't get knocked off their span. 
+The vectors pointing in these directions only get \alg{scaled} (stretched, shrunk, or flipped).
+
+\vspace{1em}
+\begin{itemize}
+    \item The special vector is the \textbf{Eigenvector}.
+    \item The scaling factor is the \textbf{Eigenvalue} ($\lambda$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Visualizing Eigenvectors}
+\gatefig{figures/topic10_eigenvector_def.pdf}{Notice how the red vector only scales ($A\vec{v}=\lambda\vec{v}$), while the generic blue vector changes direction.}{fig:t10eig}
+\end{frame}
+
+\section{The Core Definition}
+\begin{frame}{The Core Algebraic Definition}
+\begin{definition}{Eigenvalue and Eigenvector}{eigdef}
+A non-zero vector $\vec{v}$ is an \textbf{eigenvector} of a square matrix $A$ with \textbf{eigenvalue} $\lambda$ (a scalar) if:
+\[ \Large A\vec{v} = \lambda\vec{v} \]
+\end{definition}
+
+\pause
+\vspace{1em}
+\textbf{The Magic of the Equation:}
+\begin{itemize}
+    \item On the left ($A\vec{v}$): A complex matrix-vector multiplication (moving space).
+    \item On the right ($\lambda\vec{v}$): A simple scalar multiplication (stretching a line).
+    \item \alg{For this specific vector $\vec{v}$, the complex matrix acts just like a simple number!}
+\end{itemize}
+\end{frame}
+
+\section{Finding Eigenvalues}
+\begin{frame}{How do we find $\lambda$?}
+Let's rearrange the equation:
+\begin{align*}
+    A\vec{v} &= \lambda\vec{v} \\
+    A\vec{v} - \lambda I\vec{v} &= \vec{0} \\
+    (A - \lambda I)\vec{v} &= \vec{0}
+\end{align*}
+
+\pause
+\vspace{1em}
+We are looking for a \hl{non-zero vector $\vec{v}$} that satisfies this. \\
+This means the matrix $(A - \lambda I)$ must squash some non-zero vector to $\vec{0}$. \\
+It must have a non-trivial Null Space.
+
+\pause
+\vspace{1em}
+\begin{theorem}{The Characteristic Equation}{chareq}
+For $(A - \lambda I)$ to squash space, its volume scaling factor must be zero:
+\[ \alg{\det(A - \lambda I) = 0} \]
+Solving this polynomial gives the eigenvalues!
+\end{theorem}
+\end{frame}
+
+\begin{frame}{The Eigenspace}
+\gatefig{figures/topic10_eigenspaces.pdf}{The Eigenspace for $\lambda$ is exactly the Null Space of $(A - \lambda I)$.}{fig:t10esp}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: The Golden Rules}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+You rarely compute $3 \times 3$ characteristic polynomials in GATE. You use tricks!
+\begin{itemize}
+  \item \textbf{Trace}: $\tr(A)$ (sum of diagonal) $= \sum \lambda_i$.
+  \item \textbf{Determinant}: $\det(A) = \prod \lambda_i$.
+  \pause
+  \item \textbf{Powers}: If $A$ has eigenvalue $\lambda$, then $A^k$ has eigenvalue $\hl{\lambda^k}$. (The eigenvector $\vec{v}$ stays the same!)
+  \item \textbf{Inverses}: If $A$ has eigenvalue $\lambda$, then $A^{-1}$ has eigenvalue $\hl{\lambda^{-1}}$.
+  \item \textbf{Shifts}: If $A$ has eigenvalue $\lambda$, then $A + cI$ has eigenvalue $\hl{\lambda + c}$.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Eigenvectors are the invariant directions of a transformation. The matrix only acts as a scalar multiplier ($\lambda$) along these directions.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Find $\lambda$ by solving $\det(A - \lambda I)=0$. Always check your work using the Trace (sum of $\lambda$) and Determinant (product of $\lambda$).
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

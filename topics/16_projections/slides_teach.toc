@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{Projection onto a Subspace}{3}{0}{1}
+\beamer@sectionintoc {2}{Geometric View}{4}{0}{2}
+\beamer@sectionintoc {3}{Properties}{5}{0}{3}
+\beamer@sectionintoc {4}{GATE Notes}{6}{0}{4}

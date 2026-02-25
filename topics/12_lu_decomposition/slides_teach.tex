@@ -1,0 +1,203 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{12}
+\newcommand{\TOPICTITLE}{LU Decomposition}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Factoring Transformations}
+\begin{frame}{Why Factor Matrices?}
+\begin{geointro}\geo{Deconstructing Transformations}\end{geointro}
+We factor numbers to find their building blocks ($15 = 3 \times 5$). \\
+We factor matrices for the same reason: to break complex operations into simpler, fundamental actions.
+
+\vspace{1em}
+\textbf{The Goal of LU Decomposition:} \\
+Take a general, messy matrix $A$ and split it into:
+\begin{enumerate}
+    \item $L$: A \hl{Lower} triangular matrix (representing downward shears).
+    \item $U$: An \hl{Upper} triangular matrix (representing upward shears).
+\end{enumerate}
+\[ A = LU \]
+\end{frame}
+
+\begin{frame}{Connection to Elimination}
+\begin{keyidea}
+LU Decomposition is literally \alg{Gaussian Elimination stored in matrix form}!
+\end{keyidea}
+\vspace{1em}
+
+When you do elimination on $A$:
+\begin{itemize}
+    \item The final, simplified, echelon-form matrix you end up with? \textbf{That is exactly $U$}.
+    \item All the multipliers $l_{ij}$ you used to knock out the entries below the pivots? \textbf{Those drop perfectly into the $L$ matrix!}
+\end{itemize}
+\end{frame}
+
+\section{The Matrices L \& U}
+\begin{frame}{The Structure of L and U}
+\gatefig{figures/topic12_lu_structure.pdf}{$L$ contains the multipliers. $U$ contains the final pivots.}{fig:t12lu}
+\pause
+\vspace{1em}
+Notice that $L$ has \hl{1's on the main diagonal}. The non-zero entries of $L$ record exactly how we combined rows to reach $U$.
+\end{frame}
+
+\begin{frame}{What if we need Row Swaps?}
+If a zero appears in a pivot position during elimination, we must swap rows.
+This ruins the pure $A = LU$ structure.
+
+\vspace{1em}
+\textbf{Solution:} The Permutation Matrix $P$.
+\vspace{1em}
+
+We find all necessary row swaps in advance, apply them to $A$ using $P$, and then factor the fixed matrix:
+\begin{alertblock}{The General Factorization}
+\[ PA = LU \]
+Where $P$ is an identity matrix with its rows permuted.
+\end{alertblock}
+\end{frame}
+
+\section{Solving Systems Fast}
+\begin{frame}{Why LU is useful for $A\vec{x} = \vec{b}$}
+If we just want to solve $A\vec{x} = \vec{b}$ once, regular elimination is fine.
+
+\vspace{1em}
+\geo{The true power}: In engineering, we often have to solve $A\vec{x} = \vec{b}$ for \emph{thousands} of different $\vec{b}$ vectors (e.g., simulating a changing force on the same bridge).
+
+Re-doing standard elimination every time takes $O(n^3)$ steps. But if we pre-compute $A = LU$ once, solving becomes two lightning-fast $O(n^2)$ steps!
+\end{frame}
+
+\begin{frame}{The Two-Step LU Solve}
+Solve $LU\vec{x} = \vec{b}$ by introducing a temporary vector $\vec{y}$:
+\vspace{1em}
+
+\begin{enumerate}
+    \item \textbf{Forward Substitution}: Solve \alg{$L\vec{y} = \vec{b}$} for $\vec{y}$. \\ (Since $L$ is triangular, you just read down the rows!)
+    \item \textbf{Backward Substitution}: Solve \alg{$U\vec{x} = \vec{y}$} for $\vec{x}$. \\ (Read up from the bottom row).
+\end{enumerate}
+
+\gatefig{figures/topic12_lu_solve.pdf}{Solving triangular systems is trivial.}{fig:t12solve}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Determinants \& LDU}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Determinant Shortcut}: Because $L$ is triangular with 1s on the diagonal, $\det(L) = 1$. Thus, $\det(A) = \det(L)\det(U) = \det(U)$. \\
+  The determinant of $A$ is simply the \alg{product of its pivots}.
+  \pause
+  \item \textbf{LDU Factorization}: We can pull the pivots out of $U$ into a diagonal matrix $D$. This gives $A = LDU'$, where both $L$ and $U'$ have 1s on their diagonals.
+  \pause
+  \item \textbf{Cholesky ($A = LL^T$)}: If a symmetric matrix is positive definite, $U$ becomes exactly $L^T$. \hl{This is uniquely tested in numerical methods}.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      LU Decomposition factors a transformation into a downward shear ($L$) then an upward shear ($U$). It is Gaussian Elimination cached in matrices.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Pre-computing $A=LU$ turns the $O(n^3)$ problem of solving $A\vec{x}=\vec{b}$ into two highly efficient $O(n^2)$ triangular solutions ($L\vec{y}=\vec{b}$, then $U\vec{x}=\vec{y}$).
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

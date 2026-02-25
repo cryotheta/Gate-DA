@@ -1,0 +1,78 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{12}
+\newcommand{\TOPICTITLE}{LU Decomposition}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 06, 07}
+\newcommand{\GATEWEIGHT}{Medium-High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Factoring Transformations}
+\begin{geointro}\geo{Why Factor a Matrix?}: 
+Just as we factor the number 15 into $3 \times 5$ to understand its prime building blocks, we factor a matrix $A$ to understand its fundamental physical actions. 
+\textbf{LU Decomposition} factors a general matrix $A$ into the product of a \emph{lower} triangular matrix ($L$) and an \emph{upper} triangular matrix ($U$). 
+
+Geometrically, this breaks a complex skewing transformation ($A$) into two simpler, sequential shears: first a shear along the upper axes ($U$), followed by a shear along the lower axes ($L$).
+\end{geointro}
+
+\gatefig{figures/topic12_lu_structure.pdf}{$L$ (blue, lower triangular) and $U$ (red, upper triangular) isolate the elimination steps.}{fig:t12lu}
+
+\section{The Connection to Gaussian Elimination}
+LU Decomposition is literally Gaussian Elimination written in matrix form!
+When we perform elimination on $A$ (without row swaps) to get it into row echelon form, that resulting upper triangular matrix \emph{is} exactly $U$.
+The multipliers $l_{ij}$ used to zero out the entries below the pivots are stored directly in the $L$ matrix!
+
+\begin{theorem}{LU Factorization}{lu}
+For a square matrix $A$ (that requires no row swaps during elimination), we can write $A = LU$, where:
+\begin{itemize}
+    \item $U$ is the upper triangular matrix resulting from elimination.
+    \item $L$ is a lower triangular matrix with \textbf{1s on the main diagonal}. The entry $L_{ij}$ (for $i>j$) is exactly the multiplier used to eliminate the $i, j$ position.
+\end{itemize}
+\end{theorem}
+
+\subsection{What if Row Swaps are Needed?}
+If a zero appears in a pivot position, Gaussian elimination requires a row swap. This is represented by a \textbf{Permutation Matrix}, $P$.
+In this general case, we factor $PA = LU$. $P$ reorders the rows of $A$ in advance so that no further swaps are needed.
+
+\section{Solving Systems with LU}
+Why bother finding $L$ and $U$? If we want to solve $A\vec{x} = \vec{b}$ for just one $\vec{b}$, regular elimination is fine. But if we need to solve $A\vec{x} = \vec{b}$ for \emph{thousands} of different vectors $\vec{b}$ (e.g., in a time-stepping physics simulation), re-doing elimination every time is too slow ($O(n^3)$ operations).
+
+With $A = LU$, solving $LU\vec{x} = \vec{b}$ becomes two extremely fast ($O(n^2)$) steps:
+\begin{enumerate}
+    \item \textbf{Forward Substitution}: Solve $L\vec{y} = \vec{b}$ for $\vec{y}$.
+    \item \textbf{Backward Substitution}: Solve $U\vec{x} = \vec{y}$ for $\vec{x}$.
+\end{enumerate}
+
+\gatefig{figures/topic12_lu_solve.pdf}{The two-step LU solving process. Triangular systems are trivially solved row-by-row.}{fig:t12solve}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Determinant Shortcut}: Because $\det(L)=1$ (product of its diagonal 1s), we have $\det(A) = \det(L)\det(U) = \det(U)$. The determinant of $A$ is simply the \textbf{product of the pivots}!
+  \item \textbf{LDU Factorization}: Sometimes $U$ is factored further into an diagonal matrix of pivots $D$, and a new upper triangular matrix $U'$ (with 1s on the diagonal). This gives the highly symmetric factorization $A = LDU'$.
+  \item \textbf{Symmetric positive definite matrices} allow a special case where $U = L^T$, giving $A = LL^T$. This is called the \textbf{Cholesky Decomposition}.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

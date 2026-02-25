@@ -1,0 +1,41 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{21}
+\newcommand{\TOPICTITLE}{Singular Value Decomposition}
+\newcounter{probnum}
+\newenvironment{problem}[2][]{%
+  \stepcounter{probnum}%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=neutralgray!40,
+    left=6pt,right=6pt,top=4pt,bottom=4pt,
+    title={\textbf{Problem~\theprobnum}\ifx&#1&\else\ \textbf{(#1)}\fi\hfill#2},
+    fonttitle=\small\bfseries]
+}{\end{tcolorbox}}
+\begin{document}
+\begin{center}
+  {\large\textsf{GATE DA $\cdot$ Linear Algebra}}\\[4pt]
+  {\LARGE\bfseries Problem Set \TOPICNUM}\\[4pt]
+  {\large Singular Value Decomposition --- Theory}\\[6pt]
+  \rule{0.85\linewidth}{0.4pt}\\[4pt]
+  {\small \easy\ Easy \quad \medium\ Medium \quad \hard\ Hard}
+\end{center}
+\vspace{1em}
+
+\section{Problems}
+
+\begin{problem}[Conceptual]{\easy}
+State the main definition of this topic. Give both its \geo{geometric} and \alg{algebraic} formulation.
+\end{problem}\begin{problem}[Conceptual]{\medium}
+Provide three examples of structures satisfying the definition, and one non-example. Explain geometrically.
+\end{problem}\begin{problem}[Proof]{\medium}
+Prove the main theorem of this topic from first principles.
+\end{problem}\begin{problem}[GATE]{\medium}
+\gate{GATE-style}: MCQ involving the main theorem and a common trap.
+\end{problem}\begin{problem}[GATE]{\hard}
+\gate{GATE-style}: A computational problem involving a $3\times3$ matrix.
+\end{problem}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small Notes: \texttt{notes.pdf} \quad Solutions: \texttt{slides\_problems.pdf}
+\end{document}

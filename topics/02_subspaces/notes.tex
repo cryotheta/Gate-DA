@@ -1,0 +1,76 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{02}
+\newcommand{\TOPICTITLE}{Subspaces, Span, and Basis}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topic 01: Vector Spaces}
+\newcommand{\GATEWEIGHT}{High (3-4 MCQs/MSQ)}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Subspaces}
+\begin{geointro}\geo{Geometrically}, a subspace is a flat structure---origins, lines, planes, or hyperplanes that pass exactly through the origin.\end{geointro}
+\begin{definition}{Subspace}{subspace}
+A non-empty subset $W\subseteq V$ is a \textbf{subspace} iff: \alg{(i) $\vec{0}\in W$}, \alg{(ii) closed under vector addition (if $\vec{u},\vec{v} \in W \implies \vec{u}+\vec{v} \in W$)}, and \alg{(iii) closed under scalar multiplication (if $\vec{u} \in W, c \in \F \implies c\vec{u} \in W$)}.
+\end{definition}
+
+\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=neutralgray!40,title={\textbf{Examples of Subspaces}}]
+\begin{itemize}
+    \item $W = \{(x, y) \in \R^2 : 2x - 3y = 0\}$. \geo{Geometrically}, a line through origin.
+    \item The set of all symmetric matrices of order $n$.
+    \item \textbf{Non-example:} $S = \{(x, y) \in \R^2 : x + y = 1\}$. Here, $\vec{0} \notin S$.
+\end{itemize}
+\end{tcolorbox}
+\gatefig{figures/topic02_subspace_line.pdf}{A 1D subspace: line through the origin showing closure under addition and scalar multiplication.}{fig:t2line}
+
+\section{Span}
+\begin{definition}{Span}{span}
+The span of a set of vectors $S = \{\vec{v}_1,\ldots,\vec{v}_k\}$ is the set of all possible linear combinations:
+$\Span(S) = \{c_1\vec{v}_1+\cdots+c_k\vec{v}_k : c_1,\ldots,c_k \in \F\}$.
+The span of any set of vectors in a vector space always forms a valid subspace.
+\end{definition}
+\gatefig{figures/topic02_span_2d.pdf}{Span of two non-collinear vectors fills the entire 2D plane $\R^2$.}{fig:t2span}
+
+\section{Basis and Dimension}
+\begin{definition}{Basis}{basis}
+A set $\mathcal{B} = \{\vec{v}_1,\ldots,\vec{v}_n\}$ is a \textbf{basis} for $V$ iff it is:
+\begin{enumerate}
+    \item linearly independent (no redundancies), and
+    \item spans $V$ ($\Span(\mathcal{B}) = V$).
+\end{enumerate}
+The \textbf{dimension} $\dim(V)$ is the number of vectors in the basis.
+\end{definition}
+
+\gatefigtwo{figures/topic02_basis_std.pdf}{Standard basis of $\R^2$.}
+           {figures/topic02_basis_custom.pdf}{Custom basis of $\R^2$.}{fig:t2basis}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item Be careful with subsets involving absolute values, non-linear functions, or inequalities (e.g., $x_1 \geq 0$). They generally are \textbf{not} subspaces because they violate scalar multiplication closure for $c = -1$.
+    \item The dimension of a subspace defined by a homogeneous system $A\vec{x} = \vec{0}$ is exactly the \textbf{nullity} of matrix $A$ (number of free variables).
+    \item The maximal number of independent vectors you can choose from a span is its dimension.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

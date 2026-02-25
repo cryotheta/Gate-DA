@@ -1,0 +1,89 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{18}
+\newcommand{\TOPICTITLE}{Quadratic Forms}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 07, 10--11}
+\newcommand{\GATEWEIGHT}{High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: The Shape of the Energy Bowl}
+\begin{geointro}\geo{Moving from Linear to Quadratic}: 
+Linear algebra usually deals with flat spaces and lines ($A\vec{x}$). But many physical systems (potential energy, variance, optimization surfaces) are governed by \emph{quadratic} relationships (squared terms like $x_1^2$ or $x_1 x_2$).
+A \textbf{Quadratic Form} is a scalar function that assigns an "energy" or "height" to every vector $\vec{x}$, creating a curved 3D surface (like a bowl, a saddle, or a hill) over the 2D plane.
+\end{geointro}
+
+\gatefig{figures/topic18_saddle.pdf}{A Positive Definite form creates an upward bowl. An Indefinite form creates a saddle (up in one direction, down in another).}{fig:t18saddle}
+
+\section{The Algebraic Definition}
+Every quadratic equation purely of degree 2 (no linear terms or constants) can be perfectly represented by a \textbf{Symmetric Matrix} $A$.
+\begin{definition}{Quadratic Form}{qf}
+For a symmetric matrix $A$, the quadratic form is the scalar function:
+\[ Q(\vec{x}) = \vec{x}\T A \vec{x} = \sum_{i} \sum_{j} a_{ij} x_i x_j \]
+\end{definition}
+\emph{Example}: For $\vec{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ and $A = \begin{bmatrix} a & b \\ b & c \end{bmatrix}$, \\
+$Q(\vec{x}) = \begin{bmatrix} x_1 & x_2 \end{bmatrix} \begin{bmatrix} a & b \\ b & c \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = a x_1^2 + 2b x_1 x_2 + c x_2^2$.
+
+\section{Classification (Definiteness)}
+We classify quadratic forms by the "shape" of the surface they create.
+\begin{definition}{Definiteness}{definiteness}
+A symmetric matrix $A$ (and its quadratic form $Q$) is called:
+\begin{itemize}
+    \item \textbf{Positive Definite (PD)}: $Q(\vec{x}) > 0$ for all $\vec{x} \neq \vec{0}$. (An upward bowl. Origin is a strict minimum).
+    \item \textbf{Positive Semidefinite (PSD)}: $Q(\vec{x}) \ge 0$ for all $\vec{x}$. (A bowl with a flat trough).
+    \item \textbf{Negative Definite (ND)}: $Q(\vec{x}) < 0$ for all $\vec{x} \neq \vec{0}$. (An upside-down bowl. Origin is a strict maximum).
+    \item \textbf{Negative Semidefinite (NSD)}: $Q(\vec{x}) \le 0$ for all $\vec{x}$. 
+    \item \textbf{Indefinite}: $Q(\vec{x}) > 0$ for some $\vec{x}$, and $< 0$ for others. (A saddle point).
+\end{itemize}
+\end{definition}
+
+\gatefig{figures/topic18_level_curves.pdf}{Looking top-down at the level curves (contours of equal "energy"). PD forms yield ellipses. Indefinite forms yield hyperbolas.}{fig:t18lc}
+
+\section{Tests for Definiteness}
+How do we check if $A$ is Positive Definite? We have two major tests:
+\subsection{1. The Eigenvalue Test}
+Because $A$ is symmetric, by the Spectral Theorem, $Q(\vec{x}) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots$. 
+Therefore, the signs of the eigenvalues completely determine the definiteness!
+\begin{itemize}
+    \item \textbf{PD}: All $\lambda_i > 0$.
+    \item \textbf{PSD}: All $\lambda_i \ge 0$.
+    \item \textbf{Indefinite}: Some $\lambda_i > 0$, some $\lambda_i < 0$.
+\end{itemize}
+
+\subsection{2. Sylvester's Criterion (The Minor Test)}
+\begin{theorem}{Sylvester's Criterion}{sylv}
+A matrix $A$ is \textbf{Positive Definite} if and only if all its \textbf{leading principal minors} are strictly positive ($> 0$).
+\end{theorem}
+(The leading principal minors are the determinants of the top-left $1 \times 1$, $2 \times 2$, $3 \times 3$, etc. submatrices).
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Quick PD Check}: Is the trace negative? It can't be PD (since sum of $\lambda$ must be positive). Is the determinant negative? It can't be PD (since product of $\lambda$ must be positive).
+  \item \textbf{Sylvester for ND}: A matrix is Negative Definite if the leading principal minors alternate signs, starting with negative: $-, +, -, +, \dots$
+  \item \textbf{PSD Trick}: To check for Positive Semidefinite, you must check ALL principal minors (not just the leading ones). If all are $\ge 0$, it is PSD.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{02}
+\newcommand{\TOPICTITLE}{Subspaces, Span, and Basis}
+\newcounter{probnum}
+\newenvironment{problem}[2][]{%
+  \stepcounter{probnum}%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=neutralgray!40,
+    left=6pt,right=6pt,top=4pt,bottom=4pt,
+    title={\textbf{Problem~\theprobnum}\ifx&#1&\else\ \textbf{(#1)}\fi\hfill#2},
+    fonttitle=\small\bfseries]
+}{\end{tcolorbox}}
+\begin{document}
+\begin{center}
+  {\large\textsf{GATE DA $\cdot$ Linear Algebra}}\\[4pt]
+  {\LARGE\bfseries Problem Set \TOPICNUM}\\[4pt]
+  {\large Subspaces, Span, and Basis}\\[6pt]
+  \rule{0.85\linewidth}{0.4pt}\\[4pt]
+  {\small \easy\ Easy \quad \medium\ Medium \quad \hard\ Hard}
+\end{center}
+\vspace{1em}
+
+\section{Problems}
+
+\begin{problem}[Subspace Check]{\easy}
+Which of the following subsets of $\R^3$ is a subspace?
+\begin{enumerate}[(A)]
+    \item $\{(x, y, z) : x + y + z = 1\}$
+    \item $\{(x, y, z) : x \geq 0, y \geq 0\}$
+    \item $\{(x, y, z) : x^2 + y^2 = z^2\}$
+    \item $\{(x, y, z) : 2x - 3y + z = 0\}$
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Span and Dependence]{\medium}
+Let $V$ be a vector space and $\vec{v}_1, \vec{v}_2, \vec{v}_3$ be linearly independent vectors in $V$. Which of the following statements is \textbf{FALSE}?
+\begin{enumerate}[(A)]
+    \item $\vec{v}_1, \vec{v}_1+\vec{v}_2, \vec{v}_1+\vec{v}_2+\vec{v}_3$ are linearly independent.
+    \item $\Span\{\vec{v}_1, \vec{v}_1+\vec{v}_2\} = \Span\{\vec{v}_1, \vec{v}_2\}$.
+    \item $\vec{v}_1-\vec{v}_2, \vec{v}_2-\vec{v}_3, \vec{v}_3-\vec{v}_1$ are linearly independent.
+    \item The dimension of $\Span\{\vec{v}_1, \vec{v}_2, \vec{v}_3\}$ is 3.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Dimension of Solution Space]{\medium}
+Consider the system of linear equations $A\vec{x} = \vec{0}$, where $A$ is a $4 \times 5$ real matrix with rank 3. What is the dimension of the subspace of $\R^5$ consisting of all solutions to this system?
+\begin{enumerate}[(A)]
+    \item 1
+    \item 2
+    \item 3
+    \item 5
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Intersection of Subspaces]{\medium}
+Let $W_1$ and $W_2$ be two subspaces of $\R^4$ defined by:
+$W_1 = \{(x_1, x_2, x_3, x_4) : x_1 + x_2 + x_3 = 0\}$, and
+$W_2 = \{(x_1, x_2, x_3, x_4) : x_3 = x_4\}$.
+What is the dimension of $W_1 \cap W_2$?
+\begin{enumerate}[(A)]
+    \item 1
+    \item 2
+    \item 3
+    \item 4
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Basis of Subspace]{\hard}
+Let $W = \Span\{(1, 2, 0, -1), (2, 4, 1, 1), (-1, -2, 1, 4)\}$. The dimension of $W$ is:
+\begin{enumerate}[(A)]
+    \item 1
+    \item 2
+    \item 3
+    \item 4
+\end{enumerate}
+\end{problem}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small Notes: \texttt{notes.pdf} \quad Solutions: \texttt{slides\_problems.pdf}
+\end{document}

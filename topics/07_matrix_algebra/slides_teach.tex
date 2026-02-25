@@ -1,0 +1,204 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{07}
+\newcommand{\TOPICTITLE}{Matrix Algebra and Special Matrices}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Matrix Operations}
+\begin{frame}{Matrix Operations: Beyond Numbers}
+\begin{geointro}\geo{Matrices as Operators}\end{geointro}
+Standard algebra deals with numbers ($5 \times 4 = 20$). \\
+Matrix algebra deals with operations on entire spaces.
+
+\vspace{1em}
+When we perform operations on matrices $A$ and $B$, we are combining their geometric effects on space.
+\begin{itemize}
+    \item \textbf{Addition ($A+B$)}: Adding their respective point-by-point transformations.
+    \item \textbf{Scaling ($cA$)}: Scaling the effect of transformation $A$ by factor $c$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Matrix Multiplication = Composition}
+\begin{keyidea}
+Matrix multiplication is \textbf{Function Composition}! 
+\[ C = AB \implies C\vec{x} = A(B\vec{x}) \]
+\end{keyidea}
+\pause
+\vspace{1em}
+\begin{enumerate}
+    \item The inner matrix ($B$) acts on the vector $\vec{x}$ first.
+    \item The outer matrix ($A$) acts on the resulting new vector.
+\end{enumerate}
+
+\vspace{1em}
+\begin{alertblock}{Warning: Non-Commutativity}
+Because applying a shear then a rotation looks very different from applying a rotation then a shear, \alg{matrix multiplication is generally NOT commutative!} $AB \neq BA$.
+\end{alertblock}
+\end{frame}
+
+\section{Properties (Transpose, Inverse, Trace)}
+\begin{frame}{The "Shoes and Socks" Rule}
+\begin{theorem}{Reversal of Order}{reversal}
+When taking the transpose or inverse of a product, the order of the matrices reverses!
+\[ (AB)^T = B^T A^T \]
+\[ (AB)^{-1} = B^{-1} A^{-1} \]
+\end{theorem}
+\pause
+\vspace{1em}
+\geo{Intuition}: If matrix $B$ puts on your socks, and matrix $A$ puts on your shoes, the combined operation is $AB$. 
+To invert (undo) the process, you must take off your shoes \emph{first} ($A^{-1}$), then take off your socks ($B^{-1}$).
+\end{frame}
+
+\begin{frame}{The Trace}
+\begin{definition}{Trace}{tracedef}
+The \textbf{Trace} of an $n \times n$ matrix is the sum of its main diagonal elements.
+\[ \tr(A) = A_{11} + A_{22} + \dots + A_{nn} \]
+\end{definition}
+
+\vspace{1em}
+\textbf{The Cyclic Property:}
+The trace allows matrices to cycle inside of it!
+\[ \tr(AB) = \tr(BA) \]
+\[ \tr(ABC) = \tr(BCA) = \tr(CAB) \]
+Note: $\tr(ABC) \neq \tr(BAC)$ in general.
+\end{frame}
+
+\section{Special Matrices}
+\begin{frame}{Special Matrices (GATE Favorites)}
+\gatefig{figures/topic07_special_matrices.pdf}{Gallery of special matrix types: Diagonal, Symmetric, Triangular, Idempotent.}{fig:t7gallery}
+\end{frame}
+
+\begin{frame}{Special Matrix Definitions}
+\begin{itemize}
+    \item \textbf{Diagonal Matrix ($D$)}: Scales each axis independently. $D_{ij} = 0$ for $i \neq j$.
+    \pause
+    \item \textbf{Symmetric Matrix ($S$)}: Equals its own transpose. $S = S^T$. \hl{The most important class of matrices.}
+    \pause
+    \item \textbf{Idempotent Matrix ($P$)}: Represents a projection. Doing it twice is the same as doing it once. $P^2 = P$.
+    \pause
+    \item \textbf{Nilpotent Matrix ($N$)}: Eventually destroys all vectors. $N^k = 0$ for some integer $k>0$.
+    \pause
+    \item \textbf{Orthogonal Matrix ($Q$)}: Represents rigid rotations and reflections. $Q^T Q = I$. (Topic 15).
+\end{itemize}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Tricks \& Shortcuts}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Symmetric construction}: The matrices $A^TA$ and $AA^T$ are always perfectly symmetric, and they are positive semi-definite! Proof: $(A^TA)^T = A^T (A^T)^T = A^TA$.
+  \item \textbf{Polynomials of Matrices}: If given $A^2 = A$ (idempotent), simplify expressions like $(I-A)^2$: \\ $(I-A)(I-A) = I - A - A + A^2 = I - 2A + A = I-A$. Thus $I-A$ is also idempotent.
+  \item \textbf{The sum of eigenvalues is exactly the Trace}. This is a massive shortcut for checking characteristic roots.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Matrix multiplication is the composition of spatial transformations. Because order of physical action matters, $AB \neq BA$.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Remember the reversal rule: $(AB)^T = B^TA^T$. Special matrices like symmetric ($S^T=S$) and idempotent ($P^2=P$) have predictable, testable behaviors.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

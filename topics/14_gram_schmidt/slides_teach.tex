@@ -1,0 +1,186 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{14}
+\newcommand{\TOPICTITLE}{Gram-Schmidt \& QR Decomposition}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Fixing a Wonky Coordinate System}
+\begin{geointro}\geo{Why do we need Gram-Schmidt?}\end{geointro}
+A basis gives us a coordinate system for a space. However, not all bases are created equal. 
+\vspace{1em}
+
+If basis vectors are incredibly close to each other (a "wonky" basis), it becomes numerically difficult and geometrically messy to compute shadows, lengths, and inverses.
+
+\vspace{1em}
+We want the gold standard: an \hl{Orthonormal Basis} (mutually perpendicular unit vectors, like the standard $x, y, z$ axes). The Gram-Schmidt process is the machine that "straightens out" any basis.
+\end{frame}
+
+\begin{frame}{Visualizing the Algorithm}
+\gatefig{figures/topic14_gram_schmidt.pdf}{Keep the first vector. For the second, project it onto the first, and \emph{subtract} that shadow. Keep only the perpendicular "error".}{fig:t14gs}
+\end{frame}
+
+\section{The Gram-Schmidt Algorithm}
+\begin{frame}{The Step-by-Step Logic}
+Given independent vectors $\{\vec{a}_1, \dots, \vec{a}_k\}$, we want orthogonal vectors $\{\vec{u}_1, \dots, \vec{u}_k\}$.
+
+\vspace{1em}
+\begin{enumerate}
+    \item \textbf{Start}: Set $\vec{u}_1 = \vec{a}_1$. (We must start somewhere).
+    \pause
+    \vspace{0.5em}
+    \item \textbf{Subtract the shadow}: Subtract the projection of $\vec{a}_2$ on $\vec{u}_1$:
+    \[ \vec{u}_2 = \vec{a}_2 - \frac{\inner{\vec{a}_2}{\vec{u}_1}}{\inner{\vec{u}_1}{\vec{u}_1}} \vec{u}_1 \]
+    \pause
+    \vspace{0.5em}
+    \item \textbf{General Step}: Subtract all previously found orthogonal shadows:
+    \[ \vec{u}_i = \vec{a}_i - \sum_{j=1}^{i-1} \frac{\inner{\vec{a}_i}{\vec{u}_j}}{\inner{\vec{u}_j}{\vec{u}_j}} \vec{u}_j \]
+\end{enumerate}
+
+\vspace{1em}
+\emph{Final Step:} Normalize! Divide each $\vec{u}_i$ by its length $\norm{\vec{u}_i}$ to get $\vec{e}_i$.
+\end{frame}
+
+\section{QR Decomposition}
+\begin{frame}{QR Decomposition}
+If we carefully package Gram-Schmidt into matrices, we get one of the "Great Matrix Factorizations":
+\vspace{1em}
+
+\begin{theorem}{QR Decomposition}{qr}
+Any matrix $A$ with linearly independent columns can be factored as:
+\[ \Large A = QR \]
+Where:
+\begin{itemize}
+    \item $Q$ has \hl{Orthonormal} columns ($Q\T Q = I$). These are the Gram-Schmidt $\vec{e}_i$.
+    \item $R$ is an \alg{Upper Triangular} matrix containing all the projection inner products $\inner{\vec{a}_i}{\vec{e}_j}$.
+\end{itemize}
+\end{theorem}
+\end{frame}
+
+\begin{frame}{Why is R Upper Triangular?}
+\gatefig{figures/topic14_qr_structure.pdf}{$R$ is upper triangular because finding the $j$-th vector of $A$ only requires the first $j$ orthogonal vectors of $Q$. It forms a nested structure!}{fig:t14qr}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: 2D Gram-Schmidt \& R Tricks}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Most likely GS Problem}: Applying GS to just two vectors ($\vec{a}, \vec{b}$). It's just a single projection subtraction. Know this formula cold.
+  \pause
+  \item \textbf{Finding R fast}: If they give you $A$ and somehow you form $Q$, DON'T do Gram-Schmidt to find $R$. Since $A = QR$ and $Q\T Q = I$, left-multiplying by $Q\T$ gives:
+  \[ \hl{R = Q\T A} \]
+  \pause
+  \item \textbf{Determinants}: Since $A = QR$, $|\det A| = |\det Q| |\det R| = 1 \cdot (\text{diag elements of } R)$.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Gram-Schmidt straightens out skewed coordinate systems by sequentially peeling off shadows, leaving only purely independent (orthogonal) directions.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      The matrix equivalent is $A=QR$. $Q$ holds the new clean grid, $R$ is upper-triangular and holds the history of projections.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

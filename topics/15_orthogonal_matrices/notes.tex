@@ -1,0 +1,75 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{15}
+\newcommand{\TOPICTITLE}{Orthogonal and Unitary Matrices}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 13--14}
+\newcommand{\GATEWEIGHT}{Medium-High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Perfect Rigid Motions}
+\begin{geointro}\geo{Moving without distortion}: 
+Imagine holding a rigid object (like a solid cube) in 3D space. You can rotate it, or you can look at it in a mirror (reflect it). But you \emph{cannot} stretch it, squash it, or shear it.
+Transformations that act exactly like this rigid object—preserving every length and every angle perfectly—are mathematically represented by \textbf{Orthogonal Matrices}. They are the ultimate "rigid motion" matrices.
+\end{geointro}
+
+\gatefig{figures/topic15_rotation.pdf}{A rotation matrix is orthogonal. Before and after the transformation, the lengths of vectors and the angle between them remain perfectly identical.}{fig:t15rot}
+
+\section{The Algebraic Definition and the Magic Inverse}
+An $n \times n$ matrix $Q$ is \textbf{Orthogonal} if its columns form an orthonormal basis for $\R^n$.
+Let $\vec{q}_1, \vec{q}_2, \dots, \vec{q}_n$ be the columns of $Q$. We know $\inner{\vec{q}_i}{\vec{q}_j} = 0$ (if $i \neq j$) and $1$ (if $i=j$).
+
+When we compute $Q\T Q$, the entries are exactly these dot products $\vec{q}_i\T \vec{q}_j$. Thus, $Q\T Q$ forms the Identity matrix!
+\begin{definition}{Orthogonal Matrix}{orthmat}
+A square real matrix $Q \in \R^{n\times n}$ is orthogonal if and only if:
+\[ Q\T Q = Q Q\T = I \]
+This leads to the most famous property of orthogonal matrices: their transpose is their inverse!
+\[ \hl{Q\inv = Q\T} \]
+\end{definition}
+\emph{Note on naming:} The term "Orthogonal Matrix" is a bit of a misnomer; it should really be called an "Orthonormal Matrix", because its columns must be strictly orthonormal (length 1), not just orthogonal.
+
+\gatefig{figures/topic15_columns.pdf}{The columns of $Q$ are mutually perpendicular unit vectors (an orthonormal basis).}{fig:t15cols}
+
+\section{The Three Golden Preservation Properties}
+Because $Q\T Q = I$, multiplying vectors by $Q$ preserves all geometry:
+\begin{theorem}{Properties of Orthogonal Matrices}{orthprop}
+For an orthogonal matrix $Q$:
+\begin{enumerate}
+    \item \textbf{Preserves Inner Products (Angles)}: $\inner{Q\vec{u}}{Q\vec{v}} = (Q\vec{u})\T (Q\vec{v}) = \vec{u}\T Q\T Q \vec{v} = \vec{u}\T I \vec{v} = \inner{\vec{u}}{\vec{v}}$.
+    \item \textbf{Preserves Norms (Lengths)}: Therefore, $\norm{Q\vec{x}}^2 = \inner{Q\vec{x}}{Q\vec{x}} = \inner{\vec{x}}{\vec{x}} = \norm{\vec{x}}^2$.
+    \item \textbf{Determinant is $\pm 1$ (Volume)}: $\det(Q\T Q) = \det(I) \implies (\det Q)^2 = 1 \implies \det Q = \pm 1$.
+\end{enumerate}
+\end{theorem}
+If $\det Q = 1$, the matrix represents a \textbf{Rotation}. If $\det Q = -1$, it represents a \textbf{Reflection} (it flips the space like a mirror).
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Eigenvalues}: If $\lambda$ is an eigenvalue of an orthogonal matrix, then its magnitude must be exactly 1 ($|\lambda| = 1$), because $Q$ cannot stretch a vector. In the complex plane, all eigenvalues lie on the unit circle.
+    \item \textbf{Unitary Matrices}: If the matrix has complex entries, the equivalent is a Unitary Matrix $U$, where $U^H U = I$ ($U^H$ is the conjugate transpose).
+    \item \textbf{Checking Orthogonality}: If asked "Is this matrix orthogonal?", instantly check if the columns dot with each other to equal 0, and if each column's length squared is 1. Also quickly check if $Q^T Q = I$.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

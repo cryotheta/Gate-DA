@@ -1,0 +1,267 @@
+% slides_teach_template.tex — Teaching slides template (Beamer)
+% ============================================================================
+% Copy to topics/NN_name/slides_teach.tex and fill in content.
+% Compile with: latexmk -pdf slides_teach.tex
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ── Theme and colors ──────────────────────────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black, fg=white}
+\setbeamercolor{block title}{bg=geometricblue, fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred, fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen, fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamercolor{itemize item}{fg=geometricblue}
+\setbeamercolor{itemize subitem}{fg=highlightorange}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize item}{\textbullet}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb, bm, mathtools}
+\usepackage{graphicx, xcolor}
+\usepackage{booktabs, array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+
+% ── Shared macros (inline subset — no \usepackage needed in Beamer) ───────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+
+% Color commands
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+
+% ── Topic metadata (EDIT THESE) ───────────────────────────────────────────────
+\newcommand{\TOPICNUM}{01}
+\newcommand{\TOPICTITLE}{Vector Spaces}
+\newcommand{\TOPICSUBTITLE}{Axioms \& Geometric Intuition}
+
+% ── Title page info ──────────────────────────────────────────────────────────
+\title[LA $\cdot$ Topic \TOPICNUM]{Linear Algebra for GATE DA}
+\subtitle{Topic \TOPICNUM\ — \TOPICTITLE: \TOPICSUBTITLE}
+\author{GATE DA Curriculum}
+\date{2026}
+\institute{Linear Algebra Series}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Title slide ──────────────────────────────────────────────────────────────
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ── Roadmap slide ────────────────────────────────────────────────────────────
+\begin{frame}{Roadmap}
+  \tableofcontents
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Geometric Motivation}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{What Is a Vector Space? — The Geometric Idea}
+  \begin{columns}
+    \begin{column}{0.52\textwidth}
+      \begin{block}{\geo{Geometric Picture}}
+        Think of \geo{arrows based at the origin}:
+        \begin{itemize}
+          \item Adding two arrows → another arrow
+          \item Scaling an arrow → stretched/flipped arrow
+          \item Always stay \hl{inside} the same collection
+        \end{itemize}
+        \medskip
+        $\R^2$ = all such arrows in the plane.\\
+        $\R^3$ = all such arrows in 3-D space.
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/topic01_arrows.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\section{The Formal Definition}
+% ──────────────────────────────────────────────────────────────────────────────
+
+\begin{frame}{Definition: Vector Space}
+  \begin{alertblock}{\alg{Algebraic Definition}}
+    A \textbf{vector space} over $\F$ is a set $V$ with:
+    \[
+      \alg{+ \colon V\times V\to V}, \qquad
+      \alg{\cdot\colon \F\times V\to V}
+    \]
+    satisfying \textbf{8 axioms}.
+  \end{alertblock}
+  \pause
+  \begin{columns}[t]
+    \begin{column}{0.46\textwidth}
+      \textbf{Addition axioms (A1–A4):}
+      \begin{enumerate}[label=A\arabic*.]
+        \item Commutativity
+        \item Associativity
+        \item Zero vector $\vec{0}$
+        \item Additive inverse $-\vec{v}$
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Scalar axioms (S1–S4):}
+      \begin{enumerate}[label=S\arabic*.]
+        \item Distributivity (vector)
+        \item Distributivity (scalar)
+        \item Compatibility $a(b\vec{v})=(ab)\vec{v}$
+        \item Identity $1\cdot\vec{v}=\vec{v}$
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\begin{frame}{Geometric ↔ Algebraic Dictionary}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{p{0.44\textwidth} | p{0.44\textwidth}}
+    \textbf{\geo{Geometric}} & \textbf{\alg{Algebraic}} \\
+    \hline
+    ``Space'' = all arrows starting at origin
+      & Set $V$ of objects called vectors \\
+    Adding tip-to-tail
+      & $\vec{u}+\vec{v} \in V$ \\
+    Stretching / flipping an arrow
+      & $a\cdot\vec{v} \in V$ \\
+    Self-contained = closed space
+      & Closure: result stays in $V$ \\
+    The zero arrow (no length)
+      & Additive identity $\vec{0}$ \\
+  \end{tabular}
+  \end{center}
+  \medskip
+  \centering\textit{Same idea, two languages. Master both.}
+\end{frame}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\section{Examples}
+% ──────────────────────────────────────────────────────────────────────────────
+
+\begin{frame}{Examples of Vector Spaces}
+  \begin{exampleblock}{\gate{GATE-relevant examples}}
+    \begin{itemize}
+      \item $\R^n$: columns of $n$ real numbers \hfill\geo{← canonical}
+      \item $M_{m\times n}(\R)$: real $m\times n$ matrices
+      \item $\mathcal{P}_n$: polynomials of degree $\le n$ \hfill(dim = $n+1$)
+      \item $C[a,b]$: continuous functions on $[a,b]$ \hfill(infinite-dim)
+      \item $\{\vec{0}\}$: trivial (zero) space \hfill(dim = 0)
+    \end{itemize}
+  \end{exampleblock}
+  \pause
+  \begin{alertblock}{Common Non-Examples}
+    \begin{itemize}
+      \item $\{(x,y): x\ge 0\}$ — fails additive inverse (A4) \alg{← not symmetric}
+      \item Polynomials of degree \emph{exactly} $n$ — not closed under sum
+      \item $\mathbb{Z}^n$ over $\R$ — scalar mult leaves the set
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\section{Key Theorems}
+% ──────────────────────────────────────────────────────────────────────────────
+
+\begin{frame}{Essential Properties (Proved from Axioms)}
+  \begin{theorem}[Canonical properties]
+  For any vector space $V$, all $\vec{v}\in V$, $a\in\F$:
+  \[\alg{0\cdot\vec{v} = \vec{0}}, \qquad
+    \alg{a\cdot\vec{0} = \vec{0}}, \qquad
+    \alg{(-1)\cdot\vec{v} = -\vec{v}}\]
+  \end{theorem}
+  \pause
+  \begin{block}{Proof sketch (i): $0\cdot\vec{v}=\vec{0}$}
+    \[
+      0\cdot\vec{v} = (0+0)\cdot\vec{v}
+        \stackrel{\text{S2}}{=} 0\cdot\vec{v} + 0\cdot\vec{v}
+    \]
+    Cancel $0\cdot\vec{v}$ from both sides $\Rightarrow \vec{0}=0\cdot\vec{v}$. \hfill$\blacksquare$
+  \end{block}
+\end{frame}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\section{GATE Strategy}
+% ──────────────────────────────────────────────────────────────────────────────
+
+\begin{frame}{GATE DA — Exam Strategy}
+  \begin{alertblock}{\gate{What GATE tests}}
+    \begin{enumerate}
+      \item \textbf{Is this set a vector space?} — check closure, zero, inverses.
+      \item \textbf{Identify dimension} of standard spaces.
+      \item \textbf{Field traps}: $\C$ over $\R$ vs over $\C$.
+    \end{enumerate}
+  \end{alertblock}
+  \begin{block}{3-step check for subsets}
+    \begin{enumerate}
+      \item $\vec{0}\in S$? \quad (if no, done — \alg{not a VS})
+      \item $\vec{u},\vec{v}\in S \Rightarrow \vec{u}+\vec{v}\in S$? (addition closure)
+      \item $a\in\F, \vec{v}\in S \Rightarrow a\vec{v}\in S$? (scalar closure)
+    \end{enumerate}
+    These three are sufficient for subsets of known vector spaces!
+  \end{block}
+\end{frame}
+
+% ── Summary slide ─────────────────────────────────────────────────────────────
+\begin{frame}{Summary}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{\geo{Geometric take-away}}
+        \begin{itemize}
+          \item A vector space = a \geo{self-contained space of directions}
+          \item Closed under adding and scaling
+          \item Geometry \emph{motivates} each axiom
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{\alg{Algebraic take-away}}
+        \begin{itemize}
+          \item 8 axioms define the structure
+          \item Zero vector is unique (provable)
+          \item $0\cdot\vec{v}=\vec{0}$, $(-1)\vec{v}=-\vec{v}$ (provable)
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering\gate{Next topic $\to$ Subspaces, Span, and Basis}
+\end{frame}
+
+\end{document}

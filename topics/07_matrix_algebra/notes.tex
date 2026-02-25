@@ -1,0 +1,88 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{07}
+\newcommand{\TOPICTITLE}{Matrix Algebra and Special Matrices}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 05--06}
+\newcommand{\GATEWEIGHT}{Medium}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Matrix Operations: Beyond Numbers}
+\begin{geointro}\geo{Matrices as Operators}: 
+Basic algebra deals with numbers ($5 \times 4 = 20$). Matrix algebra deals with operations on entire spaces. When we add matrices $A+B$, we are adding their effects on space. But the most important structural difference from standard numbers is \textbf{Matrix Multiplication}.
+\end{geointro}
+
+\subsection{Matrix Multiplication}
+If $C = AB$, the entry $C_{ij}$ is the dot product of the $i$-th row of $A$ and the $j$-th column of $B$:
+\[ C_{ij} = \sum_{k=1}^n A_{ik}B_{kj} \]
+\geo{Geometric View}: Multiplication is \textbf{Transformation Composition}. $C\vec{x} = A(B\vec{x})$. The matrix $B$ acts on $\vec{x}$ first, then $A$ acts on the result. Because applying a shear then a rotation is different from a rotation then a shear, \alg{matrix multiplication is generally NOT commutative} ($AB \neq BA$).
+
+\section{Special Matrices}
+GATE relies heavily on the properties of special matrices. We must know them by heart.
+\gatefig{figures/topic07_special_matrices.pdf}{Gallery of special matrix types: symmetric, diagonal, triangular, and idempotent.}{fig:t7gallery}
+
+\begin{itemize}
+    \item \textbf{Diagonal Matrix ($D$)}: Scales each axis independently. $D_{ij} = 0$ for $i \neq j$. Multiplication is extremely fast.
+    \item \textbf{Symmetric Matrix ($S$)}: Equals its own transpose ($S = S^T$). The most important class of matrices in applied mathematics.
+    \item \textbf{Orthogonal Matrix ($Q$)}: Represents rigid rotations and reflections. $Q^T Q = I$. See Topic 15 for deep details.
+    \item \textbf{Idempotent Matrix ($P$)}: Represents a projection. Doing it twice is the same as doing it once: $P^2 = P$.
+    \item \textbf{Nilpotent Matrix ($N$)}: Eventually destroys all vectors. $N^k = 0$ for some integer $k$.
+\end{itemize}
+
+\section{The Transpose and Inverse}
+\subsection{The Transpose ($A^T$)}
+The transpose swaps rows and columns. Geometrically, it swaps the role of the column space and the row space.
+\begin{theorem}{Transpose Properties}{transprop}
+\begin{enumerate}
+    \item $(A + B)^T = A^T + B^T$
+    \item $(AB)^T = B^T A^T$ (Note the order reversal! "Shoes and socks" rule).
+\end{enumerate}
+\end{theorem}
+
+\subsection{The Inverse ($A^{-1}$)}
+The inverse "undoes" the transformation $A$. It exists if and only if $\det(A) \neq 0$ (meaning $A$ does not collapse space).
+$A^{-1}A = I$ and $AA^{-1} = I$.
+\begin{theorem}{Inverse Properties}{invprop}
+\begin{enumerate}
+    \item $(AB)^{-1} = B^{-1} A^{-1}$ (Again, order reversal).
+    \item $(A^T)^{-1} = (A^{-1})^T$ (Inverting and transposing commute).
+\end{enumerate}
+\end{theorem}
+
+\section{Trace}
+The \textbf{Trace} of a square matrix is the sum of its diagonal elements: $\tr(A) = \sum_{i} A_{ii}$.
+\begin{theorem}{Cyclic Property of Trace}{traceprop}
+$\tr(AB) = \tr(BA)$ and therefore $\tr(ABC) = \tr(BCA) = \tr(CAB)$.
+\end{theorem}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Symmetric Products}: Is $A^TA$ symmetric? Yes! $(A^TA)^T = A^T (A^T)^T = A^T A$.
+  \item \textbf{Matrix Polynomials}: If $A^2 = A$, then $(I-A)^2 = I - 2A + A^2 = I - 2A + A = I - A$. $I-A$ is also idempotent.
+  \item \textbf{Trace vs Eigenvalues}: The trace is always equal to the sum of the eigenvalues. This is a massive shortcut for checking characteristic equations.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{19}
+\newcommand{\TOPICTITLE}{Positive (Semi)Definite Matrices}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 10--11, 18}
+\newcommand{\GATEWEIGHT}{Medium-High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: The Ultimate "Good" Matrices}
+\begin{geointro}\geo{Why do we love Positive Definite Matrices?}: 
+In applied math (machine learning, optimization, physics), we constantly seek stable systems. A stable system is one with a clear, unique minimum energy state (like a marble resting at the bottom of a perfectly shaped bowl). 
+A symmetric matrix that creates exactly this kind of upward-facing, strict-minimum bowl is called \textbf{Positive Definite (PD)}.
+
+PD matrices are the "positive real numbers" of the matrix world. Just as positive numbers have real square roots ($x^2=c$), PD matrices have matrix square roots ($A = R^T R$).
+\end{geointro}
+
+\gatefig{figures/topic19_ellipse.pdf}{For a PD matrix, the level curves $\vec{x}^\top A\vec{x} = c$ form closed ellipses. The eigenvectors point along the primary axes, and the eigenvalues determine the axis lengths.}{fig:t19ell}
+
+\section{The Four Equivalent Definitions}
+A symmetric matrix $A$ is Positive Definite if it meets \textbf{any} (and therefore all) of these four criteria. This is one of the most beautiful connections in linear algebra.
+\begin{theorem}{The Four Faces of Positive Definiteness}{pdeq}
+A real symmetric matrix $A$ is Positive Definite \textbf{if and only if}:
+\begin{enumerate}
+  \item \textbf{The Energy Test (Definition)}: $\vec{x}\T A\vec{x} > 0$ for all non-zero vectors $\vec{x}$.
+  \item \textbf{The Eigenvalue Test}: All eigenvalues of $A$ are strictly positive ($\lambda_i > 0$).
+  \item \textbf{The Determinant Test (Sylvester's)}: All leading principal minors are strictly positive.
+  \item \textbf{The Factorization Test (Cholesky)}: $A$ can be factored as $A = R\T R$, where $R$ is an invertible matrix (often chosen to be upper triangular). This is the matrix equivalent of $a = \sqrt{a}\cdot\sqrt{a}$.
+\end{enumerate}
+\end{theorem}
+\gatefig{figures/topic19_cholesky.pdf}{Cholesky factorization: Taking the "square root" of a PD matrix.}{fig:t19chol}
+
+\section{Symmetric Positive Semi-Definite (PSD)}
+What if the bowl isn't strictly curved upwards everywhere, but has a flat trough? 
+This is the Positive \emph{Semi}-Definite case. It happens when the matrix allows zero energy in some non-zero directions (i.e., it has a Null Space).
+
+\begin{theorem}{Positive Semi-Definite Criteria}{psd}
+A symmetric matrix $A$ is PSD if:
+\begin{itemize}
+    \item $\vec{x}\T A\vec{x} \ge 0$ for all $\vec{x}$.
+    \item All eigenvalues are $\lambda_i \ge 0$ (at least one $\lambda_i = 0$ if it's strictly PSD).
+    \item All principal minors (not just leading!) are $\ge 0$.
+    \item $A = R\T R$ where $R$ has linearly dependent columns (not invertible).
+\end{itemize}
+\end{theorem}
+
+\section{The Covariance Matrix: The Ultimate PSD Example}
+In Statistics and Data Science, the most important matrix is the Covariance matrix. 
+If we have a data matrix $X$ (where rows are samples, columns are features), the covariance matrix is proportional to $X\T X$.
+
+\textbf{Is $X\T X$ Positive Semi-Definite?} Let's check the energy definition:
+\[ \vec{v}\T (X\T X) \vec{v} = (\vec{v}\T X\T) (X \vec{v}) = (X\vec{v})\T (X\vec{v}) = \norm{X\vec{v}}^2 \]
+Since the length squared of any vector must be $\ge 0$, we have proven that \hl{$X\T X$ is always Positive Semi-Definite}!
+It is strictly Positive Definite if $X$ has linearly independent columns (meaning $X\vec{v} \neq \vec{0}$ for $\vec{v} \neq \vec{0}$).
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Trace and Determinant}: Since all $\lambda_i > 0$, a PD matrix MUST have a strictly positive Trace and a strictly positive Determinant.
+    \item \textbf{The $A^T A$ Trap}: Exam questions often ask about the nature of $A^T A$. It is \textbf{always PSD}. It becomes \textbf{PD} only if the original matrix $A$ has full column rank.
+    \item \textbf{Inverses}: The inverse of a PD matrix is also PD! (Because its eigenvalues $1/\lambda_i$ will also be strictly positive).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

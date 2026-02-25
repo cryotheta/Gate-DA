@@ -1,0 +1,195 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{15}
+\newcommand{\TOPICTITLE}{Orthogonal and Unitary Matrices}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Perfect Rigid Motions}
+\begin{geointro}\geo{Moving without distortion}\end{geointro}
+Imagine holding a solid object in 3D space. You can rotate it, and you can look at it in a mirror (reflection). 
+
+\vspace{1em}
+But you \emph{cannot} stretch it, squash it, or shear it. 
+\hl{Orthogonal Matrices} are the mathematical representation of these perfect rigid motions. They preserve every length and every angle.
+\end{frame}
+
+\begin{frame}{Visualizing Isometries}
+\gatefig{figures/topic15_rotation.pdf}{Before and after the transformation $Q$, the lengths of vectors and the angle $\theta$ between them remain identically unchanged.}{fig:t15rot}
+\end{frame}
+
+\section{The Algebraic Definition}
+\begin{frame}{The Algebraic Definition}
+Let $Q$ be a square matrix whose columns are an \alg{orthonormal basis} (mutually perpendicular unit vectors) $\vec{q}_1, \dots, \vec{q}_n$. 
+
+\vspace{1em}
+What happens when we compute $Q\T Q$?
+The entry at row $i$, column $j$ is the dot product $\vec{q}_i\T \vec{q}_j$.
+\begin{itemize}
+    \item If $i = j$, $\vec{q}_i\T \vec{q}_i = \norm{\vec{q}_i}^2 = \mathbf{1}$.
+    \item If $i \neq j$, $\vec{q}_i\T \vec{q}_j = \mathbf{0}$ (because they are orthogonal).
+\end{itemize}
+
+\pause
+\vspace{1em}
+\begin{definition}{Orthogonal Matrix}{orthmat}
+A matrix $Q \in \R^{n\times n}$ is orthogonal if and only if: 
+\[ \Large \hl{Q\T Q = I \implies Q\inv = Q\T} \]
+\end{definition}
+\end{frame}
+
+\begin{frame}{The Magic Inverse}
+\gatefig{figures/topic15_columns.pdf}{Because the columns form an orthonormal grid, the matrix is extremely easy to invert. You don't need Gaussian Elimination; you just transpose it!}{fig:t15cols}
+\end{frame}
+
+\section{The Preservation Properties}
+\begin{frame}{The Three Golden Preservation Properties}
+Because $Q\T Q = I$, multiplying by $Q$ perfectly preserves geometry:
+
+\vspace{1em}
+\begin{theorem}{Properties of Orthogonal Matrices}{orthprop}
+\begin{enumerate}
+    \item \textbf{Preserves Angles (Inner Products)}: 
+    \[ \inner{Q\vec{u}}{Q\vec{v}} = (Q\vec{u})\T (Q\vec{v}) = \vec{u}\T Q\T Q \vec{v} = \vec{u}\T I \vec{v} = \alg{\inner{\vec{u}}{\vec{v}}} \]
+    \pause
+    \item \textbf{Preserves Lengths (Norms)}: 
+    \[ \norm{Q\vec{x}}^2 = \inner{Q\vec{x}}{Q\vec{x}} = \inner{\vec{x}}{\vec{x}} = \alg{\norm{\vec{x}}^2} \]
+    \pause
+    \item \textbf{Determinant is $\pm 1$ (Volume)}: 
+    \[ \det(Q\T Q) = \det(I) \implies (\det Q)^2 = 1 \implies \alg{\det Q = \pm 1} \]
+\end{enumerate}
+\end{theorem}
+\end{frame}
+
+\begin{frame}{Rotations vs. Reflections}
+The determinant gives us the internal "flavor" of the rigid motion:
+
+\vspace{1em}
+\begin{itemize}
+    \item \hl{$\det Q = +1$}: Represents a \textbf{Rotation}. The "handedness" of the space is preserved.
+    \vspace{1em}
+    \item \hl{$\det Q = -1$}: Represents a \textbf{Reflection} (or an improper rotation). The space is flipped like a mirror image.
+\end{itemize}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Eigenvalues \& Complex Matrices}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Eigenvalues}: If $\lambda$ is an eigenvalue of $Q$, then its magnitude must be exactly 1 ($\hl{|\lambda| = 1}$). Why? Because $Q\vec{x} = \lambda\vec{x}$, and taking lengths: $\norm{Q\vec{x}} = |\lambda|\norm{\vec{x}}$. But orthogonal matrices preserve length ($\norm{Q\vec{x}} = \norm{\vec{x}}$), so $|\lambda|$ must be 1.
+    \pause
+    \item \textbf{Unitary Matrices}: If the matrix has complex entries, it's called a Unitary Matrix $U$. The condition becomes \alg{$U^H U = I$}, where $U^H$ is the conjugate transpose.
+    \item \textbf{Symmetric + Orthogonal}: If $Q = Q\T$ AND $Q\T = Q\inv$, then $Q\inv = Q$, so $Q^2 = I$. These are involutions (like reflections).
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Orthogonal matrices behave like rigid objects: they only rotate or reflect space. Lengths, angles, and volumes are perfectly preserved.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Defined by $Q^T Q = I$, meaning the transpose is the inverse. Determinant is exactly $\pm 1$, and all eigenvalues lie on the unit circle ($|\lambda| = 1$).
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{11}
+\newcommand{\TOPICTITLE}{Diagonalization \& the Spectral Theorem}
+\newcounter{probnum}
+\newenvironment{problem}[2][]{%
+  \stepcounter{probnum}%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=neutralgray!40,
+    left=6pt,right=6pt,top=4pt,bottom=4pt,
+    title={\textbf{Problem~\theprobnum}\ifx&#1&\else\ \textbf{(#1)}\fi\hfill#2},
+    fonttitle=\small\bfseries]
+}{\end{tcolorbox}}
+\begin{document}
+\begin{center}
+  {\large\textsf{GATE DA $\cdot$ Linear Algebra}}\\[4pt]
+  {\LARGE\bfseries Problem Set \TOPICNUM}\\[4pt]
+  {\large Diagonalization \& the Spectral Theorem}\\[6pt]
+  \rule{0.85\linewidth}{0.4pt}\\[4pt]
+  {\small \easy\ Easy \quad \medium\ Medium \quad \hard\ Hard}
+\end{center}
+\vspace{1em}
+
+\section{Problems}
+
+\begin{problem}[Conditions for Diagonalization]{\easy}
+Which of the following matrices is \textbf{always} diagonalizable over $\R$?
+\begin{enumerate}[(A)]
+    \item Any $n \times n$ matrix with real entries.
+    \item Any $n \times n$ matrix with $n$ distinct real eigenvalues.
+    \item Any $n \times n$ upper triangular matrix.
+    \item Any $n \times n$ matrix with $\det(A) \neq 0$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Powers of Matrices]{\medium}
+Let $A = \begin{bmatrix} 4 & 2 \\ 1 & 3 \end{bmatrix}$. Given that $A$ is diagonalizable as $A = P D P^{-1}$ with eigenvalues $\lambda_1 = 5$ and $\lambda_2 = 2$. What is the trace of $A^3$?
+\begin{enumerate}[(A)]
+    \item 133
+    \item 125
+    \item 117
+    \item 343
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Algebraic and Geometric Multiplicity]{\medium}
+Consider a $3 \times 3$ matrix $M$ with characteristic equation $(\lambda - 2)^2(\lambda - 5) = 0$. For $M$ to be diagonalizable, what must be the dimension of the null space of $(M - 2I)$?
+\begin{enumerate}[(A)]
+    \item 1
+    \item 2
+    \item 3
+    \item Cannot be determined.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Spectral Theorem Properties]{\medium}
+Let $A$ be a $3 \times 3$ real symmetric matrix with eigenvalues $\lambda_1 = 1$, $\lambda_2 = -1$, and $\lambda_3 = 0$. Let $\vec{v}_1, \vec{v}_2, \vec{v}_3$ be the corresponding eigenvectors. Which of the following is necessarily TRUE?
+\begin{enumerate}[(A)]
+    \item $A$ is invertible.
+    \item $\vec{v}_1 \cdot \vec{v}_2 = 0$.
+    \item $A$ is not diagonalizable.
+    \item $A^2 = A$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Checking Defectiveness]{\hard}
+Consider the matrix $B = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{bmatrix}$. Is $B$ diagonalizable over $\R$?
+\begin{enumerate}[(A)]
+    \item Yes, because all its eigenvalues are distinct.
+    \item Yes, because it is an upper triangular matrix.
+    \item No, because for eigenvalue $\lambda = 1$, Algebraic Multiplicity = 2, but Geometric Multiplicity = 1.
+    \item No, because it has a zero eigenvalue.
+\end{enumerate}
+\end{problem}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small Notes: \texttt{notes.pdf} \quad Solutions: \texttt{slides\_problems.pdf}
+\end{document}

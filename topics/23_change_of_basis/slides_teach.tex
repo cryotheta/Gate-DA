@@ -1,0 +1,193 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{23}
+\newcommand{\TOPICTITLE}{Change of Basis \& Coordinate Transformations}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Coordinates are Just Names}
+\begin{geointro}\geo{Speaking a Different Language}\end{geointro}
+A vector exists in physical space regardless of axes. 
+The coordinates we give it, like $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$, are just its "name" in the standard language (the standard $x$ and $y$ axes).
+
+\vspace{1em}
+If we choose a completely \hl{different set of axes} (a new basis $\mathcal{B}$), the physical vector hasn't moved an inch! 
+But its \alg{coordinates} must change to adapt to the new grid system. We need a dictionary to translate between these coordinate systems.
+\end{frame}
+
+\begin{frame}{Visualizing Coordinate Systems}
+\gatefig{figures/topic23_change_basis.pdf}{The exact same physical point in space has two different numerical addresses: one in the standard Cartesian grid, and one in the skewed purple grid $\mathcal{B}$.}{fig:t23cob}
+\end{frame}
+
+\section{The Change of Basis Matrix}
+\begin{frame}{Building the Dictionary}
+Let the vectors of our new basis $\mathcal{B}$ be $\vec{b}_1, \vec{b}_2, \dots, \vec{b}_n$.
+We build the \textbf{Change of Basis Matrix} $P$ by simply putting these basis vectors into the columns of a matrix:
+\[ \Large P = \begin{bmatrix} | & | & & | \\ \alg{\vec{b}_1} & \alg{\vec{b}_2} & \dots & \alg{\vec{b}_n} \\ | & | & & | \end{bmatrix} \]
+
+\vspace{1em}
+\begin{theorem}{Translating Coordinates}{cob}
+\begin{itemize}
+    \item \textbf{From $\mathcal{B}$ to Standard}: $\hl{\vec{x}_{\text{std}} = P [\vec{x}]_{\mathcal{B}}}$
+    \item \textbf{From Standard to $\mathcal{B}$}: $\hl{[\vec{x}]_{\mathcal{B}} = P\inv \vec{x}_{\text{std}}}$
+\end{itemize}
+\end{theorem}
+\end{frame}
+
+\section{Similar Matrices}
+\begin{frame}{Changing Perspectives on Transformations}
+A matrix $A$ represents a linear transformation in the standard basis.
+What if we want to run that transformation, but we only "speak" in the new basis $\mathcal{B}$?
+
+\vspace{1em}
+Let's build a machine, step-by-step:
+\begin{enumerate}
+    \item Start with a vector in $\mathcal{B}$-language: $[\vec{x}]_{\mathcal{B}}$.
+    \pause
+    \item Translate it to standard English: $\vec{x}_{\text{std}} = \alg{P} [\vec{x}]_{\mathcal{B}}$.
+    \pause
+    \item Apply the actual transformation $A$: $\vec{y}_{\text{std}} = \hl{A} \alg{P} [\vec{x}]_{\mathcal{B}}$.
+    \pause
+    \item Translate the output back to $\mathcal{B}$-language: $[\vec{y}]_{\mathcal{B}} = \alg{P^{-1}} \hl{A} \alg{P} [\vec{x}]_{\mathcal{B}}$.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Similar Matrices}
+The entire three-part machine $\alg{P^{-1}}\hl{A}\alg{P}$ acts as a single matrix $M$ in the new basis.
+
+\vspace{1em}
+\begin{definition}{Similar Matrices}{similar}
+Two matrices $A$ and $M$ are \textbf{similar} if there exists an invertible matrix $P$ such that:
+\[ \Large \hl{M = P\inv A P} \]
+Similar matrices represent \geo{the exact same linear transformation}, just viewed from different coordinate systems.
+\end{definition}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Invariants of Similarity}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+Because similar matrices represent the physical same transformation, they \textbf{must} share all basis-independent properties.
+If $A$ and $B$ are similar ($B = P\inv A P$), they have the EXACT SAME:
+\begin{itemize}
+    \pause
+    \item \textbf{Eigenvalues} (the stretching factors of the transformation don't care what basis you use!).
+    \pause
+    \item \textbf{Determinant} ($\det(P\inv A P) = \det P\inv \det A \det P = \det A$).
+    \pause
+    \item \textbf{Trace} (sum of eigenvalues is the same).
+    \pause
+    \item \textbf{Rank \& Nullity} (the dimension of the image doesn't change).
+\end{itemize}
+\emph{Note}: \hl{Diagonalization ($D = P\inv A P$)} is just the ultimate change of basis, where we shift our coordinates to align perfectly with the eigenvectors!
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Changing bases is just adopting a new numerical grid for physical space. $P$ translates from the new grid to standard; $P^{-1}$ translates from standard to the new grid.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      If $A$ transforms standard coordinates, $P^{-1}AP$ applies the identical transformation to $\mathcal{B}$-coordinates. Matrices related this way are "similar" and share all eigenvalues/determinants/traces.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

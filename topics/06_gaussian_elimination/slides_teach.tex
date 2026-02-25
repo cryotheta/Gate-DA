@@ -1,0 +1,208 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{06}
+\newcommand{\TOPICTITLE}{Systems of Linear Equations \& Gaussian Elimination}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Solving Systems}
+\begin{geointro}\geo{The Goal}\end{geointro}
+We want to solve $A\vec{x} = \vec{b}$.
+\vspace{1em}
+
+In the \alg{row picture}, each equation represents a plane (or hyperplane) in space.
+Finding the solution means finding the exact \hl{point of intersection} of all these planes.
+
+\vspace{1em}
+\textbf{The Problem:} Finding where three slanted planes intersect is hard. \\
+\textbf{The Solution:} Swap the slanted planes for flat, simple orthogonal planes ($x=c_1, y=c_2$) without moving the intersection point!
+\end{frame}
+
+\begin{frame}{Gaussian Elimination Visualized}
+\gatefig{figures/topic06_row_reduction.pdf}{Successive elimination transforms complex tilted planes into simple orthogonal ones.}{fig:t6rref}
+\end{frame}
+
+\section{The Elimination Process}
+\begin{frame}{Valid Row Operations}
+How do we simplify equations without breaking the solution? We use \textbf{Row Operations} on the augmented matrix $[A | \vec{b}]$:
+\pause
+\vspace{1em}
+\begin{enumerate}
+    \item \textbf{Swap} two rows (changes nothing about the intersection).
+    \item \textbf{Scale} a row by $c \neq 0$ (same plane, just scaled).
+    \item \textbf{Add/Subtract} a multiple of one row from another.
+\end{enumerate}
+
+\vspace{1em}
+\alg{Pivots}: The first non-zero entry in a row after elimination. A pivot must never be zero! If a 0 appears where we want a pivot, we must swap rows.
+\end{frame}
+
+\begin{frame}{Step-by-Step Example}
+System:
+\[ \begin{cases} x + 2y = 5 \\ 2x + y = 4 \end{cases} \implies \left[\begin{array}{cc|c} \hl{1} & 2 & 5 \\ 2 & 1 & 4 \end{array}\right] \]
+\pause
+\vspace{1em}
+
+\textbf{Goal:} Eliminate $x$ from the 2nd row! \\
+\textbf{Multiplier:} $l_{21} = \frac{\text{target}}{\text{pivot}} = \frac{2}{1} = 2$.
+\pause
+
+\vspace{1em}
+Row 2 $\leftarrow$ Row 2 $- 2 \times$ Row 1: \\
+$[2 \quad 1 \quad 4] - 2 \times [1 \quad 2 \quad 5] = [\alg{0} \quad \hl{-3} \quad -6]$
+
+\vspace{1em}
+Matrix is now in \textbf{Row Echelon Form (REF)}:
+\[ \left[\begin{array}{cc|c} 1 & 2 & 5 \\ 0 & -3 & -6 \end{array}\right] \]
+Back-substitution: $-3y = -6 \implies y=2$. Then $x+4=5 \implies x=1$.
+\end{frame}
+
+\section{Solution Types \& Rank}
+\begin{frame}{The Concept of Rank}
+\begin{definition}{Rank of a Matrix}{rankdef}
+The \textbf{Rank} of a matrix, denoted $\rank(A)$, is the number of pivots (non-zero rows) after completing Gaussian elimination.
+\end{definition}
+
+Rank tells us the \emph{true} number of independent equations we have. If a row becomes all zeros during elimination, it was a redundant equation!
+\end{frame}
+
+\begin{frame}{Rouché–Capelli Theorem}
+For a system $A\vec{x} = \vec{b}$ with $n$ variables, look at the rank of $A$ versus the rank of the augmented matrix $[A|\vec{b}]$:
+
+\vspace{1em}
+\begin{itemize}
+    \item \textbf{Unique Solution:} $\rank(A) = \rank([A|\vec{b}]) = n$. \\
+    (Full rank. Exact intersection point).
+    \pause
+    \item \textbf{Infinite Solutions:} $\rank(A) = \rank([A|\vec{b}]) < n$. \\
+    (We have fewer pivots than variables. The missing pivots correspond to \hl{Free Variables}. Intersection is a line/plane).
+    \pause
+    \item \textbf{No Solution:} $\rank(A) < \rank([A|\vec{b}])$. \\
+    (We created an impossible equation like $0x + 0y = 5$. Parallel planes).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Solution Types Visualized}
+\gatefig{figures/topic06_solution_types.pdf}{Three geometric cases for two equations in $\R^2$: No Solution (parallel), Unique Solution (intersecting), Infinite Solutions (same line).}{fig:t6sol}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Homogeneous Systems ($A\vec{x} = \vec{0}$)}: They are \emph{never} inconsistent because $\rank(A)$ is always equal to $\rank([A|\vec{0}])$. If $\rank(A) < n$, they have infinite solutions.
+  \item \textbf{Determinant Check}: For square $n\times n$ systems, $A\vec{x}=\vec{b}$ has a unique solution $\iff \det(A) \neq 0$.
+  \item \textbf{Row Operations \& Eigenvalues}: Row operations absolutely \textbf{do not} preserve eigenvalues or eigenvectors! Never perform elimination if a question asks for eigenvalues.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Elimination replaces slanted, hard-to-read intersecting planes with flat, orthogonal planes without moving the intersection point.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      The Rank of $A$ vs $[A|\vec{b}]$ fully classifies the system into 0, 1, or infinite solutions. Homogeneous systems and non-singular systems are special cases of this rule.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

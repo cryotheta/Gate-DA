@@ -1,0 +1,216 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{08}
+\newcommand{\TOPICTITLE}{Determinants}
+\newcommand{\TOPICSUBTITLE}{Definition, Properties \& Geometry}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{What is a Determinant?}
+\begin{geointro}\geo{The Scale factor of Space}\end{geointro}
+When a matrix $A$ transforms space, it stretches and squashes objects. \\
+The \textbf{determinant} $|A|$ or $\det(A)$ is exactly the factor by which \hl{areas (in 2D) or volumes (in 3D) are scaled}.
+
+\vspace{1em}
+\begin{itemize}
+    \item If $\det(A) = 2$, a box of area 1 transforms into a shape of area 2.
+    \item If $\det(A) = -1$, area is preserved, but space is \alg{flipped} (like a mirror reflection).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Squashed Space ($\det = 0$)}
+What happens if the column vectors are linearly dependent?
+\vspace{1em}
+
+If the columns of $A$ fall on the same line, the transformation squashes the entire 2D plane onto a 1D line. \\
+The area of a 1D line is $0$.
+
+\begin{alertblock}{The Singular Case}
+$\det(A) = 0 \iff$ The matrix is not invertible (singular) $\iff$ Space collapses ($\rank(A) < n$).
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Determinant as Area/Volume Visualized}
+\gatefig{figures/topic08_det_area.pdf}{The determinant is the signed area of the parallelogram formed by the columns.}{fig:t8area}
+\end{frame}
+
+\section{The Axioms}
+\begin{frame}{The Three Fundamental Axioms}
+Every property of determinants flows from three rules regarding its rows:
+\vspace{1em}
+\begin{enumerate}
+    \item \textbf{Identity}: $\det(I) = 1$. (A $1 \times 1$ box has area 1).
+    \pause
+    \item \textbf{Sign Reversal}: Swapping two rows flips the sign of the determinant.
+    \pause
+    \item \textbf{Linearity in a single row}:
+    \begin{itemize}
+        \item Scaling \emph{one row} by $c$ scales the determinant by $c$.
+        \item You can split determinants by adding along a single row.
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\section{GATE Essential Properties}
+\begin{frame}{GATE Essential Properties (Part 1)}
+From the three axioms, we get massive shortcuts for computation:
+\vspace{1em}
+
+\begin{theorem}{Computational Shortcuts}{detprop1}
+\begin{itemize}
+    \item \textbf{Zero Rows/Proportional Rows}: If a row is all zeros, or two rows are equal, $\det(A) = 0$.
+    \item \textbf{Row Operations}: Adding a multiple of one row to another \hl{does NOT change the determinant}!
+    \item \textbf{Triangular Matrices}: The determinant of an upper or lower triangular matrix is just the \alg{product of its main diagonal}.
+\end{itemize}
+\end{theorem}
+\end{frame}
+
+\begin{frame}{GATE Essential Properties (Part 2)}
+These algebraic rules are heavily tested in GATE DA:
+\vspace{1em}
+
+\begin{theorem}{Algebraic Properties}{detprop2}
+\begin{itemize}
+    \item \textbf{Transpose}: $\det(A^T) = \det(A)$.
+    \item \textbf{Multiplication}: $\det(AB) = \det(A)\det(B)$.
+    \item \textbf{Inverse}: $\det(A^{-1}) = \frac{1}{\det(A)}$.
+    \pause
+    \item \textbf{Scalar Trap}: For an $n \times n$ matrix, \\ \alg{$\det(cA) = c^n \det(A)$}. \\(Because scaling the whole matrix scales \emph{every} row, bringing out $c$ exactly $n$ times!)
+\end{itemize}
+\end{theorem}
+\end{frame}
+
+\section{Computation}
+\begin{frame}{Laplace (Cofactor) Expansion}
+How do we compute it if rules aren't enough? Expand along a row or column!
+\vspace{1em}
+
+Pick any row $i$. The determinant is:
+\[ \det(A) = \sum_{j=1}^n A_{ij} C_{ij} \]
+Where the \textbf{Cofactor} $C_{ij} = (-1)^{i+j} M_{ij}$, and $M_{ij}$ is the determinant of the submatrix after deleting row $i$ and column $j$.
+
+\begin{alertblock}{Pro-Tip}
+Always expand along the row or column containing the \hl{most zeros}!
+\end{alertblock}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Tricks \& Shortcuts}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Eigenvalue Product}: The determinant is always exactly the product of the eigenvalues: $\det(A) = \lambda_1 \lambda_2 \dots \lambda_n$. 
+  \item \textbf{Orthogonal Matrix ($Q^TQ=I$)}: $\det(Q)^2 = 1 \implies \det(Q) = \pm 1$.
+  \item \textbf{Odd Skew-Symmetric}: If $A^T = -A$ and $n$ is odd, then $\det(A) = 0$. \\
+  Proof: $\det(A^T) = \det(-A) = (-1)^n \det(A) \implies \det(A) = -\det(A)$.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      The determinant measures how much areas/volumes scale during a transformation. A zero determinant means space is irreversibly squashed.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Never compute large determinants directly. Use row operations to make the matrix triangular, or use properties like $\det(AB) = \det(A)\det(B)$ and $\det(cA)=c^n\det(A)$.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

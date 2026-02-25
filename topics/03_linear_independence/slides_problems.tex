@@ -1,0 +1,165 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Problem Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\solbox}[1]{\begin{block}{Solution space}\vspace{#1\baselineskip}\end{block}}
+\newcommand{\hintbox}[1]{\begin{exampleblock}{Hint}#1\end{exampleblock}}
+\newcommand{\ansbox}[1]{\begin{alertblock}{Answer}#1\end{alertblock}}
+
+\newcommand{\TOPICNUM}{03}
+\newcommand{\TOPICTITLE}{Linear Independence and Coordinates}
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Problem 1 \easy\hfill Conceptual}
+  \begin{alertblock}{Statement}
+    State the main definition of this topic. Give both its \geo{geometric} and \alg{algebraic} formulation.
+  \end{alertblock}
+  \solbox{5}
+\end{frame}
+\begin{frame}{Problem 1 --- Hint}
+  \hintbox{Review the definition and main theorem. Apply to a specific example.}
+  \pause
+  \ansbox{See lecture notes, Section~\ref{...}.}
+\end{frame}\begin{frame}{Problem 2 \medium\hfill Conceptual}
+  \begin{alertblock}{Statement}
+    Provide three examples of structures satisfying the definition, and one non-example. Explain geometrically.
+  \end{alertblock}
+  \solbox{5}
+\end{frame}
+\begin{frame}{Problem 2 --- Hint}
+  \hintbox{Review the definition and main theorem. Apply to a specific example.}
+  \pause
+  \ansbox{See lecture notes, Section~\ref{...}.}
+\end{frame}\begin{frame}{Problem 3 \medium\hfill Proof}
+  \begin{alertblock}{Statement}
+    Prove the main theorem of this topic from first principles.
+  \end{alertblock}
+  \solbox{5}
+\end{frame}
+\begin{frame}{Problem 3 --- Hint}
+  \hintbox{Review the definition and main theorem. Apply to a specific example.}
+  \pause
+  \ansbox{See lecture notes, Section~\ref{...}.}
+\end{frame}\begin{frame}{Problem 4 \medium\hfill GATE}
+  \begin{alertblock}{Statement}
+    \gate{GATE-style}: MCQ involving the main theorem and a common trap.
+  \end{alertblock}
+  \solbox{5}
+\end{frame}
+\begin{frame}{Problem 4 --- Hint}
+  \hintbox{Review the definition and main theorem. Apply to a specific example.}
+  \pause
+  \ansbox{See lecture notes, Section~\ref{...}.}
+\end{frame}\begin{frame}{Problem 5 \hard\hfill GATE}
+  \begin{alertblock}{Statement}
+    \gate{GATE-style}: A computational problem involving a $3\times3$ matrix.
+  \end{alertblock}
+  \solbox{5}
+\end{frame}
+\begin{frame}{Problem 5 --- Hint}
+  \hintbox{Review the definition and main theorem. Apply to a specific example.}
+  \pause
+  \ansbox{See lecture notes, Section~\ref{...}.}
+\end{frame}
+\begin{frame}{Session Summary}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Key Results}
+        Review the main theorem and its proof strategy.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{\geo{Geometric Test}}
+        Visualise the concept before computing.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\end{document}

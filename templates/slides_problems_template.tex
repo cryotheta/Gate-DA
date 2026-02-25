@@ -1,0 +1,225 @@
+% slides_problems_template.tex — Problem Slides Template (Beamer)
+% ============================================================================
+% One problem per slide, blank space for solution, hints overlay.
+% Copy to topics/NN_name/slides_problems.tex.
+% Compile: latexmk -pdf slides_problems.tex
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\definecolor{solbg}{HTML}{FFFBE6}
+
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black, fg=white}
+\setbeamercolor{block title}{bg=geometricblue, fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred, fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen, fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage{amsmath, amssymb, bm, mathtools}
+\usepackage{graphicx, xcolor, booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shapes}
+
+% ── Shared macros ─────────────────────────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{{\color{gategreen}$\star\circ\circ$}}
+\newcommand{\medium}{{\color{highlightorange}$\star\star\circ$}}
+\newcommand{\hard}{{\color{algebraicred}$\star\star\star$}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+
+% ── Solution space box ────────────────────────────────────────────────────────
+% Usage: \solbox{height in cm}
+\newcommand{\solbox}[1]{%
+  \vfill
+  \begin{beamercolorbox}[wd=\textwidth, ht=#1cm, dp=0pt,
+                          sep=4pt, rounded=true]{block body}
+    \centering\textcolor{neutralgray!60}{\small\textit{Work space}}
+  \end{beamercolorbox}%
+}
+
+% ── Hint box (use \pause before to hide until instructor advances) ─────────────
+\newcommand{\hintbox}[1]{%
+  \begin{beamercolorbox}[wd=\textwidth, sep=4pt, rounded=true]{block body alerted}
+    \textbf{\textcolor{algebraicred}{Hint:}} #1
+  \end{beamercolorbox}%
+}
+
+% ── Answer box ────────────────────────────────────────────────────────────────
+\newcommand{\ansbox}[1]{%
+  \begin{beamercolorbox}[wd=\textwidth, sep=4pt, rounded=true]{block body example}
+    \textbf{\textcolor{gategreen}{Answer:}} #1
+  \end{beamercolorbox}%
+}
+
+% ── Topic metadata ────────────────────────────────────────────────────────────
+\newcommand{\TOPICNUM}{01}
+\newcommand{\TOPICTITLE}{Vector Spaces — Axioms \& Geometric Intuition}
+
+\title[Problems $\cdot$ Topic \TOPICNUM]{GATE DA $\cdot$ Linear Algebra}
+\subtitle{Topic \TOPICNUM\ — \TOPICTITLE\\[4pt]\normalsize Problem Session}
+\author{GATE DA Curriculum}
+\date{2026}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ── Problem 1 ─────────────────────────────────────────────────────────────────
+\begin{frame}{Problem 1 \easy\ \hfill \geo{Geometric}}
+  \begin{alertblock}{Statement}
+    Give a geometric description of $\R^2$ as a vector space.
+    Explain what vector addition and scalar multiplication mean
+    for \geo{arrows based at the origin}, and why the set is closed.
+  \end{alertblock}
+  \solbox{5}
+\end{frame}
+
+\begin{frame}{Problem 1 — Hint \& Answer}
+  \hintbox{Draw two arrows. Add tip-to-tail. Scale by stretching.
+    ``Closed'' = result is always another arrow from the origin.}
+  \pause
+  \ansbox{Vectors are arrows from $O$. $\vec{u}+\vec{v}$ = tip-to-tail composition.
+    $a\vec{v}$ = scale. Both stay in $\R^2$. Geometric $\leftrightarrow$ algebraic axioms
+    A1--A4, S1--S4 are thus all visible geometrically.}
+\end{frame}
+
+% ── Problem 2 ─────────────────────────────────────────────────────────────────
+\begin{frame}{Problem 2 \medium\ \hfill \alg{Algebraic}}
+  \begin{alertblock}{Statement}
+    Determine whether each set forms a vector space over $\R$
+    (standard ops). If not, state which axiom fails.
+    \begin{enumerate}[(a)]
+      \item $\{(x,y)\in\R^2 : x+y=0\}$
+      \item $\{(x,y)\in\R^2 : x+y=1\}$
+      \item $\{A\in M_{2\times 2}(\R) : \tr(A)=0\}$
+      \item $\{(x,y)\in\R^2 : xy=0\}$
+    \end{enumerate}
+  \end{alertblock}
+  \solbox{4}
+\end{frame}
+
+\begin{frame}{Problem 2 — Answers}
+  \begin{exampleblock}{Solutions}
+    \begin{enumerate}[(a)]
+      \item \textbf{Yes.} Plane through origin — subspace of $\R^2$.
+      \item \textbf{No.} $(0,1)+(1,0)=(1,1)$: sum $\ne1$; fails closure \& has no $\vec{0}$.
+      \item \textbf{Yes.} $\tr(A+B)=\tr A+\tr B=0$; $\tr(cA)=c\tr A=0$.
+      \item \textbf{No.} $(1,0)+(0,1)=(1,1)$: $1\cdot1\ne0$. Fails add. closure.
+    \end{enumerate}
+  \end{exampleblock}
+  \begin{block}{\geo{Geometric Intuition}}
+    (b) is a line \emph{not through the origin} — no zero vector. 
+    (d) is two axes — the ``union'' of two lines, not a flat space.
+  \end{block}
+\end{frame}
+
+% ── Problem 3 ─────────────────────────────────────────────────────────────────
+\begin{frame}{Problem 3 \medium\ \hfill \alg{Proof}}
+  \begin{alertblock}{Statement}
+    Using only the 8 vector space axioms, prove:
+    \begin{enumerate}[(a)]
+      \item The zero vector $\vec{0}$ is unique.
+      \item $0\cdot\vec{v} = \vec{0}$ for all $\vec{v}\in V$.
+      \item $(-1)\cdot\vec{v} = -\vec{v}$ for all $\vec{v}\in V$.
+    \end{enumerate}
+    \textit{(You may not assume these — prove them!)}
+  \end{alertblock}
+  \solbox{5}
+\end{frame}
+
+\begin{frame}{Problem 3 — Proof Sketch}
+  \begin{block}{(a) Uniqueness of $\vec{0}$}
+    If $\vec{0},\vec{0}'$ both satisfy A3: $\vec{0}=\vec{0}+\vec{0}'=\vec{0}'$. $\blacksquare$
+  \end{block}
+  \pause
+  \begin{block}{(b) $0\cdot\vec{v}=\vec{0}$}
+    $0\vec{v}=(0+0)\vec{v}\stackrel{S2}{=}0\vec{v}+0\vec{v}$.
+    Cancel $0\vec{v}$ (add its inverse both sides). $\blacksquare$
+  \end{block}
+  \pause
+  \begin{block}{(c) $(-1)\vec{v}=-\vec{v}$}
+    $\vec{v}+(-1)\vec{v}=(1+(-1))\vec{v}=0\vec{v}=\vec{0}$.
+    So $(-1)\vec{v}$ is the additive inverse of $\vec{v}$. $\blacksquare$
+  \end{block}
+\end{frame}
+
+% ── GATE Problem ──────────────────────────────────────────────────────────────
+\begin{frame}{GATE Problem \medium\ \hfill \gateyear{2022 adapted}}
+  \begin{alertblock}{MCQ — Select the correct option}
+    Which of the following is \textbf{NOT} a vector space over $\R$?
+    \vspace{0.5em}
+    \begin{enumerate}[(A)]
+      \item $\{(x,y,z)\in\R^3 : 2x-y+z=0\}$
+      \item $\{(x,y)\in\R^2 : xy=0\}$
+      \item $\{A\in M_{2\times2}(\R) : \tr(A)=0\}$
+      \item $\{p\in\mathcal{P}_2 : p(0)=0\}$
+    \end{enumerate}
+  \end{alertblock}
+  \solbox{3.5}
+  \pause
+  \ansbox{(B). $(1,0)+(0,1)=(1,1)$; but $1\cdot1=1\neq0$. Not closed under addition.}
+\end{frame}
+
+% ── Summary frame ─────────────────────────────────────────────────────────────
+\begin{frame}{Session Summary}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Key Checks}
+        For subsets of a VS, verify only:
+        \begin{enumerate}
+          \item $\vec{0}\in S$
+          \item Closed under $+$
+          \item Closed under scalar $\cdot$
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{\geo{Geometric Test}}
+        Does the set ``look like'' a flat space through the origin?
+        \begin{itemize}
+          \item Line through $O$ ✓
+          \item Plane through $O$ ✓
+          \item Line \emph{not} through $O$ ✗
+          \item Union of two lines ✗
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

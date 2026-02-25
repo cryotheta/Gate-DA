@@ -1,0 +1,83 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{09}
+\newcommand{\TOPICTITLE}{Rank, Nullity \& the Fundamental Theorem}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 06--08}
+\newcommand{\GATEWEIGHT}{Very High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Conservation of Dimension}
+\begin{geointro}\geo{Where Does the Input Go?}: 
+Imagine a transformation $A$ taking a 3D space ($\R^3$) and squashing it onto a 2D plane ($\R^2$). 
+The input has 3 dimensions. The output (the \textbf{Column Space}) has 2 dimensions. What happened to the 3rd dimension?
+It didn't disappear—it was crushed to the zero vector! The set of all vectors crushed to zero forms the \textbf{Null Space}.
+
+The \textbf{Rank-Nullity Theorem} is the law of conservation of dimension:
+\[ (\text{Dimensions that survive}) + (\text{Dimensions that get crushed}) = (\text{Total input dimensions}) \]
+\end{geointro}
+
+\gatefig{figures/topic09_rank_nullity_bar.pdf}{Rank (dimensions that survive) + Nullity (dimensions crushed) always equals $n$ (total input columns).}{fig:t9bar}
+
+\section{Rank and Nullity Definitions}
+\begin{definition}{Rank and Nullity}{rankdef}
+For an $m \times n$ matrix $A$ (which maps $\R^n \to \R^m$):
+\begin{itemize}
+    \item \textbf{Rank ($r$)}: The dimension of the Column Space, $\dim(\col(A))$. The number of independent columns (or non-zero pivots).
+    \item \textbf{Nullity}: The dimension of the Null Space, $\dim(\nul(A))$. The number of free variables in Gaussian elimination.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}{The Rank-Nullity Theorem}{rnt}
+For any $m \times n$ matrix $A$:
+\[ \rank(A) + \nullity(A) = n \]
+\end{theorem}
+\emph{Proof Idea}: In elimination, every column either has a pivot (contributing 1 to Rank) or is missing a pivot (making it a free variable, contributing 1 to Nullity). Since there are exactly $n$ columns, Pivot Cols + Free Cols = $n$.
+
+\section{The Four Fundamental Subspaces}
+Every matrix $A$ creates exactly four fundamental subspaces. Understanding how they interact is the pinnacle of linear algebra.
+
+\begin{enumerate}
+    \item \textbf{Column Space, $\col(A)$}: All linear combinations of the columns. Lives in $\R^m$. Dimension = $r$.
+    \item \textbf{Null Space, $\nul(A)$}: Solutions to $A\vec{x} = \vec{0}$. Lives in $\R^n$. Dimension = $n-r$.
+    \item \textbf{Row Space, $\row(A) = \col(A^T)$}: All linear combinations of the rows. Lives in $\R^n$. Dimension = $r$. 
+    \item \textbf{Left Null Space, $\nul(A^T)$}: Solutions to $A^T\vec{y} = \vec{0}$. Lives in $\R^m$. Dimension = $m-r$.
+\end{enumerate}
+
+\gatefig{figures/topic09_four_subspaces.pdf}{The "Big Picture" of Linear Algebra. The domain $\R^n$ splits into Row Space and Null Space. The codomain $\R^m$ splits into Column Space and Left Null Space.}{fig:t9four}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Row Rank = Column Rank}: No matter the shape of $A$, the dimension of the row space ALWAYS equals the dimension of the column space ($r$). 
+  \item \textbf{Orthogonality}: 
+    \begin{itemize}
+        \item The Row space and Null space are \textbf{orthogonal complements} in $\R^n$. (Every vector in the null space is perpendicular to every row of $A$, because $A\vec{x}=0$ is exactly the dot product of rows with $\vec{x}$).
+        \item The Column space and Left Null space are orthogonal complements in $\R^m$.
+    \end{itemize}
+  \item \textbf{Matrix Multiplication Rank}: $\rank(AB) \le \min(\rank(A), \rank(B))$. A product cannot have a higher rank than its factors!
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

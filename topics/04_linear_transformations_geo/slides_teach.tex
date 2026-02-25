@@ -1,0 +1,241 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{04}
+\newcommand{\TOPICTITLE}{Linear Transformations}
+\newcommand{\TOPICSUBTITLE}{The Geometric View}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Transformations: Moving Space!}
+\begin{geointro}\geo{Transformations are Functions}\end{geointro}
+In single-variable calculus, a function $f(x)$ maps one number to another number. \\
+In linear algebra, a \textbf{transformation} $T(\vec{v})$ maps a \emph{vector} to another \emph{vector}. 
+\vspace{1em}
+
+Geometrically, imagine $T$ grabbing the entire 2D plane and stretching, rotating, or squashing it! 
+\end{frame}
+
+\begin{frame}{What Makes it "Linear"?}
+We care specifically about \alg{Linear} Transformations. They move space in an organized, highly restricted way.
+
+\vspace{1em}
+\textbf{The Visual Rules of Linearity:}
+\begin{enumerate}
+    \item \textbf{Lines remain lines} (no curving or warping space).
+    \item \textbf{The origin remains fixed} ($T(\vec{0}) = \vec{0}$).
+    \item \textbf{Grid lines remain parallel and evenly spaced}.
+\end{enumerate}
+\end{frame}
+
+\section{Formal Definition}
+\begin{frame}{Formal Definition}
+How do we encode "grid lines stay parallel" using math? We force the transformation to respect vector addition and scaling!
+
+\begin{definition}{Linear Transformation}{linmap}
+A transformation $T: V \to W$ is \textbf{linear} if for all $\vec{u}, \vec{v} \in V$ and scalars $c \in \R$:
+\begin{enumerate}
+    \item \alg{Additivity}: $T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})$
+    \item \alg{Homogeneity}: $T(c\vec{u}) = cT(\vec{u})$
+\end{enumerate}
+\pause
+Combined into \textbf{Superposition}:
+\[ T(a\vec{u} + b\vec{v}) = aT(\vec{u}) + bT(\vec{v}) \]
+\end{definition}
+\end{frame}
+
+\begin{frame}{Theorem: The Origin Cannot Move}
+\begin{theorem}{The Origin is Fixed}{origin_fixed}
+If $T$ is linear, then $T(\vec{0}) = \vec{0}$.
+\end{theorem}
+\pause
+\begin{proof}
+By the homogeneity rule, $T(c\vec{v}) = cT(\vec{v})$ for any scalar $c$. \\
+Let $c = 0$. \\
+Then $T(0\vec{v}) = 0T(\vec{v})$. \\
+Since $0\vec{v} = \vec{0}$, this simplifies to $T(\vec{0}) = \vec{0}$. $\square$
+\end{proof}
+\vspace{1em}
+\begin{alertblock}{Trap}
+A "shift" or translation like $T(x,y) = (x+1, y)$ is \textbf{not} linear because $T(0,0) = (1,0) \neq \vec{0}$.
+\end{alertblock}
+\end{frame}
+
+\section{The Matrix Dictionary}
+\begin{frame}{The Magic of Basis Vectors}
+How do we keep track of where \emph{every single point} in infinite space moves?
+\vspace{1em}
+
+Because grid lines remain parallel and evenly spaced, we only need to track where the \textbf{basis vectors} go! 
+Let $\hat{\imath} = \begin{psmallmatrix}1\\0\end{psmallmatrix}$ and $\hat{\jmath} = \begin{psmallmatrix}0\\1\end{psmallmatrix}$.
+
+\[ \vec{v} = \begin{bmatrix}x\\y\end{bmatrix} = x\hat{\imath} + y\hat{\jmath} \]
+\pause
+Apply the transformation $T$ using superposition:
+\[ T(\vec{v}) = T(x\hat{\imath} + y\hat{\jmath}) = \hl{xT(\hat{\imath}) + yT(\hat{\jmath})} \]
+\textbf{Conclusion:} If we know $T(\hat{\imath})$ and $T(\hat{\jmath})$, we know everything!
+\end{frame}
+
+\begin{frame}{Constructing the Matrix}
+We pack the transformed basis vectors into the \textbf{columns} of a matrix $A$:
+\[ A = \Bigg[ \begin{matrix} | \\ T(\hat{\imath}) \\ | \end{matrix} \quad \begin{matrix} | \\ T(\hat{\jmath}) \\ | \end{matrix} \Bigg] \]
+
+Now, finding where any vector $\vec{v}$ goes is just matrix-vector multiplication:
+\[ T(\vec{v}) = A\vec{v} \]
+\textbf{Every linear transformation is a matrix, and every matrix represents a linear transformation.}
+\end{frame}
+
+\section{Geometric Examples}
+\begin{frame}{Geometric Example: Rotation}
+Let's rotate space counter-clockwise by $45^\circ$.
+\begin{itemize}
+    \item $\hat{\imath} \to \begin{psmallmatrix}\cos 45^\circ \\ \sin 45^\circ\end{psmallmatrix}$
+    \item $\hat{\jmath} \to \begin{psmallmatrix}-\sin 45^\circ \\ \cos 45^\circ\end{psmallmatrix}$
+\end{itemize}
+\[ R_{45} = \begin{bmatrix} 1/\sqrt{2} & -1/\sqrt{2} \\ 1/\sqrt{2} & 1/\sqrt{2} \end{bmatrix} \]
+\end{frame}
+
+\begin{frame}{Rotation Visualized}
+\gatefig{figures/topic04_rotation.pdf}{Rotation by $45^\circ$. Distances and angles between vectors are preserved.}{fig:t4rot}
+\end{frame}
+
+\begin{frame}{Geometric Example: Shear}
+A horizontal shear pushes the top of the grid sideways, but leaves the bottom (the x-axis) fixed.
+\begin{itemize}
+    \item $\hat{\imath} \to \begin{psmallmatrix}1\\0\end{psmallmatrix}$ (It doesn't move!)
+    \item $\hat{\jmath} \to \begin{psmallmatrix}1\\1\end{psmallmatrix}$ (It leans over)
+\end{itemize}
+\[ S_{x} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix} \]
+\end{frame}
+
+\begin{frame}{Shear Visualized}
+\gatefig{figures/topic04_shear.pdf}{Shear: Straight lines stay straight, but angles change. Notice that the overall area ($\det(S_x)$) is preserved!}{fig:t4shear}
+\end{frame}
+
+\begin{frame}{Geometric Example: Collapse (Rank-1 Map)}
+What if the columns of the matrix are dependent?
+\[ A = \begin{bmatrix} 1 & 2 \\ -1 & -2 \end{bmatrix} \]
+The second column is just $2 \times$ the first column. The basis vectors land on the same line!
+\end{frame}
+
+\begin{frame}{Collapse Visualized}
+\gatefig{figures/topic04_collapse.pdf}{The entire 2D plane collapses onto a 1D line. Information is destroyed (Not invertible, $\det(A) = 0$).}{fig:t4col}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Composition = Multiplication}: Applying transformation $A$ then $B$ is equal to matrix multiplication $BA$. \textbf{Order matters!} Matrix multiplication is function composition: $B(A(\vec{x})) = (BA)\vec{x}$.
+  \item \textbf{Determinant = Area Scaling}: The determinant of $A$ geometrically represents the factor by which areas are scaled. If $\det(A) = 0$, space is squashed to a lower dimension.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Transformations move space. To be linear, grid lines must stay parallel and the origin must remain fixed. We track this entirely by following where $\hat{\imath}$ and $\hat{\jmath}$ map to.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      Superposition $T(a\vec{u}+b\vec{v}) = aT(\vec{u})+bT(\vec{v})$ is the key. The columns of a matrix $A$ are simply the transformed basis vectors!
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

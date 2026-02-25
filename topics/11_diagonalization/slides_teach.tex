@@ -1,0 +1,173 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{11}
+\newcommand{\TOPICTITLE}{Diagonalization \& the Spectral Theorem}
+\newcommand{\TOPICSUBTITLE}{}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Diagonalization}
+\begin{frame}{Diagonalization}
+\begin{theorem}{Diagonalization Conditions}{diag}
+An $n \times n$ matrix $A$ is diagonalizable iff it has $n$ linearly independent eigenvectors.
+It can be factored as \alg{$A = PDP\inv$}, where:
+\begin{itemize}
+    \item $P$ is the matrix with eigenvectors as columns.
+    \item $D = \diag(\lambda_1,\ldots,\lambda_n)$ is the diagonal matrix of eigenvalues.
+\end{itemize}
+\end{theorem}
+\gatefig{figures/topic11_diag_diagram.pdf}{$A=PDP\inv$: Change to eigenbasis ($P\inv$), scale by $D$, and change back ($P$).}{fig:t11diag}
+\end{frame}
+
+\section{AM vs. GM}
+\begin{frame}{Algebraic vs. Geometric Multiplicity}
+\begin{geointro}\geo{Key Rule:} $A$ is diagonalizable $\iff$ Algebraic Multiplicity (AM) = Geometric Multiplicity (GM) for every eigenvalue.\end{geointro}
+\begin{itemize}
+    \item \alg{AM:} Multiplicity of $\lambda$ as a root of $\det(A - \lambda I) = 0$.
+    \item \alg{GM:} Dimension of eigenspace $\nullity(A - \lambda I)$.
+    \item \textbf{Always:} $1 \leq \text{GM} \leq \text{AM}$.
+    \item If $\text{GM} < \text{AM}$ for any $\lambda$, $A$ is \textbf{defective} (not diagonalizable).
+\end{itemize}
+\end{frame}
+
+\section{Powers of Matrices}
+\begin{frame}{Powers of Matrices}
+A primary application of diagonalization is computing high powers:
+$$A^k = (PDP\inv)^k = (PDP\inv)(PDP\inv)\cdots(PDP\inv) = \alg{P D^k P\inv}$$
+Since $D$ is diagonal, $D^k = \diag(\lambda_1^k, \lambda_2^k, \ldots, \lambda_n^k)$.
+\vspace{1em}
+
+\textbf{Example application:} Finding $A^{100}$ quickly, or studying long-term behavior of matrix difference equations!
+\end{frame}
+
+\section{Spectral Theorem}
+\begin{frame}{Spectral Theorem for Symmetric Matrices}
+\begin{theorem}{Spectral Theorem}{spectral}
+If $A$ is a real symmetric matrix ($A = A\T$), then:
+\begin{enumerate}
+    \item All eigenvalues of $A$ are real.
+    \item $A$ is \textbf{always} diagonalizable!
+    \item $A$ is \alg{orthogonally diagonalizable}: $A=Q\Lambda Q\T$ where $Q$ is an orthogonal matrix ($Q\T = Q\inv$).
+\end{enumerate}
+\end{theorem}
+\gatefig{figures/topic11_spectral.pdf}{Orthogonal eigenvectors for symmetric $A$.}{fig:t11spec}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item If an $n \times n$ matrix has $n$ \textbf{distinct} eigenvalues, it is automatically diagonalizable!
+    \item Repeated eigenvalues? You MUST check if $\text{GM} = \text{AM}$.
+    \item Real symmetric matrices are guaranteed to be diagonalizable over $\R$.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Diagonalizable matrices decouple space into independent 1D invariant axes.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      $A^k = P D^k P\inv$. Symmetric matrices yield orthogonal eigenbases ($A = Q \Lambda Q\T$).
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

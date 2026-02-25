@@ -1,0 +1,101 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{03}
+\newcommand{\TOPICTITLE}{Linear Independence and Coordinates}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 01--02}
+\newcommand{\GATEWEIGHT}{High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Are we adding new dimensions?}
+\begin{geointro}\geo{The core question}: If I hand you a set of vectors in space, do they all point in fundamentally different directions, or is one of them redundant? 
+If a vector can be built safely out of the others (e.g., it lies in the plane formed by two other vectors), it is \textbf{dependent}. It offers no "new" direction to the span. If every vector provides a fresh dimension, the set is \textbf{independent}.
+\end{geointro}
+
+\gatefigtwo{figures/topic03_dependent.pdf}{Dependent: The black vector is a scalar multiple of the blue one.}{figures/topic03_independent.pdf}{Independent: They span a full 2D plane.}{fig:t3deps}
+
+\section{Formal Definition of Linear Independence}
+How do we test for redundancy algebraically? We try to build the zero vector using a combination of our vectors.
+
+\begin{definition}{Linear Independence}{li}
+A set of vectors $\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_k\}$ is \textbf{linearly independent} if the vector equation:
+\[ c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_k\vec{v}_k = \vec{0} \]
+has \alg{only the trivial solution}: $c_1 = c_2 = \dots = c_k = 0$.
+
+If there exists a solution where at least one $c_i \neq 0$, the set is \textbf{linearly dependent}.
+\end{definition}
+
+\begin{keyidea}
+If $c_k \neq 0$, we can rearrange the equation to isolate $\vec{v}_k$:
+\[ \vec{v}_k = -\frac{c_1}{c_k}\vec{v}_1 - \frac{c_2}{c_k}\vec{v}_2 - \cdots \]
+This proves that $\vec{v}_k$ is just a linear combination of the others! It is redundant.
+\end{keyidea}
+
+\section{The Matrix Perspective}
+Linear independence is intricately tied to the fundamental subspaces of a matrix.
+
+\begin{theorem}{Independence and the Null Space}{nullspace_indep}
+Let $A$ be a matrix whose \emph{columns} are the vectors $\vec{v}_1, \ldots, \vec{v}_k$. The columns are linearly independent \textbf{if and only if} the null space of $A$ contains only the zero vector ($N(A) = \{\vec{0}\}$).
+\end{theorem}
+\begin{proof}
+Recall matrix-vector multiplication is a linear combination of columns:
+\[ A\vec{c} = c_1\vec{v}_1 + \cdots + c_k\vec{v}_k \]
+The definition of independence says this combination equals $\vec{0}$ only when $\vec{c} = \vec{0}$.
+Thus, $A\vec{c} = \vec{0} \implies \vec{c} = \vec{0}$, which exactly means the null space is trivial. $\square$
+\end{proof}
+
+\section{Examples and Theorems}
+\begin{example}{Checking Independence in $\R^3$}
+Are the vectors $\vec{v}_1 = (1, 2, 3)$, $\vec{v}_2 = (0, 1, 2)$, and $\vec{v}_3 = (1, 3, 5)$ independent?
+Set up the matrix and row reduce:
+\[
+A = \begin{bmatrix} 1 & 0 & 1 \\ 2 & 1 & 3 \\ 3 & 2 & 5 \end{bmatrix} \xrightarrow{R_2 - 2R_1, R_3 - 3R_1} \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 2 & 2 \end{bmatrix} \xrightarrow{R_3 - 2R_2} \begin{bmatrix} \hl{1} & 0 & 1 \\ 0 & \hl{1} & 1 \\ 0 & 0 & 0 \end{bmatrix}
+\]
+There are only 2 pivots (columns 1 and 2). The 3rd column lacks a pivot, representing a free variable. This means a non-trivial solution to $A\vec{c} = \vec{0}$ exists. Specifically, column 3 equals column 1 + column 2. The set is \textbf{dependent}.
+\end{example}
+
+\begin{theorem}{Too Many Vectors}{toomany}
+Any set of $k$ vectors in $\R^n$ where $k > n$ is linearly dependent.
+\end{theorem}
+\begin{proof}
+Form an $n \times k$ matrix $A$. The maximum number of pivots is $n$. Since there are $k$ columns and $k > n$, there must be at least $k-n$ free variables. Free variables imply non-trivial solutions to $A\vec{x} = \vec{0}$, hence dependence. $\square$
+\end{proof}
+
+\section{Coordinates}
+If a set is independent and spans the space, it forms a \textbf{basis}.
+\begin{theorem}{Unique Representation}{uniqrep}
+If $\mathcal{B}=\{\vec{b}_1,\ldots,\vec{b}_n\}$ is a basis, every $\vec{v}\in V$ has a \emph{unique} representation $\vec{v}=c_1\vec{b}_1+\cdots+c_n\vec{b}_n$.
+\end{theorem}
+\gatefig{figures/topic03_coordinates.pdf}{The coefficients $(c_1, c_2)$ are the coordinates of $\vec{w}$ in the basis $\mathcal{B}$.}{fig:t3coord}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Given $n$ vectors in $\R^n$}: The fastest check is the determinant! If $\det(A) = 0$, the vectors are dependent. If $\det(A) \neq 0$, they are independent.
+  \item \textbf{Functions & Wronskian}: For functions like $e^x, \sin x$, GATE sometimes tests independence. If they are evaluated at different points, or if their Wronskian matrix determinant is non-zero, they are independent.
+  \item Any set containing the zero vector is automatically dependent (just set its coefficient to 1, and the others to 0).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

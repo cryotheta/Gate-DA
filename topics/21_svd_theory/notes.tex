@@ -1,0 +1,78 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{21}
+\newcommand{\TOPICTITLE}{Singular Value Decomposition --- Theory}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 10--11, 15}
+\newcommand{\GATEWEIGHT}{Very High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Motivation: The Ultimate Matrix Factorization}
+\begin{geointro}\geo{Every Matrix has a "Perfect" Decomposition}: 
+We saw that Symmetric Matrices ($S = S^T$) can be perfectly diagonalized with orthogonal eigenvectors ($S = Q\Lambda Q^T$).
+But what about general rectangular matrices $A \in \R^{m \times n}$? They represent transformations between entirely different spaces (e.g., mapping a 3D input to a 2D output).
+The \textbf{Singular Value Decomposition (SVD)} tells us that \emph{every single matrix}, no matter how rectangular or defective, can be broken down into three simple geometric steps: a rotation, a scaling, and another rotation.
+\end{geointro}
+
+\gatefig{figures/topic21_svd_diagram.pdf}{The block structure of the SVD: $A = U\Sigma V^\top$. The inner $\Sigma$ scales, while the outer $U, V$ rotate.}{fig:t21diag}
+
+\section{The SVD Theorem}
+\begin{theorem}{Singular Value Decomposition}{svd}
+Every matrix $A \in \R^{m\times n}$ of rank $r$ can be factored as:
+\[ \Large \hl{A = U \Sigma V\T} \]
+Where:
+\begin{itemize}
+    \item \textbf{$U \in \R^{m\times m}$ is Orthogonal} ($U\T U = I$). Its columns are the \textbf{Left Singular Vectors}.
+    \item \textbf{$V \in \R^{n\times n}$ is Orthogonal} ($V\T V = I$). Its columns are the \textbf{Right Singular Vectors}. (Note: formula uses $V^T$).
+    \item \textbf{$\Sigma \in \R^{m\times n}$ is "Diagonal"} containing the \textbf{Singular Values} ($\sigma_i$) on the main diagonal, sorted in descending order:
+    \[ \sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0 = \sigma_{r+1} = \dots \]
+\end{itemize}
+\end{theorem}
+The number of non-zero singular values is exactly equal to the \textbf{rank} $r$ of the matrix.
+
+\section{Connection to Eigenvalues (How to Compute SVD)}
+We find the pieces of the SVD by looking at two beautiful, symmetric, positive semi-definite matrices: $A\T A$ and $AA\T$.
+Because $A = U\Sigma V\T$, we compute:
+\[ A\T A = (V \Sigma\T U\T)(U\Sigma V\T) = V (\Sigma\T\Sigma) V\T \]
+This is the standard eigendecomposition of the symmetric matrix $A\T A$!
+\begin{theorem}{Finding $V$, $U$, and $\Sigma$}{svdecomp}
+\begin{enumerate}
+    \item \textbf{$V$}: The columns of $V$ are the eigenvectors of $A\T A$.
+    \item \textbf{$U$}: The columns of $U$ are the eigenvectors of $AA\T$.
+    \item \textbf{$\Sigma$}: The singular values $\sigma_i$ are the square roots of the non-zero eigenvalues of $A\T A$ (or $AA\T$):
+    \[ \hl{\sigma_i = \sqrt{\lambda_i(A\T A)} = \sqrt{\lambda_i(AA\T)}} \]
+\end{enumerate}
+\end{theorem}
+Often, we find $V$ and $\Sigma$ first. Since $A\vec{v}_i = \sigma_i \vec{u}_i$, we can directly find the left singular vectors using: $\vec{u}_i = \frac{1}{\sigma_i} A\vec{v}_i$.
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Rank reveals all}: The rank of $A$ is exactly the number of strictly positive singular values ($\sigma_i > 0$).
+    \item \textbf{Matrix Norms}: The $L_2$ operator norm of $A$: $\norm{A}_2 = \sigma_1$ (the maximum singular value). The Frobenius norm: $\|A\|_F = \sqrt{\sum \sigma_i^2}$.
+    \item \textbf{Pseudo-inverse}: If $A = U \Sigma V\T$, the Moore-Penrose Pseudo-inverse is naturally $A^+ = V \Sigma^+ U\T$, where $\Sigma^+$ just inverts the non-zero diagonal entries and leaves the zeros alone!
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

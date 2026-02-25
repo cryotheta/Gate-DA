@@ -1,0 +1,174 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{24}
+\newcommand{\TOPICTITLE}{Capstone}
+\newcommand{\TOPICSUBTITLE}{Unified View \& GATE Strategy}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{The Unified Picture}
+\begin{frame}{The Unified Picture}
+\begin{geointro}\geo{Two sides of the same coin}\end{geointro}
+There are two completely equivalent ways to view this entire course:
+\vspace{1em}
+
+\begin{enumerate}
+    \item \geo{Geometric View}: Linear algebra is about stretching, squashing, and rotating physical space.
+    \pause
+    \item \alg{Algebraic View}: Linear algebra is about solving systems of equations ($A\vec{x} = \vec{b}$) and factoring grids of numbers into smaller pieces.
+\end{enumerate}
+
+\vspace{1em}
+\pause
+Every single theorem translates between the two!
+\begin{itemize}
+    \item \geo{Geometry}: The transformation squashes the space flat.
+    \item \alg{Algebra}: The determinant of the matrix is exactly zero.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Concept Map of Linear Algebra}
+\gatefig{figures/topic24_concept_map.pdf}{The structural backbone. Notice how $A\vec{x}=\vec{b}$ is the center, branching off into Subspaces (Left) and Factorizations (Right).}{fig:t24map}
+\end{frame}
+
+\section{The Core Diagram}
+\begin{frame}{The Fundamental Theorem of Linear Algebra}
+Every matrix $A \in \R^{m\times n}$ takes vectors from the Domain ($\R^n$) and lands them in the Codomain ($\R^m$).
+
+\vspace{1em}
+The spaces are perfectly divided into orthogonal complements:
+\begin{align*}
+  \text{Domain } \R^n    &= \row(A) \oplus \nul(A)        & &\text{(Rank + Nullity = } \hl{n}\text{)} \\
+  \text{Codomain } \R^m  &= \col(A) \oplus \nul(A\T)      & &\text{(Rank + Left-Nullity = } \hl{m}\text{)}
+\end{align*}
+
+\pause
+\vspace{1em}
+\textbf{The SVD completes this picture:} It finds an orthogonal basis $\vec{v}_i$ for the Domain that maps perfectly, one-to-one, onto an orthogonal basis $\vec{u}_i$ for the Codomain. The matrix $A$ just acts as a pure scaling operation $\sigma_i$ between these special bases.
+\end{frame}
+
+\section{GATE Strategy}
+\begin{frame}{GATE Strategy: How to Attack Any Question}
+\begin{tcolorbox}[gatestyle,title={GATE DA Master Checklist}]
+\begin{enumerate}
+  \item \textbf{Identify the Matrix Type Early}: Is it Symmetric ($A=A\T$)? Orthogonal ($A\T A = I$)? Idempotent ($A^2=A$)? Positive Definite? 
+  \emph{Every type holds massive shortcuts for the eigenvalues.}
+  \pause
+  \vspace{0.5em}
+  \item \textbf{The Golden Eig-Rules}: NEVER jump straight to $\det(A-\lambda I)=0$ for a $3\times3$ or $4\times4$. First check:
+  \[ \hl{\tr(A) = \sum \lambda_i} \qquad \hl{\det(A) = \prod \lambda_i} \]
+  Look for rows that sum to a constant. Look for rank deficiency ($\det=0 \implies \lambda=0$).
+  \pause
+  \vspace{0.5em}
+  \item \textbf{Sanity Check with Geometry}: If the algebra looks horrible, what is the matrix doing? If $P$ is a projection, then obviously $P^{100} = P$. If $Q$ is a rotation by $90^\circ$, then obviously $Q^{2024} = I$. Let the geometry guide you!
+\end{enumerate}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Linear algebra describes maps from an input space to an output space. The Fundamental Theorem links the four subspaces. The SVD provides the most natural basis for any map.
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      For the GATE exam, efficiency is key. Memorize the properties of special matrices (symmetric, orthogonal, idempotent) and always use Trace/Determinant shortcuts.
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

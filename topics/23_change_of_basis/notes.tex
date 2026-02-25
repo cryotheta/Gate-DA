@@ -1,0 +1,82 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{23}
+\newcommand{\TOPICTITLE}{Change of Basis \& Coordinate Transformations}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 03, 05, 11}
+\newcommand{\GATEWEIGHT}{Medium}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Speaking a Different Language}
+\begin{geointro}\geo{Coordinates are just names}: 
+A vector like $\vec{v}$ exists in space physically. The coordinates we give it, like $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$, are just its "name" in the standard language (the standard basis $\vec{e}_1, \vec{e}_2$).
+If we choose a different set of reference axes (a new basis $\mathcal{B}$), the physical vector doesn't move, but its \emph{coordinates} (its name) must change to adapt to the new language. We need a dictionary to translate between coordinate systems.
+\end{geointro}
+
+\gatefig{figures/topic23_change_basis.pdf}{The exact same point in space has two different addresses: one in the standard Cartesian grid, and one in the skewed purple grid $\mathcal{B}$.}{fig:t23cob}
+
+\section{The Change of Basis Matrix}
+Let $\mathcal{B} = \{\vec{b}_1, \vec{b}_2, \dots, \vec{b}_n\}$ be a new basis for our space.
+We form the \textbf{Change of Basis Matrix} $P$ by simply putting these basis vectors into the columns of a matrix:
+\[ P = \begin{bmatrix} | & | & & | \\ \vec{b}_1 & \vec{b}_2 & \dots & \vec{b}_n \\ | & | & & | \end{bmatrix} \]
+
+This matrix $P$ acts as our dictionary. By the definition of matrix multiplication, multiplying $P$ by a coordinate vector $[\vec{x}]_{\mathcal{B}}$ literally builds the linear combination of the columns of $P$:
+\begin{theorem}{Translating Coordinates}{cob}
+\begin{itemize}
+    \item \textbf{From $\mathcal{B}$ to Standard}: To find standard coordinates from $\mathcal{B}$-coordinates, multiply by $P$:
+    \[ \hl{\vec{x}_{\text{std}} = P [\vec{x}]_{\mathcal{B}}} \]
+    \item \textbf{From Standard to $\mathcal{B}$}: To find the $\mathcal{B}$-coordinates of a standard vector, multiply by the inverse $P\inv$:
+    \[ \hl{[\vec{x}]_{\mathcal{B}} = P\inv \vec{x}_{\text{std}}} \]
+\end{itemize}
+\end{theorem}
+
+\section{Similar Matrices: The Same Transformation}
+What if we have a linear transformation represented by matrix $A$ in the standard basis? What does this transformation look like if we shift our perspective to the new basis $\mathcal{B}$?
+
+Let's trace a vector through the machine:
+1. Start with a vector in $\mathcal{B}$ coordinates: $[\vec{x}]_{\mathcal{B}}$.
+2. Translate it to standard coordinates: $\vec{x}_{\text{std}} = P [\vec{x}]_{\mathcal{B}}$.
+3. Apply the transformation $A$: $\vec{y}_{\text{std}} = A \vec{x}_{\text{std}} = A ( P [\vec{x}]_{\mathcal{B}} )$.
+4. Translate the output back to $\mathcal{B}$ coordinates: $[\vec{y}]_{\mathcal{B}} = P\inv \vec{y}_{\text{std}} = P\inv A P [\vec{x}]_{\mathcal{B}}$.
+
+\begin{definition}{Similar Matrices}{similar}
+The matrix $M = P\inv A P$ is the representation of the transformation $A$ in the new basis $\mathcal{B}$.
+We say that $A$ and $M$ are \textbf{Similar Matrices}. Similar matrices represent \geo{the exact same linear transformation}, just viewed from different coordinate systems.
+\end{definition}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Diagonalization is a Change of Basis!}: When we diagonalize $A = P D P\inv$, we are saying: "If we change basis to the eigenvectors ($P$), the transformation matrix becomes purely diagonal ($D$)."
+    \item \textbf{Shared Properties}: Because similar matrices represent the physical same transformation, they must share all "basis-independent" properties. If $A$ and $B$ are similar, they have the EXACT SAME:
+    \begin{enumerate}
+        \item Eigenvalues (though eigenvectors will be translated by $P$).
+        \item Determinant ($\det(P\inv A P) = \det(P\inv)\det(A)\det(P) = \det(A)$).
+        \item Trace ($\tr(P\inv A P) = \tr(A P P\inv) = \tr(A)$).
+        \item Rank and Nullity.
+    \end{enumerate}
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

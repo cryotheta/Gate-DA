@@ -1,0 +1,85 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{20}
+\newcommand{\TOPICTITLE}{Partition (Block) Matrices}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topics 07--09}
+\newcommand{\GATEWEIGHT}{Medium}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: Subsystems}
+\begin{geointro}\geo{Why Block Matrices?}: 
+In large-scale data systems or engineering problems, matrices often have deep internal structure. Variables cluster into mutually interacting groups (e.g., position coordinates vs. velocity coordinates, or two loosely connected server networks). 
+\textbf{Partitioning} a large matrix into smaller "blocks" (submatrices) allows us to treat these massive chunks of data as single algebraic units. This visually simplifies the problem and reveals the higher-level interaction between sub-systems.
+\end{geointro}
+
+\gatefig{figures/topic20_block_visual.pdf}{A large matrix $M$ partitioned into four smaller block matrices $A, B, C, D$.}{fig:t20block}
+
+\section{Block Matrix Algebra}
+If a matrix is partitioned into blocks of compatible sizes, we can perform matrix algebra on the blocks \emph{exactly as if they were giant scalars}, with one \alg{critical exception: the order of multiplication cannot be swapped} (since matrices don't commute).
+
+\subsection{Block Multiplication}
+Consider two partitioned matrices $M$ and $N$:
+\[ M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}, \quad N = \begin{pmatrix} E & F \\ G & H \end{pmatrix} \]
+If the inner dimensions of the submatrices match, their product is:
+\[ MN = \begin{pmatrix} AE + BG & AF + BH \\ CE + DG & CF + DH \end{pmatrix} \]
+This is the standard "row times column" rule, just treating $A, B, C, D$ as the elements!
+
+\section{Special Block Structures}
+The power of block matrices lies in exploiting zeros.
+
+\begin{theorem}{Block Diagonal and Triangular Matrices}{blockspec}
+\begin{itemize}
+    \item \textbf{Block Diagonal}: $M = \begin{pmatrix} A & 0 \\ 0 & D \end{pmatrix}$. 
+        \begin{itemize}
+            \item \textbf{Inverse}: $M^{-1} = \begin{pmatrix} A^{-1} & 0 \\ 0 & D^{-1} \end{pmatrix}$
+            \item \textbf{Determinant}: $\det(M) = \det(A) \cdot \det(D)$
+            \item \textbf{Eigenvalues}: The union of the eigenvalues of $A$ and $D$.
+        \end{itemize}
+    \item \textbf{Block Triangular}: $M = \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}$.
+        \begin{itemize}
+            \item \textbf{Determinant}: $\det(M) = \det(A) \cdot \det(D)$. (The $B$ block has no effect on the determinant!)
+        \end{itemize}
+\end{itemize}
+\end{theorem}
+
+\section{The Schur Complement}
+When performing block Gaussian elimination on $\begin{pmatrix} A & B \\ C & D \end{pmatrix}$, we try to eliminate the $C$ block using the $A$ block as a "pivot".
+Multiplying the top "row" by $C A^{-1}$ and subtracting from the bottom yields a zero in the bottom left, and changes $D$ into $D - CA^{-1}B$.
+\begin{definition}{Schur Complement}{schur}
+The matrix $S = D - CA^{-1}B$ is called the \textbf{Schur Complement} of $A$ in $M$.
+\end{definition}
+This leads to the beautiful generalized determinant formula:
+\[ \det\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(A) \cdot \det(D - CA^{-1}B) \]
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Determinant Trick}: If you see a $4 \times 4$ matrix with a massive $2 \times 2$ block of zeros in the corner, it is Block Triangular! The determinant is just the product of the determinants of the two main-diagonal $2 \times 2$ blocks.
+  \item \textbf{Matrix Exponential}: For a block diagonal matrix, $e^M = \begin{pmatrix} e^A & 0 \\ 0 & e^D \end{pmatrix}$.
+  \item \textbf{Orthogonal partitioned matrix}: A matrix $M = [Q_1 \quad Q_2]$ is orthogonal if its columns are mutually orthonormal. The block multiplication $M^TM = \begin{pmatrix} Q_1^T \\ Q_2^T \end{pmatrix} [Q_1 \quad Q_2] = \begin{pmatrix} Q_1^TQ_1 & Q_1^TQ_2 \\ Q_2^TQ_1 & Q_2^TQ_2 \end{pmatrix} = \begin{pmatrix} I & 0 \\ 0 & I \end{pmatrix}$. (Since $Q_1, Q_2$ are orthogonal to each other).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}

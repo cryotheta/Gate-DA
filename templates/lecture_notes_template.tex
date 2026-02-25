@@ -1,0 +1,203 @@
+% lecture_notes_template.tex — Master template for GATE DA lecture notes
+% ============================================================================
+% Copy this to topics/NN_name/notes.tex and edit \TOPICNUM, \TOPICTITLE, etc.
+% Compile with: latexmk -pdf notes.tex
+
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{../../../templates/preamble}   % ← adjust relative path per topic
+
+% ── Topic metadata (edit these) ───────────────────────────────────────────
+\newcommand{\TOPICNUM}{01}
+\newcommand{\TOPICTITLE}{Vector Spaces — Axioms \& Geometric Intuition}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{High-school vectors, basic set notation}
+\newcommand{\GATEWEIGHT}{Medium-High (appears in 2-3 MCQs / MSQ)}
+
+% ── Header / Footer ──────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsf{GATE DA — Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── Title block ──────────────────────────────────────────────────────────────
+\begin{center}
+  {\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+  {\huge\bfseries \TOPICTITLE}\\[8pt]
+  {\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+  \rule{0.85\linewidth}{0.4pt}\\[6pt]
+  \begin{tabular}{ll}
+    \textbf{Prerequisites:} & \PREREQS \\
+    \textbf{GATE Weight:}   & \GATEWEIGHT \\
+  \end{tabular}
+\end{center}
+\vspace{1em}
+
+% ── Learning objectives ───────────────────────────────────────────────────────
+\begin{tcolorbox}[colback=lightgray, colframe=neutralgray!50,
+                   title={\textbf{Learning Objectives}}, fonttitle=\bfseries]
+After studying this topic you will be able to:
+\begin{enumerate}[label=\textbf{L\arabic*.}, leftmargin=2em]
+  \item State and verify the axioms of a vector space
+  \item Identify whether a given set with operations forms a vector space
+  \item Describe common examples geometrically (arrows, functions, polynomials)
+  \item Connect the algebraic definition to the geometric idea of a ``space of directions''
+\end{enumerate}
+\end{tcolorbox}
+\vspace{1em}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Motivation and Geometric Picture}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{geointro}
+\geo{Think of arrows based at the origin of the plane.  You can}:
+\begin{itemize}
+  \item \geo{Add two arrows tip-to-tail} — and get another arrow.
+  \item \geo{Scale an arrow by a number} — stretching or flipping it.
+The set of \emph{all} such arrows, along with these two operations, is
+$\R^2$. The axioms below capture exactly what makes this work.
+\end{itemize}
+\end{geointro}
+
+\gatefig{figures/topic01_arrows.pdf}{%
+  Left: vector addition as tip-to-tail composition.  Right: scalar
+  multiplication stretches the arrow.  Both operations stay \emph{inside}
+  the set — this is the key closure property.}{fig:arrows}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Formal Definition}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definition}{Vector Space}{vecspace}
+A \textbf{vector space} over a field $\F$ (usually $\R$ or $\C$) is a set $V$
+equipped with two operations:
+\[
+  \alg{+\colon V\times V\to V}
+  \quad\text{(addition)}\qquad
+  \alg{\cdot\colon \F\times V\to V}
+  \quad\text{(scalar multiplication)}
+\]
+satisfying the following \textbf{eight axioms} for all
+$\vec{u},\vec{v},\vec{w}\in V$ and $a,b\in\F$:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\# & Axiom & Name \\
+\midrule
+A1 & $\vec{u}+\vec{v} = \vec{v}+\vec{u}$ & Commutativity \\
+A2 & $(\vec{u}+\vec{v})+\vec{w}=\vec{u}+(\vec{v}+\vec{w})$ & Associativity \\
+A3 & $\exists\,\vec{0}\in V: \vec{v}+\vec{0}=\vec{v}$ & Zero vector \\
+A4 & $\exists\,{-\vec{v}}\in V: \vec{v}+(-\vec{v})=\vec{0}$ & Additive inverse \\
+\midrule
+S1 & $a(\vec{u}+\vec{v})=a\vec{u}+a\vec{v}$ & Distributivity (vector) \\
+S2 & $(a+b)\vec{v}=a\vec{v}+b\vec{v}$ & Distributivity (scalar) \\
+S3 & $a(b\vec{v})=(ab)\vec{v}$ & Compatibility \\
+S4 & $1\cdot\vec{v}=\vec{v}$ & Identity scalar \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definition}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Key Theorems}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{theorem}{Uniqueness of Zero Vector}{uniqzero}
+The zero vector $\vec{0}$ in a vector space is unique.
+\end{theorem}
+
+\begin{proof}
+Suppose $\vec{0}$ and $\vec{0}'$ both satisfy A3.
+Then $\vec{0} = \vec{0} + \vec{0}' = \vec{0}'$.\hfill(by A3 applied to each)
+\end{proof}
+
+\begin{theorem}{Properties of the Zero Vector}{zeroprops}
+In any vector space $V$, for all $\vec{v}\in V$ and $a\in\F$:
+\begin{enumerate}[label=(\roman*)]
+  \item $0 \cdot \vec{v} = \vec{0}$
+  \item $a \cdot \vec{0} = \vec{0}$
+  \item $(-1)\vec{v} = -\vec{v}$
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $0\cdot\vec{v} = (0+0)\vec{v} = 0\cdot\vec{v}+0\cdot\vec{v}$.
+Adding $-(0\cdot\vec{v})$ to both sides gives $\vec{0} = 0\cdot\vec{v}$.\\
+(ii) Similar. (iii) $\vec{v}+(-1)\vec{v}=(1+(-1))\vec{v}=0\cdot\vec{v}=\vec{0}$,
+so $(-1)\vec{v}$ is the additive inverse.
+\end{proof}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Examples}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{example}{Standard Euclidean Space}{euclidean}
+$\R^n$ with component-wise addition and scalar multiplication is the
+canonical vector space.  \geo{Geometrically}: $\R^2$ is the plane,
+$\R^3$ is 3-D space.
+\end{example}
+
+\begin{example}{Polynomials}{polynomials}
+$\mathcal{P}_n = \{\text{polynomials of degree}\le n\}$ with usual addition
+and scalar multiplication is a vector space of dimension $n+1$.
+\geo{No natural arrow picture, but same axioms hold!}
+\end{example}
+
+\begin{example}{Matrices}{matrices}
+$M_{m\times n}(\R)$, all real $m\times n$ matrices, is a vector space of
+dimension $mn$.
+\end{example}
+
+\begin{example}[label=ex:notavs]{Not a Vector Space}{notavs}
+$V = \{(x,y)\in\R^2 : x\ge 0\}$ (right half-plane) fails A4:
+$-(1,0) = (-1,0)\notin V$.  
+\geo{Geometrically}: closure under negation fails — the right half-plane
+is not symmetric.
+\end{example}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Dual-View Summary}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{keyidea}
+\begin{tabular}{p{0.44\textwidth} | p{0.44\textwidth}}
+\textbf{\geo{Geometric View}} & \textbf{\alg{Algebraic View}} \\[4pt]
+\hline\\
+A vector space is a \geo{``space''} where you can freely add directions and scale them, always staying in the space. &
+A vector space is a \alg{set $V$ with operations $+$ and $\cdot$ satisfying 8 axioms}. \\[6pt]
+$\R^2$: arrows in the plane. & $\R^2$: pairs $(x,y)\in\R^2$. \\[6pt]
+Closure = the space is \geo{``self-contained''} geometrically. & Closure = \alg{algebraic stability under operations}. \\
+\end{tabular}
+\end{keyidea}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{GATE-Specific Notes}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{tcolorbox}[gatestyle, title={GATE DA Insights}]
+\begin{itemize}
+  \item \gate{Checking whether a subset is a vector space} is a favourite MCQ.
+        Only need to check: \textbf{closure} under $+$ and $\cdot$, zero vector
+        present, additive inverses present (the other axioms are inherited).
+  \item Common traps: $V=\{0\}$ (trivial space — valid!), polynomial sets where
+        degree is \emph{exactly} $n$ (not closed!).
+  \item The \emph{field} matters: $\C$ over $\R$ vs. $\C$ over $\C$ are different!
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}
+\hrule
+\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.
+\quad\textit{Figures:} Generated by \texttt{engine/examples/topic01\_figs.py}.
+
+\end{document}

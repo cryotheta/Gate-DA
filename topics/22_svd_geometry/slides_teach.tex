@@ -1,0 +1,174 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% GATE DA — Linear Algebra: Teaching Slides
+\usetheme{Madrid}\usecolortheme{default}
+\definecolor{geometricblue}{HTML}{2E6EBF}
+\definecolor{algebraicred}{HTML}{C0392B}
+\definecolor{gategreen}{HTML}{1A7A4A}
+\definecolor{highlightorange}{HTML}{E67E22}
+\definecolor{neutralgray}{HTML}{555555}
+\definecolor{lightblue}{HTML}{DCEEFB}
+\setbeamercolor{structure}{fg=geometricblue}
+\setbeamercolor{frametitle}{bg=geometricblue!90!black,fg=white}
+\setbeamercolor{block title}{bg=geometricblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue}
+\setbeamercolor{block title alerted}{bg=algebraicred,fg=white}
+\setbeamercolor{block body alerted}{bg=algebraicred!10}
+\setbeamercolor{block title example}{bg=gategreen,fg=white}
+\setbeamercolor{block body example}{bg=gategreen!10}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,bm,mathtools,graphicx,xcolor,booktabs,array,tikz,enumerate,ifthen}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\col}{\operatorname{Col}}
+\newcommand{\nul}{\operatorname{Null}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\pinv}{^{\dagger}}
+\newcommand{\geo}[1]{{\color{geometricblue}\textbf{#1}}}
+\newcommand{\alg}[1]{{\color{algebraicred}#1}}
+\newcommand{\gate}[1]{{\color{gategreen}\textbf{#1}}}
+\newcommand{\hl}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\easy}{$\bigstar\!\bigstar$}
+\newcommand{\medium}{$\bigstar\!\bigstar\!\bigstar$}
+\newcommand{\hard}{$\bigstar\!\bigstar\!\bigstar\!\bigstar$}
+
+% Override topic metadata
+\newcommand{\TOPICNUM}{22}
+\newcommand{\TOPICTITLE}{Singular Value Decomposition}
+\newcommand{\TOPICSUBTITLE}{Geometry \& Applications}
+% NOTE: This file uses the shared template. Rebuild with latexmk.
+
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\definecolor{boxbg}{HTML}{EEF4FC}
+\definecolor{gatebg}{HTML}{EEFBF2}
+\definecolor{proofbg}{HTML}{FFF8F0}
+\tcbset{
+  gatestyle/.style={
+    enhanced, breakable,
+    colback=gatebg, colframe=gategreen,
+    fonttitle=\bfseries\color{gategreen},
+  },
+}
+\newtcolorbox{geointro}{
+  enhanced, breakable,
+  colback=boxbg!60, colframe=geometricblue!50,
+  title={\textcolor{geometricblue}{\textbf{Geometric Intuition}}},
+  fonttitle=\bfseries,
+}
+\newtcolorbox{gateinsight}{
+  gatestyle, title={GATE Insight},
+  before upper={\parindent=0pt},
+}
+\newtcolorbox{keyidea}{
+  enhanced, breakable,
+  colback=proofbg, colframe=highlightorange,
+  title={\textbf{Key Idea}},
+  fonttitle=\bfseries,
+}
+\newcommand{\gatefig}[3]{%
+  \begin{center}\includegraphics[width=0.7\textwidth,height=0.6\textheight,keepaspectratio]{#1}\par
+  {\small\textit{#2}}\end{center}}
+
+\newcommand{\row}{\operatorname{Row}}
+\newcommand{\rowsp}{\operatorname{Row}}
+\newcommand{\image}{\operatorname{Im}}
+\newcommand{\kernel}{\operatorname{Ker}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\proj}[2]{\operatorname{proj}_{#2}\,#1}
+\newcommand{\eig}{\operatorname{eig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\highlight}[1]{{\color{highlightorange}\textbf{#1}}}
+\newcommand{\gateyear}[1]{{\color{gategreen}\textsf{[GATE DA #1]}}}
+\newcommand{\gatema}[1]{{\color{gategreen}\textsf{[GATE MA #1]}}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Roadmap}\tableofcontents\end{frame}
+\section{Geometric Motivation}
+\begin{frame}{Tracking a Sphere through a Matrix}
+\begin{geointro}\geo{Rotate, Stretch, Rotate}\end{geointro}
+If we take a perfect, round hyper-sphere of vectors in our input space and multiply them all by matrix $A$, what shape do they form in the output space?
+
+\vspace{1em}
+The SVD ($A = U\Sigma V\T$) tells us exactly what happens, chronologically:
+\begin{enumerate}
+    \item \textbf{$V\T$ (\alg{Rotate})}: The sphere is rotated. It remains a perfect sphere.
+    \pause
+    \item \textbf{$\Sigma$ (\hl{Stretch})}: The sphere is stretched along the axes by the singular values $\sigma_i$. \textbf{It becomes an ellipse!}
+    \pause
+    \item \textbf{$U$ (\alg{Rotate})}: The ellipse is rotated into its final orientation.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{The Ellipse of Transformation}
+\gatefig{figures/topic22_svd_ellipse.pdf}{Every linear transformation maps a sphere to a hyper-ellipse. The lengths of the principal axes are exactly the singular values $\sigma_i$, pointing in the directions of the left singular vectors $\vec{u}_i$.}{fig:t22ell}
+\end{frame}
+
+\section{Low-Rank Approximation}
+\begin{frame}{SVD as a Sum of Parts}
+Instead of matrix multiplication, we can write $A = U\Sigma V\T$ as a sum of rank-1 matrices:
+\[ \Large A = \sigma_1 \vec{u}_1\vec{v}_1\T + \sigma_2 \vec{u}_2\vec{v}_2\T + \dots + \sigma_r \vec{u}_r\vec{v}_r\T \]
+
+\vspace{1em}
+Because the $\sigma_i$ are sorted descending ($\sigma_1 \ge \sigma_2 \dots$), the first few terms contain the vast majority of the "energy". The later terms (with tiny $\sigma$s) are just noise.
+\end{frame}
+
+\begin{frame}{Data Compression (Eckart-Young Theorem)}
+If we truncate the sum at $k$ terms, we get a Rank-$k$ matrix $A_k$:
+\[ \hl{A_k = \sum_{i=1}^k \sigma_i \vec{u}_i\vec{v}_i\T} \]
+
+\vspace{1em}
+\begin{theorem}{Eckart-Young-Mirsky Theorem}{ey}
+The truncated SVD matrix $A_k$ is the \textbf{absolute best} rank-$k$ approximation to the original matrix $A$.
+No other rank-$k$ matrix has a smaller error (measured in Frobenius or Spectral norm).
+\end{theorem}
+\end{frame}
+
+\begin{frame}{Visualizing Compression}
+\gatefig{figures/topic22_low_rank.pdf}{Approximating a complex image/matrix with just the first few singular components captures the most important macroscopic structure, discarding the noise.}{fig:t22lr}
+\end{frame}
+
+\section{GATE Notes}
+\begin{frame}{GATE Notes: Important SVD Consequences}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+    \item \textbf{Condition Number}: The condition number (sensitivity to error) is $\hl{\kappa(A) = \sigma_{\text{max}} / \sigma_{\text{min}}}$. If $\kappa$ is huge, the matrix is nearly singular ("ill-conditioned").
+    \pause
+    \vspace{0.5em}
+    \item \textbf{Pseudoinverse}: To solve $A\vec{x} = \vec{b}$ (even if no exact solution exists), $A^+ = V \Sigma^+ U\T$ provides the shortest-length least-squares solution: $\hl{\hat{\vec{x}} = A^+ \vec{b}}$.
+    \pause
+    \vspace{0.5em}
+    \item \textbf{Principal Component Analysis (PCA)}: PCA is fundamentally just the SVD applied to the mean-centered data matrix! The singular values give the variance explained by each component.
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+    \begin{block}{\geo{Geometric Take-away}}
+      Matrices map spheres to ellipses. SVD finds the axes of this ellipse. SVD can also compress data by discarding the shortest axes (smallest $\sigma_i$).
+    \end{block}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \begin{alertblock}{\alg{Algebraic Take-away}}
+      $A_k = \sum_{1}^k \sigma_i u_i v_i^T$ is the mathematically optimal rank-$k$ approximation to $A$ (Eckart-Young Theorem).
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{preamble}
+\newcommand{\TOPICNUM}{05}
+\newcommand{\TOPICTITLE}{Matrix Representation of Linear Maps}
+\newcommand{\TOPICSUBTITLE}{GATE DA $\cdot$ Linear Algebra}
+\newcommand{\PREREQS}{Topic 04}
+\newcommand{\GATEWEIGHT}{High}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{GATE DA --- Linear Algebra}}
+\rhead{\small\textsf{Topic \TOPICNUM: \TOPICTITLE}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Topic \TOPICNUM}\\[4pt]
+{\huge\bfseries \TOPICTITLE}\\[8pt]
+{\large\textsf{\TOPICSUBTITLE}}\\[12pt]
+\rule{0.85\linewidth}{0.4pt}\\[6pt]
+\begin{tabular}{ll}
+  \textbf{Prerequisites:} & \PREREQS \\
+  \textbf{GATE Weight:}   & \GATEWEIGHT \\
+\end{tabular}
+\end{center}
+\vspace{1em}
+
+\section{Geometric Motivation: The Matrix as a Map}
+\begin{geointro}\geo{Connecting Algebra and Geometry}: 
+We saw that a linear transformation $T$ is completely determined by where it sends the basis vectors. 
+A matrix $A$ is precisely the holding container for those transformed basis vectors. 
+
+Therefore, \textbf{every matrix is a linear transformation}, and \textbf{every linear transformation is a matrix}. 
+When we write $A\vec{x} = \vec{b}$, we are no longer just doing mindless arithmetic. We are asking: "What input vector $\vec{x}$, when fed into the transformation $A$, lands at the destination $\vec{b}$?"
+\end{geointro}
+
+\section{The Dual Views of Matrix Multiplication}
+There are two fundamental ways to understand the operation $A\vec{x} = \vec{b}$. \textbf{Strang emphasizes the Column Picture as the most important concept in all of Linear Algebra.}
+
+\subsection{The Row Picture (Intersecting Hyperplanes)}
+This is the traditional view we learn in high school. We treat each row of the matrix as an equation.
+\[
+\begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 1 \\ 5 \end{bmatrix} \implies
+\begin{cases} 2x - y = 1 \\ x + y = 5 \end{cases}
+\]
+\geo{Geometry:} Each equation represents a line in 2D (or a plane in 3D). The solution $(x,y)$ is the \textbf{intersection point} of these lines.
+\vspace{1em}
+
+\subsection{The Column Picture (Linear Combinations)}
+This is the advanced, powerful view. We slice the matrix vertically into columns.
+\[
+x \begin{bmatrix} 2 \\ 1 \end{bmatrix} + y \begin{bmatrix} -1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 5 \end{bmatrix}
+\]
+\geo{Geometry:} We have two arrows (the columns). We must find the right amount of the first arrow ($x$) and the right amount of the second arrow ($y$) to reach the target destination vector $\vec{b} = (1,5)^T$.
+
+\begin{keyidea}
+$A\vec{x}$ is exactly a \textbf{linear combination of the columns of $A$}, with weights given by the vector $\vec{x}$.
+\[ A\vec{x} = x_1\vec{a}_1 + x_2\vec{a}_2 + \cdots + x_n\vec{a}_n \]
+\end{keyidea}
+
+\gatefig{figures/topic05_column_picture.pdf}{The Column Picture: Finding the weights $x_1$ and $x_2$ to reach target $\vec{b}$.}{fig:t5col}
+
+\section{General Matrix Representation}
+What if we aren't using the standard $\hat{\imath},\hat{\jmath}$ basis?
+
+\begin{theorem}{Matrix Representation Theorem}{matrep}
+Let $V$ have basis $\mathcal{B} = \{\vec{v}_1, \dots, \vec{v}_n\}$ and $W$ have basis $\mathcal{C} = \{\vec{w}_1, \dots, \vec{w}_m\}$. 
+Any linear map $T:V\to W$ is represented by a unique $m \times n$ matrix. 
+The $j$-th column of this matrix is the \textbf{coordinate vector} of $T(\vec{v}_j)$ written in the basis $\mathcal{C}$.
+\end{theorem}
+\gatefig{figures/topic05_matrix_columns.pdf}{The $j$-th column of $A$ tells us exactly where the $j$-th basis vector lands.}{fig:t5cols}
+
+\section{GATE Notes}
+\begin{tcolorbox}[gatestyle,title={GATE Insights}]
+\begin{itemize}
+  \item \textbf{Size Matters}: An $m \times n$ matrix $A$ represents a transformation from $\R^n \to \R^m$. It takes $n$-dimensional inputs and produces $m$-dimensional outputs.
+  \item \textbf{Does a solution exist?}: Given $A\vec{x} = \vec{b}$, a solution exists \emph{if and only if} $\vec{b}$ lies in the Column Space spanned by the columns of $A$. (This is an extremely frequent GATE MCQ concept!).
+  \item \textbf{Matrix Multiplication (Matrix $\times$ Matrix)}: $AB$ can be viewed as $A$ acting on the columns of $B$. The $j$-th column of $AB$ is $A \times (\text{the } j\text{-th column of } B)$.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{2em}\hrule\vspace{0.5em}
+\noindent\small\textit{Problem Set:} See \texttt{problem\_set.pdf} for exercises.\quad
+\textit{Slides:} See \texttt{slides\_teach.pdf}.
+\end{document}
